@@ -9,7 +9,9 @@ class ListGetRequest
      *
      * Each item is one of the {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum} cases. The data of a column
      * that is not asked is not read, and its
-     * fields are not in the rows.
+     * fields are not in the rows. `null` is the same as an empty list: a request that asks for no column does not
+     * send the
+     * parameter at all.
      *
      * @var int[]|null
      */

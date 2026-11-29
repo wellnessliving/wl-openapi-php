@@ -8,6 +8,19 @@ namespace WlSdk\Wl\Promotion\Editor\List;
 class ListGetResponse
 {
     /**
+     * The types of the Purchase Options that the toolbar can create, in the order of the old page: the session
+     * pass, the
+     * membership, the package and the guest pass.
+     *
+     * It does not depend on the filters of the request. Until the dialog of the creation exists, each type is a
+     * link to
+     * its editor.
+     *
+     * @var ListGetResponseCreate[]|null
+     */
+    public ?array $a_create = null;
+
+    /**
      * The locations of the business that the list can be filtered by, in alphabetical order.
      *
      * It does not depend on the filters of the request, so a page that shows no Purchase Option still has the
@@ -50,12 +63,23 @@ class ListGetResponse
      */
     public ?int $i_total = null;
 
+    /**
+     * The link to the page that imports Purchase Options from a CSV file. An empty string if the user may not
+     * import:
+     * only an admin of WellnessLiving may.
+     *
+     * @var string|null
+     */
+    public ?string $url_import = null;
+
     public function __construct(array $data)
     {
+        $this->a_create = isset($data['a_create']) ? array_map(static fn ($item) => new ListGetResponseCreate((array)$item), (array)$data['a_create']) : null;
         $this->a_filter_location = isset($data['a_filter_location']) ? array_map(static fn ($item) => new ListGetResponseFilterLocation((array)$item), (array)$data['a_filter_location']) : null;
         $this->a_filter_program_category = isset($data['a_filter_program_category']) ? array_map(static fn ($item) => new ListGetResponseFilterProgramCategory((array)$item), (array)$data['a_filter_program_category']) : null;
         $this->a_filter_shop_category = isset($data['a_filter_shop_category']) ? array_map(static fn ($item) => new ListGetResponseFilterShopCategory((array)$item), (array)$data['a_filter_shop_category']) : null;
         $this->a_promotion = isset($data['a_promotion']) ? array_map(static fn ($item) => new ListGetResponsePromotion((array)$item), (array)$data['a_promotion']) : null;
         $this->i_total = isset($data['i_total']) ? (int)$data['i_total'] : null;
+        $this->url_import = isset($data['url_import']) ? (string)$data['url_import'] : null;
     }
 }
