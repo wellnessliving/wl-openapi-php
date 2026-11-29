@@ -26,7 +26,9 @@ class ProgramGroupList
      * chose. A
      * schedule of the location, of a chosen class, on a chosen day, at a chosen time is open to the program.
      * Without a
-     * program both are given.
+     * program both are given. The saved settings are given only for the locations whose Explorer Listing is on;
+     * any other
+     * location gets the defaults of a program.
      *
      * @return ProgramGroupListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
