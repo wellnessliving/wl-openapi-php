@@ -232,6 +232,11 @@ namespace WlSdk;
  * - 43 (`CARD_NX`): Chosen payment card does not exist.
  * - 44 (`CARD_SELECT`): User has chosen payment card but he had no such rights.
  * - 190 (`CARD_UNSUPPORTED`): Card unsupported.
+ * - 10 (`CHALLENGE_REQUIRED`): The bank has declined the payment and asks for a challenge of 3-D Secure.
+ *
+ *   The payment was started by the payer, and the issuer of the card wants the payer to confirm it (a soft decline of
+ *   Strong Customer Authentication). No money was taken. The payment may be made once again, and the payer
+ *   authentication of that attempt has to request a challenge.
  * - 99 (`COMMENT_LONG`): Comment for payment method too long.
  *
  *   The maximum length of comment string is `1024` characters.
@@ -886,6 +891,9 @@ class RsPayException
 
     /** Card unsupported. */
     public const CARD_UNSUPPORTED = 190;
+
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure. */
+    public const CHALLENGE_REQUIRED = 10;
 
     /** Comment for payment method too long. */
     public const COMMENT_LONG = 99;
