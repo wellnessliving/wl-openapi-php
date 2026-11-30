@@ -9,6 +9,10 @@ class ListGetRequest
      * You can specify this instead of {@link \WlSdk\Wl\Location\ListEndpoint} to load data for many businesses in
      * one call.
      *
+     * Only the listed businesses are used: a franchisor is not expanded into its franchisees here, unlike
+     * {@link \WlSdk\Wl\Location\ListEndpoint}. List the franchisees explicitly, or pass the franchisor in
+     * `k_business`.
+     *
      * @var string[]|null
      */
     public ?array $a_business = null;
@@ -29,6 +33,7 @@ class ListGetRequest
      * one call.
      *
      * This is the same as `$a_business`, but serialized with JSON (to make the URL shorter).
+     * As in `$a_business`, a franchisor is not expanded into its franchisees.
      *
      * @var string|null
      */
