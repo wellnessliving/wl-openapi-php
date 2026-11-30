@@ -66,6 +66,15 @@ class ServiceList52GetRequest
     public ?bool $is_backend = null;
 
     /**
+     * Whether a client flagged for booking at the location is allowed to retrieve the list of services.
+     * `true` - allowed, the list is returned as for a client without the flag.
+     * `false` - not allowed, the request fails with the `criteria-failure` error.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_flag_ignore = null;
+
+    /**
      * `true` - search in all tabs.
      * `false` - search only on the selected book now tab.
      *
@@ -119,6 +128,7 @@ class ServiceList52GetRequest
             'i_height' => $this->i_height,
             'i_width' => $this->i_width,
             'is_backend' => $this->is_backend,
+            'is_flag_ignore' => $this->is_flag_ignore,
             'is_tab_all' => $this->is_tab_all,
             'is_walk_in' => $this->is_walk_in,
             'k_location' => $this->k_location,

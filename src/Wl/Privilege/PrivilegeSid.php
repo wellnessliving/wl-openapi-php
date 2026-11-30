@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Privilege;
 /**
  * Wellnessliving-wide privileges.
  *
- * Last Used ID: 259.
+ * Last Used ID: 260.
  *
  * Values:
  * - 225 (`AI_AGENT_KNOWLEDGE_BASE`): Allows user to view, create or edit knowledge base entries, or conversational
@@ -199,6 +199,7 @@ namespace WlSdk\Wl\Privilege;
  * - 90 (`NOTIFICATION_PRIZE_REDEMPTION`): Staff with this role will receive emails about reward prizes.
  * - 77 (`NOTIFICATION_PRODUCT_INVENTORY`): Staff with this role will receive the inventory mails.
  * - 162 (`NOTIFICATION_QUIZ`): Receive new quiz notification form staff.
+ * - 260 (`NOTIFICATION_RANK_READY`): Staff with this role will receive belt promotion notifications.
  * - 66 (`NOTIFICATION_REVIEW`): Staff with this role will receive customer review notifications.
  * - 136 (`NOTIFICATION_SALE_STAFF`): Staff with this role will receive the sale receipts mails.
  * - 216 (`NOTIFICATION_STAFF_CALLBACK_REQUEST`): Receive Staff Callback Request notification.
@@ -736,6 +737,9 @@ class PrivilegeSid
 
     /** Receive new quiz notification form staff. */
     public const NOTIFICATION_QUIZ = 162;
+
+    /** Staff with this role will receive belt promotion notifications. */
+    public const NOTIFICATION_RANK_READY = 260;
 
     /** Staff with this role will receive customer review notifications. */
     public const NOTIFICATION_REVIEW = 66;

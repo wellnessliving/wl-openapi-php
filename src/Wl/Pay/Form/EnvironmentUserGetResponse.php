@@ -169,7 +169,8 @@ class EnvironmentUserGetResponse
      * country of the business and the switch of the feature decide). An empty string for any other business and
      * any other
      * processor: nothing is shown for them. The wording comes from WL-95032, which is not built, so for now it is
-     * `TEXT_SURCHARGE_DISCLOSURE_PLACEHOLDER`. It is a plain text, the widget escapes it.
+     * a
+     * placeholder text. It is a plain text, the widget escapes it.
      *
      * @var string|null
      */

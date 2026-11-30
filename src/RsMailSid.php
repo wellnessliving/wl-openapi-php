@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 234.
+ * Last used ID: 235.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -323,6 +323,8 @@ namespace WlSdk;
  *   Sent if the client does not show up to an enrollment that they have reserved.
  * - 159 (`LOGIN_PURCHASE_ACCOUNT`): Billed to Account. Sent to the client when any purchase was billed to their
  * account balance.
+ * - 235 (`LOGIN_RANK_READY_STAFF`): Sent to a staff member when a client has met the criteria for promotion to the
+ * next belt.
  * - 50 (`LOGIN_RETENTION`): Sent to a client when they haven't visited in a set number of days,
  *   but still have an active pass or membership.
  *   Client Retention send only for active members {@link \WlSdk\Wl\Login\Type\SystemSid} and custom client types.
@@ -935,6 +937,9 @@ class RsMailSid
 
     /** Billed to Account. Sent to the client when any purchase was billed to their account balance. */
     public const LOGIN_PURCHASE_ACCOUNT = 159;
+
+    /** Sent to a staff member when a client has met the criteria for promotion to the next belt. */
+    public const LOGIN_RANK_READY_STAFF = 235;
 
     /** Sent to a client when they haven't visited in a set number of days, */
     public const LOGIN_RETENTION = 50;

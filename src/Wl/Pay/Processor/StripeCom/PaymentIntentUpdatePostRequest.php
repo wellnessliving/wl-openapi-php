@@ -128,6 +128,9 @@ class PaymentIntentUpdatePostRequest
      * with
      * `payment-method-rule`.
      *
+     * The length is at most `PAYMENT_METHOD_LENGTH_MAX` characters, a longer value is refused with
+     * `payment-method-invalid`.
+     *
      * @var string|null
      */
     public ?string $s_payment_method = null;
