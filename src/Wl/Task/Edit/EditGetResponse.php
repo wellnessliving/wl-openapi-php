@@ -151,6 +151,10 @@ class EditGetResponse
      * Whether the task repeats. The other properties of the repeat are read only if it is `true`.
      * On a save, `null` leaves the repeat of the task as it is, and `false` turns it off.
      *
+     * After a save it is the repeat of the saved task as `get()` would show it: `true` if the task or
+     * its series has a rule, `false` otherwise. For a post that adds the task for several staff members, it is the
+     * repeat of the first task, the one of {@link \WlSdk\Wl\Task\Edit\EditPostResponse::$k_task}.
+     *
      * @var bool|null
      */
     public ?bool $is_repeat = null;

@@ -46,6 +46,12 @@ class Edit
      *  members, and staff members the current user may not assign a task to, are refused; a staff member who is
      *  already assigned to the edited task may stay there. The keys of the saved tasks are returned in `a_k_task`.
      *
+     * A save that sets the task to Completed, where the task repeats "when this one is completed", makes the next
+     * task
+     *  of the repeat, and its key is returned in `k_task_next`. The repeat of the saved task as `get()` would show
+     * it
+     *  is returned in `is_repeat`.
+     *
      * @return EditPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
@@ -71,8 +77,8 @@ class Edit
      *
      * If the task is set to Completed and repeats "when this one is completed", the next task of the repeat is
      * made,
-     * and its staff are notified as of any new task. A status other than Completed, and a task that was Completed
-     * already, make nothing.
+     * and its staff are notified as of any new task; its key is returned in `k_task_next`. A status other than
+     * Completed, and a task that was Completed already, make nothing.
      *
      * Access: staff with the privilege to see all tasks and the staff member the task is assigned to; others get
      * `access`.

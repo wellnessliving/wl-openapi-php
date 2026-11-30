@@ -81,6 +81,9 @@ class EditPutRequest
      * specified
      * (for example, if you change your address, you'll need to specify the city). Keys are the `k_field` values.
      *
+     * The system field Date of birth is accepted and saved whatever its level for the entry point, also when the
+     * business does not ask for it there. The other fields hidden for the entry point are not accepted.
+     *
      * @var array|null
      */
     public ?array $a_change = null;
