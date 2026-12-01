@@ -71,12 +71,45 @@ class DayTime78GetRequest
     public ?bool $is_back_to_back = null;
 
     /**
+     * `true` if the services of {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime} are booked at one time, as the
+     * services of a
+     * service bundle of {@link \WlSdk\Wl\Service\Bundle\BundleScheduleEnum} are: a time is offered only when
+     * every service of the list is free at it.
+     *
+     * `false` if they are booked one after another: every next service starts when the previous one ends, plus its
+     * padding and the gap `i_gap` of {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime}.
+     *
+     * Set together with {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime}, which says that the list is booked as
+     * one request at
+     * all.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_same_time = null;
+
+    /**
      * `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
      * `false` if the request is made by client; booking policy restrictions are applied.
      *
      * @var bool|null
      */
     public ?bool $is_staff = null;
+
+    /**
+     * `true` if one staff member provides every service of {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime}, as
+     * the setting
+     * {@link \WlSdk\Wl\Service\Bundle\BundleStaffEnum} of a service bundle asks: a time is offered only when one
+     * staff member who provides every service of the bundle is free for all of them. `false` if every service
+     * takes a
+     * staff member of its own.
+     *
+     * Set together with {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime}, which says that the list is booked as
+     * one request at
+     * all.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_staff_same = null;
 
     /**
      * `true` - search in all tabs.
@@ -153,6 +186,23 @@ class DayTime78GetRequest
     public ?string $k_service = null;
 
     /**
+     * The service bundle whose services are booked by this request. Primary key in the
+     * BundleSql table. An empty string for a booking that is not a bundle.
+     *
+     * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is
+     * one
+     * for every service of it, the strictest of the windows of its services, and not the window of each service
+     * measured from its own start.
+     *
+     * Set together with {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime}, which says that the services are
+     * booked as one request
+     * at all.
+     *
+     * @var string|null
+     */
+    public ?string $k_service_bundle = null;
+
+    /**
      * Key of timezone.
      *
      * `null` if not set then use default timezone client.
@@ -214,7 +264,9 @@ class DayTime78GetRequest
             'i_index' => $this->i_index,
             'id_gender_staff' => $this->id_gender_staff,
             'is_back_to_back' => $this->is_back_to_back,
+            'is_same_time' => $this->is_same_time,
             'is_staff' => $this->is_staff,
+            'is_staff_same' => $this->is_staff_same,
             'is_tab_all' => $this->is_tab_all,
             'is_unavailable' => $this->is_unavailable,
             'is_walk_in' => $this->is_walk_in,
@@ -223,6 +275,7 @@ class DayTime78GetRequest
             'k_location' => $this->k_location,
             'k_resource' => $this->k_resource,
             'k_service' => $this->k_service,
+            'k_service_bundle' => $this->k_service_bundle,
             'k_timezone' => $this->k_timezone,
             's_appointment' => $this->s_appointment,
             's_product' => $this->s_product,

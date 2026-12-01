@@ -19,7 +19,7 @@ class StripeComPayInitPostRequest
     /**
      * Items of the sale for the Checkout Session. Every element:
      *
-     * The total of the items must equal {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}.
+     * The total of the items must equal the payment amount, `m_amount`.
      * Empty to send one item for the whole amount. Used only if the payment runs on a Checkout Session.
      *
      * @var array[]|null
@@ -83,7 +83,7 @@ class StripeComPayInitPostRequest
      * Element is used ({@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}) and the environment allows
      * it. The answer
      * tells which one was created:
-     * {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}.
+     * `$s_checkout_session`.
      *
      * @var bool|null
      */

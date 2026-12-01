@@ -44,7 +44,13 @@ class CustomTerms
     /**
      * Saves {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_option} as the custom terms of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
      *
-     * Validates every posted term slot and its selected option, then writes.
+     * Validates every posted term slot and its selected option, then writes. A save may post only some of the
+     * slots:
+     * the slots that are not posted keep their current words. Each posted slot is checked against the other posted
+     * slots and against the current terms of the business (the saved words, and the platform words of the slots
+     * that were never saved): two terms may not share a word, except {@link
+     * \WlSdk\Wl\Business\Custom\Terms\CustomTermSid} and
+     * {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}.
      *
      * @return CustomTermsPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

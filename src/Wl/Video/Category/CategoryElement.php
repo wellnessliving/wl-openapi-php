@@ -37,6 +37,7 @@ class CategoryElement
      *
      * Saves the category title and access restriction settings. When no category key is supplied,
      * a new category is created; when an existing key is supplied, that category is updated.
+     * On an update, each access restriction flag and list that the request does not send keeps its stored value.
      * A category key that is not a category of the business is refused, and nothing is saved.
      * Requires backend access with the video library management privilege.
      *

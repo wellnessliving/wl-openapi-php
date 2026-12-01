@@ -10,12 +10,20 @@ class CategoryElementGetResponse
     /**
      * A list of client and member types who can access videos from the category.
      *
+     * `null` if a request to save the category does not send this list: an update then keeps the stored list of
+     * the
+     * category, and a new category gets no types.
+     *
      * @var string[]|null
      */
     public ?array $a_login_type = null;
 
     /**
      * A list of member groups who can access videos from the category.
+     *
+     * `null` if a request to save the category does not send this list: an update then keeps the stored list of
+     * the
+     * category, and a new category gets no member groups.
      *
      * @var string[]|null
      */
@@ -40,6 +48,10 @@ class CategoryElementGetResponse
      * will be
      * `false`.
      *
+     * `null` if a request to save the category does not send this flag: an update then keeps the stored flag of
+     * the
+     * category, and a new category is saved with `false`.
+     *
      * @var bool|null
      */
     public ?bool $is_login_type = null;
@@ -47,6 +59,10 @@ class CategoryElementGetResponse
     /**
      * This will be `true` if some member groups can grant access to the video category.
      * Otherwise, this will be `false` if no member groups can grant access to the video category.
+     *
+     * `null` if a request to save the category does not send this flag: an update then keeps the stored flag of
+     * the
+     * category, and a new category is saved with `false`.
      *
      * @var bool|null
      */

@@ -98,6 +98,13 @@ class ReceptionRosterDesignGetResponse
     public ?bool $is_book_quick_app = null;
 
     /**
+     * Code of the background color of the attendance web app: a hex code without `#`, for example `b3d2e3`.
+     *
+     * @var string|null
+     */
+    public ?string $s_color = null;
+
+    /**
      * `true` - show business name on attendance web app; `false` - do not show.
      *
      * @var bool|null
@@ -133,6 +140,7 @@ class ReceptionRosterDesignGetResponse
         $this->is_book_open = isset($data['is_book_open']) ? (bool)$data['is_book_open'] : null;
         $this->is_book_optional = isset($data['is_book_optional']) ? (bool)$data['is_book_optional'] : null;
         $this->is_book_quick_app = isset($data['is_book_quick_app']) ? (bool)$data['is_book_quick_app'] : null;
+        $this->s_color = isset($data['s_color']) ? (string)$data['s_color'] : null;
         $this->show_business_name = isset($data['show_business_name']) ? (bool)$data['show_business_name'] : null;
         $this->show_confirm_screen = isset($data['show_confirm_screen']) ? (bool)$data['show_confirm_screen'] : null;
         $this->text_business_name = isset($data['text_business_name']) ? (string)$data['text_business_name'] : null;

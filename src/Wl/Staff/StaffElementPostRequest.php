@@ -64,6 +64,32 @@ class StaffElementPostRequest
     public ?int $id_role = null;
 
     /**
+     * Whether the staff member conducts appointments.
+     *
+     * `false` also removes the appointment types of the staff member in the business: their pay rates for these
+     * appointment types, and these appointment types in the working hours of the staff member. The removed
+     * appointment types are returned in {@link \WlSdk\Wl\Staff\StaffElementPostResponse::$a_service_remove}.
+     *
+     * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct
+     * appointments then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_appointment = null;
+
+    /**
+     * Whether the staff member conducts classes.
+     *
+     * `false` is refused while the staff member has upcoming classes in the business.
+     *
+     * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct classes
+     * then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_class = null;
+
+    /**
      * Whether the staff is currently employed.
      *
      * `null` means to not change the current value of the field.
@@ -71,6 +97,18 @@ class StaffElementPostRequest
      * @var bool|null
      */
     public ?bool $is_employ = null;
+
+    /**
+     * Whether the staff member conducts events.
+     *
+     * `false` is refused while the staff member has upcoming events in the business.
+     *
+     * If `null`, the current value of the field shouldn't be changed. A new staff member does not conduct events
+     * then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_event = null;
 
     /**
      * Determines whether the staff member be shown on the directory site of the business.
@@ -280,7 +318,10 @@ class StaffElementPostRequest
             'dl_start' => $this->dl_start,
             'id_gender' => $this->id_gender,
             'id_role' => $this->id_role,
+            'is_appointment' => $this->is_appointment,
+            'is_class' => $this->is_class,
             'is_employ' => $this->is_employ,
+            'is_event' => $this->is_event,
             'is_microsite' => $this->is_microsite,
             'is_password_set_disable' => $this->is_password_set_disable,
             'is_uid' => $this->is_uid,

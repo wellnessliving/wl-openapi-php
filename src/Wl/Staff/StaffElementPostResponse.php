@@ -8,6 +8,17 @@ namespace WlSdk\Wl\Staff;
 class StaffElementPostResponse
 {
     /**
+     * The appointment types that this call removed from the staff member in the business, because
+     * {@link \WlSdk\Wl\Staff\StaffElement} was `false`.
+     *
+     * Empty if {@link \WlSdk\Wl\Staff\StaffElement} was not `false`, or if the staff member had no appointment
+     * types in the business. Every element is one removed appointment type:
+     *
+     * @var StaffElementPostResponseServiceRemove[]|null
+     */
+    public ?array $a_service_remove = null;
+
+    /**
      * The key of the staff member resolved and used internally by this API.
      *
      * This property is populated from {@link \WlSdk\Wl\Staff\StaffElementPostResponse::$uid_staff} in `post()` and
@@ -36,6 +47,7 @@ class StaffElementPostResponse
 
     public function __construct(array $data)
     {
+        $this->a_service_remove = isset($data['a_service_remove']) ? array_map(static fn ($item) => new StaffElementPostResponseServiceRemove((array)$item), (array)$data['a_service_remove']) : null;
         $this->k_staff = isset($data['k_staff']) ? (string)$data['k_staff'] : null;
         $this->uid_staff = isset($data['uid_staff']) ? (string)$data['uid_staff'] : null;
     }

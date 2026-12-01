@@ -16,6 +16,23 @@ class StripeComPayInitPostResponse
     public ?int $id_status = null;
 
     /**
+     * `true` if the server did not confirm the payment of a saved card, because the surcharge that it decided is
+     * above the
+     * surcharge that the form posted (SAL-1411).
+     *
+     * Nothing is charged then, and no payment can be continued: the payment is canceled. The amount and the
+     * surcharge of the
+     * answer (`m_amount` and `m_surcharge`) are the total and the surcharge that the server decided. The form
+     * shows them to
+     * the payer, and the payer presses the button again, which posts the surcharge that the server decided: the
+     * server
+     * confirms the payment then. The payer is never charged a surcharge above the one that the form showed.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_surcharge_raised = null;
+
+    /**
      * Key of payment transaction that was created.
      *
      * `null` in case when not initialized yet.
@@ -46,10 +63,8 @@ class StripeComPayInitPostResponse
     /**
      * ID of the Checkout Session when the client card form runs on a Checkout Session.
      *
-     * `null` if the form runs on a Payment Intent. In that case {@link
-     * \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit} is the
-     * client secret of the session, and {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit} is empty:
-     * Stripe creates the
+     * `null` if the form runs on a Payment Intent. In that case `$s_client_secret` is the
+     * client secret of the session, and `$s_payment_intent` is empty: Stripe creates the
      * Payment Intent when the client confirms the session.
      *
      * @var string|null
@@ -94,6 +109,7 @@ class StripeComPayInitPostResponse
     public function __construct(array $data)
     {
         $this->id_status = isset($data['id_status']) ? (int)$data['id_status'] : null;
+        $this->is_surcharge_raised = isset($data['is_surcharge_raised']) ? (bool)$data['is_surcharge_raised'] : null;
         $this->k_pay_transaction = isset($data['k_pay_transaction']) ? (string)$data['k_pay_transaction'] : null;
         $this->m_amount = isset($data['m_amount']) ? (string)$data['m_amount'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
