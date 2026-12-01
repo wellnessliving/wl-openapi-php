@@ -17,6 +17,10 @@ class SkinPostRequest
      *
      * Value is new field value.
      *
+     * The deprecated option `a_staff` of the field `filter-show` of the skin of a schedule widget, by staff keys,
+     * is
+     * still taken: it is saved as the option `a_uid_staff`, by user keys.
+     *
      * @var array|null
      */
     public ?array $a_field = null;

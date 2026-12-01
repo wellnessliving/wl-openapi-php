@@ -41,6 +41,11 @@ class Skin
      * Applies the given field values to the skin data and logs the change when any field value has
      *  actually changed.
      *
+     * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
+     *  `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it
+     * is
+     *  saved as `a_uid_staff`.
+     *
      * @return SkinPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

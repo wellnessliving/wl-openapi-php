@@ -9,7 +9,10 @@ class EditGetResponse
 {
     /**
      * Lead conversion type.
-     * `null` if this group is not used for to track lead conversion.
+     *
+     * In a request, `0` turns the conversion tracking off. `null` (not sent) keeps the stored type of an edited
+     * group, and a new group then does not track lead conversion.
+     * In the result, `null` if this group is not used to track lead conversion.
      *
      * @var int|null
      * @see \WlSdk\Wl\Lead\Conversion\LeadConversionTypeSid
@@ -19,6 +22,9 @@ class EditGetResponse
     /**
      * Shape of icon. One of {@link \WlSdk\Wl\Member\Group\ShapeSid} constants.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored shape, and a new group gets
+     * `0`.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Member\Group\ShapeSid
      */
@@ -26,6 +32,9 @@ class EditGetResponse
 
     /**
      * Whether Facility Access enabled for group.
+     *
+     * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+     * `false`.
      *
      * @var bool|null
      */
@@ -36,12 +45,18 @@ class EditGetResponse
      * When enabled, a successful Brivo door access reported for a client of this group triggers an automatic
      *  check-in attempt in WellnessLiving. When disabled, Brivo access events for these clients are ignored.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+     * `false`.
+     *
      * @var bool|null
      */
     public ?bool $is_brivo_checkin_active = null;
 
     /**
      * Whether Brivo invitation feature enabled for the group.
+     *
+     * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+     * `false`.
      *
      * @var bool|null
      */
@@ -50,12 +65,18 @@ class EditGetResponse
     /**
      * `true` to enable group icon. `false` to disable.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored icon, and a new group gets no
+     * icon.
+     *
      * @var bool|null
      */
     public ?bool $is_icon = null;
 
     /**
      * Whether auto-update enabled for group.
+     *
+     * `null` in a request if the value is not sent: an edited group keeps the stored value, and a new group gets
+     * `false`.
      *
      * @var bool|null
      */
@@ -73,6 +94,10 @@ class EditGetResponse
     /**
      * Hexadecimal color of icon background.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets
+     * an
+     * empty string.
+     *
      * @var string|null
      */
     public ?string $s_color_background = null;
@@ -80,12 +105,20 @@ class EditGetResponse
     /**
      * Hexadecimal color of icon foreground.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets
+     * an
+     * empty string.
+     *
      * @var string|null
      */
     public ?string $s_color_foreground = null;
 
     /**
      * Characters on icon.
+     *
+     * `null` in a request if the value is not sent: an edited group keeps the stored characters, and a new group
+     * gets
+     * an empty string.
      *
      * @var string|null
      */

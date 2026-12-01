@@ -17,6 +17,9 @@ class SupplierEditDeleteRequest
      * `null` for `post()` creates a new supplier. `delete()` requires
      * the key.
      *
+     * `post()` returns the key of the saved supplier in this field: the key of the new supplier
+     * when a supplier is created.
+     *
      * @var string|null
      */
     public ?string $k_shop_supplier = null;

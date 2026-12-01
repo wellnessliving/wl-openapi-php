@@ -7,7 +7,7 @@ class SkinDeleteRequest
     /**
      * Whether customization billing is confirmed.
      *
-     * `true` to finish delete process even if customization fee will be billed.
+     * `true` to finish the reset or the save even if customization fee will be billed.
      * `false` if customization fee should be required for confirmation.
      *
      * @var bool|null

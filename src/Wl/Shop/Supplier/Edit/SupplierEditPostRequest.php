@@ -17,6 +17,9 @@ class SupplierEditPostRequest
      * `null` for `post()` creates a new supplier. `delete()` requires
      * the key.
      *
+     * `post()` returns the key of the saved supplier in this field: the key of the new supplier
+     * when a supplier is created.
+     *
      * @var string|null
      */
     public ?string $k_shop_supplier = null;
@@ -56,7 +59,7 @@ class SupplierEditPostRequest
     public ?string $k_city = null;
 
     /**
-     * The address of the supplier.
+     * The address of the supplier, at most 512 characters.
      *
      * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
      *
@@ -65,7 +68,7 @@ class SupplierEditPostRequest
     public ?string $text_address = null;
 
     /**
-     * The note about the supplier, in the language of the request.
+     * The note about the supplier, in the language of the request, at most 10240 characters.
      *
      * `null` keeps the stored note of an edited supplier, and gives a new supplier an empty one.
      *
@@ -74,7 +77,7 @@ class SupplierEditPostRequest
     public ?string $text_note = null;
 
     /**
-     * The postal code of the supplier.
+     * The postal code of the supplier, at most 128 characters.
      *
      * `null` keeps the stored postal code of an edited supplier, and gives a new supplier an empty one.
      *
@@ -84,7 +87,8 @@ class SupplierEditPostRequest
 
     /**
      * The name of the supplier, in the language of the request. The spaces at its start and at its end are
-     * removed.
+     * removed,
+     * and the rest is at most 1024 characters.
      *
      * Required for a new supplier. `null` keeps the stored name of an edited supplier.
      *
@@ -93,7 +97,7 @@ class SupplierEditPostRequest
     public ?string $text_title = null;
 
     /**
-     * The URL of the website of the supplier, for example `https://example.com/`.
+     * The URL of the website of the supplier, at most 1024 characters, for example `https://example.com/`.
      *
      * `null` keeps the stored URL of an edited supplier, and gives a new supplier an empty one.
      *

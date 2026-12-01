@@ -10,6 +10,8 @@ class SkinGetResponse
     /**
      * Skin information.
      *
+     * For a save, the skin of the business just saved.
+     *
      * @var array|null
      */
     public ?array $a_skin = null;

@@ -24,7 +24,7 @@ class SupplierEdit
      * edit
      * changes only the fields that are sent and keeps the stored values of the others. The name and the note are
      * saved
-     * in the language of the request. Returns the key of the saved supplier.
+     * in the language of the request. Returns the key of the saved supplier in the field `k_shop_supplier`.
      *
      * @return SupplierEditPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
