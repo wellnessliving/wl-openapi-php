@@ -190,9 +190,15 @@ class StaffElementPostRequest
 
     /**
      * The password.
-     * This field is required when creating a new staff member.
      *
-     * If `null`, the current value of the field shouldn't be changed.
+     * A sent password must be equal to {@link \WlSdk\Wl\Staff\StaffElement} and follow the password rules
+     * (the length and the required characters).
+     *
+     * `null` if neither this field nor {@link \WlSdk\Wl\Staff\StaffElement} is sent. When a staff member
+     * is created with a new email, the staff member is created without a password: a staff member who can sign in
+     * ({@link \WlSdk\Wl\Staff\StaffElement}) sets the password later through the password reset. Otherwise the
+     * current
+     * password isn't changed.
      *
      * @var string|null
      */
@@ -200,9 +206,14 @@ class StaffElementPostRequest
 
     /**
      * Confirmation of the password.
-     * This field is required when creating a new staff member.
      *
-     * If `null`, the current value of the field shouldn't be changed.
+     * Must be equal to {@link \WlSdk\Wl\Staff\StaffElement}.
+     *
+     * `null` if neither this field nor {@link \WlSdk\Wl\Staff\StaffElement} is sent. When a staff member is
+     * created with a new email, the staff member is created without a password: a staff member who can sign in
+     * ({@link \WlSdk\Wl\Staff\StaffElement}) sets the password later through the password reset. Otherwise the
+     * current
+     * password isn't changed.
      *
      * @var string|null
      */

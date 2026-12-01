@@ -51,7 +51,11 @@ class Promotion
     /**
      * Soft-deletes the specified promotion if it has no associated sales.
      *
-     * Validates staff privileges and checks that the promotion has not been sold before marking it as removed.
+     * Validates staff privileges, refuses staff when the business prevents staff from removing Purchase Options,
+     * and
+     * checks that the promotion has not been sold before marking it as removed. Writes an entry to the Purchase
+     * Option
+     * edit log.
      *
      * @return PromotionDeleteResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
