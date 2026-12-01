@@ -39,6 +39,9 @@ class Phone
      * Used when a business enables SMS messaging for the first time or replaces an existing number.
      * Provisions a messaging service with the SMS provider so the business can receive inbound client
      * messages. If the same number is already registered for this business, the call is a no-op.
+     * Two-way SMS must be enabled for the business, the business must have the Premium Message Center plan, and
+     * the
+     * current user must have the Message settings privilege or be a WellnessLiving admin.
      *
      * @return PhonePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

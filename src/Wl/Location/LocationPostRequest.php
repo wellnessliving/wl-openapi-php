@@ -32,6 +32,12 @@ class LocationPostRequest
      * The key of the time zone.
      * This field is optional.
      *
+     * When the time zone of an existing location changes, the dates of its visits, appointments and staff and
+     * resource
+     * busy times are converted to the new time zone, so that their local time stays the same. This can take long
+     * for a
+     * big business.
+     *
      * @var string|null
      */
     public ?string $k_timezone = null;
@@ -46,6 +52,8 @@ class LocationPostRequest
 
     /**
      * The mail address.
+     * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no mail address.
+     * An empty string removes the stored value.
      *
      * @var string|null
      */
@@ -53,6 +61,8 @@ class LocationPostRequest
 
     /**
      * The phone number.
+     * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no phone number.
+     * An empty string removes the stored value.
      *
      * @var string|null
      */
@@ -60,6 +70,8 @@ class LocationPostRequest
 
     /**
      * The postal code.
+     * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no postal code.
+     * An empty string removes the stored value.
      *
      * @var string|null
      */
