@@ -71,6 +71,19 @@ class PurchaseListElementGetResponse
     public ?string $dl_purchase = null;
 
     /**
+     * The local date in MySQL format when the promotion will be renewed automatically next time.
+     * It is the day after {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$dl_end}, the same
+     * date as "Next Auto-Renewal" of the
+     * staff back office.
+     * Only available if the item is a promotion that renews automatically.
+     *
+     * `null` if the item is not a promotion, does not renew automatically or has no end date.
+     *
+     * @var string|null
+     */
+    public ?string $dl_renew_next = null;
+
+    /**
      * The local date in MySQL format when mail about purchasing was sent (or will be sent) to the user.
      * This won't be empty only for gift cards.
      *
@@ -705,6 +718,7 @@ class PurchaseListElementGetResponse
         $this->dl_cancel = isset($data['dl_cancel']) ? (string)$data['dl_cancel'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_purchase = isset($data['dl_purchase']) ? (string)$data['dl_purchase'] : null;
+        $this->dl_renew_next = isset($data['dl_renew_next']) ? (string)$data['dl_renew_next'] : null;
         $this->dl_send = isset($data['dl_send']) ? (string)$data['dl_send'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;
         $this->dl_start_first = isset($data['dl_start_first']) ? (string)$data['dl_start_first'] : null;
