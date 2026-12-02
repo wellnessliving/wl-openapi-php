@@ -44,6 +44,27 @@ class TicketListGetResponse
     public ?array $a_ticket_option = null;
 
     /**
+     * Whether the current user may refund a purchase in the business, by the same check as the refund panel. A
+     * staff
+     * member needs access to the business and the privilege to refund transactions. A WL admin needs the
+     * `wl.pay.refund` privilege.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_refund = null;
+
+    /**
+     * Whether the current user may sell in the store of the business for staff, where tickets of the session are
+     * sold. A staff member needs the privilege to sell in the store. A WL admin always may.
+     *
+     * Unlike {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$is_sell}, it does not depend on free seats or on the
+     * time of the session.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_sell = null;
+
+    /**
      * End of the session, in the local time of the location, MySQL format.
      *
      * @var string|null
@@ -88,9 +109,11 @@ class TicketListGetResponse
     public ?bool $is_past = null;
 
     /**
-     * Whether the current staff member can see the sales report. Money fields are always returned, the client
-     * hides
-     * them when this is `false`.
+     * Whether the current user can see the sales report, by the same check as the page of the sales report: a WL
+     * admin
+     * always can, a staff member needs the privilege to view the sales report. Money fields are always returned,
+     * the
+     * client hides them when this is `false`.
      *
      * @var bool|null
      */
@@ -146,6 +169,8 @@ class TicketListGetResponse
         $this->a_staff = isset($data['a_staff']) ? array_map(static fn ($item) => new TicketListGetResponseStaff((array)$item), (array)$data['a_staff']) : null;
         $this->a_ticket = isset($data['a_ticket']) ? array_map(static fn ($item) => new TicketListGetResponseTicket((array)$item), (array)$data['a_ticket']) : null;
         $this->a_ticket_option = isset($data['a_ticket_option']) ? array_map(static fn ($item) => new TicketListGetResponseTicketOption((array)$item), (array)$data['a_ticket_option']) : null;
+        $this->can_refund = isset($data['can_refund']) ? (bool)$data['can_refund'] : null;
+        $this->can_sell = isset($data['can_sell']) ? (bool)$data['can_sell'] : null;
         $this->dtl_end = isset($data['dtl_end']) ? (string)$data['dtl_end'] : null;
         $this->dtl_start = isset($data['dtl_start']) ? (string)$data['dtl_start'] : null;
         $this->i_attend = isset($data['i_attend']) ? (int)$data['i_attend'] : null;
