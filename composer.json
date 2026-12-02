@@ -1,7 +1,7 @@
 {
     "name": "wellnessliving/wl-openapi-php-dev",
     "description": "WellnessLiving PHP SDK - dev channel",
-    "version": "1.1.20261201210828",
+    "version": "1.1.20261202002820",
     "license": "MIT",
     "require": {
         "php": ">=7.4",
