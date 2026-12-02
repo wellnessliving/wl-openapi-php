@@ -1,0 +1,54 @@
+<?php
+
+namespace WlSdk\Wl\Business\Config\Edit\StoreSetting;
+
+use WlSdk\WlSdkClient;
+
+/**
+ * Returns the payment settings of the store of a business.
+ */
+class StoreSetting
+{
+    /** @var WlSdkClient */
+    private $client;
+
+    public function __construct(WlSdkClient $client)
+    {
+        $this->client = $client;
+    }
+
+    /**
+     * Returns the payment settings of the store of a business.
+     *
+     * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the
+     * preset
+     * tip percentages, and the surcharges of credit card and ACH payments. A business that has not chosen its
+     * payment
+     * methods gets the default ones.
+     *
+     * @return StoreSettingGetResponse
+     * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
+     * @throws \RuntimeException On network or cURL error.
+     */
+    public function get(StoreSettingGetRequest $request): StoreSettingGetResponse
+    {
+        return new StoreSettingGetResponse($this->client->request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', $request->params(), 'GET'));
+    }
+
+    /**
+     * Saves the payment settings of the store of a business.
+     *
+     * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of
+     * the
+     * sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store
+     * settings. Returns the saved settings, as the GET request does.
+     *
+     * @return StoreSettingPostResponse
+     * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
+     * @throws \RuntimeException On network or cURL error.
+     */
+    public function post(StoreSettingPostRequest $request): StoreSettingPostResponse
+    {
+        return new StoreSettingPostResponse($this->client->request('/Wl/Business/Config/Edit/StoreSetting/StoreSetting.json', $request->params(), 'POST'));
+    }
+}

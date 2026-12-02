@@ -53,12 +53,21 @@ class QuizElement72PostRequest
      *
      * Order of the elements in array corresponds to order of elements on the form.
      *
+     * In a POST request an edit of a quiz (`k_quiz` is given) with an empty list, or without the list, keeps the
+     * questions of the quiz as they are stored.
+     *
      * @var array[]|null
      */
     public ?array $a_element = null;
 
     /**
      * Quiz settings.
+     *
+     *
+     * In a POST request that edits a form (`k_quiz` is given) a key that is not sent keeps its stored value, and a
+     * key
+     * that is sent replaces the whole stored value: `a_service` and `a_notify_additional` are replaced as whole
+     * lists.
      *
      * @var array|null
      */
@@ -69,15 +78,23 @@ class QuizElement72PostRequest
      *
      * `true` if quiz is active.
      * `false` if quiz is not active.
+     * `null` if it is not sent in a POST or a PUT request. A POST request then keeps the stored status on an edit
+     * of a
+     * quiz (`k_quiz` is given) and makes a new quiz active; a PUT request makes the quiz active.
+     * A GET request always returns `true` or `false`.
      *
      * @var bool|null
      */
-    public ?bool $is_active = true;
+    public ?bool $is_active = null;
 
     /**
      * List of quiz elements in json format.
      *
      * Order of the element in array corresponds to order of elements on the form.
+     *
+     * In a POST request an edit of a quiz (`k_quiz` is given) without the list keeps the questions of the quiz as
+     * they
+     * are stored.
      *
      * @var string|null
      */
@@ -97,13 +114,20 @@ class QuizElement72PostRequest
      *
      * `true` to show numbering on the form for elements that supports numbering.
      * `false` to not show numbering.
+     * `null` if it is not sent in a POST request: an edit of a quiz (`k_quiz` is given) then keeps the stored
+     * value,
+     * and a new quiz shows numbering. A GET request always returns `true` or `false`.
      *
      * @var bool|null
      */
-    public ?bool $show_numbering = true;
+    public ?bool $show_numbering = null;
 
     /**
      * Quiz form title.
+     *
+     * `null` if it is not sent in a POST request: an edit of a quiz (`k_quiz` is given) then keeps the stored
+     * title,
+     * and a new quiz gets an empty title, which is not valid. A GET request always returns the title.
      *
      * @var string|null
      */

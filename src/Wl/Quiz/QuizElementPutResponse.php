@@ -10,6 +10,12 @@ class QuizElementPutResponse
     /**
      * Quiz settings.
      *
+     *
+     * In a POST request that edits a form (`k_quiz` is given) a key that is not sent keeps its stored value, and a
+     * key
+     * that is sent replaces the whole stored value: `a_service` and `a_notify_additional` are replaced as whole
+     * lists.
+     *
      * @var QuizElementPutResponseSetting|null
      */
     public ?QuizElementPutResponseSetting $a_setting = null;
