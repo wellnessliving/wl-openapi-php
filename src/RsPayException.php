@@ -22,10 +22,11 @@ namespace WlSdk;
  * - 67 (`ACCOUNT_NUMBER_INVALID`): Account number invalid.
  * - 62 (`ACCOUNT_NUMBER_LONG`): Account number is too long.
  * - 66 (`ACCOUNT_NUMBER_SHORT`): Account number is too short.
+ * - 182 (`ACCOUNT_OWNER_DOES_NOT_MATCH`): Account owner name does not equal billing name.
  * - 69 (`ACCOUNT_OWNER_EMPTY`): Account owner is empty.
  * - 70 (`ACCOUNT_OWNER_LONG`): Account name is too long.
- * - 182 (`ACCOUNT_OWNER_DOES_NOT_MATCH`): Account owner name does not equal billing name.
  * - 65 (`ACCOUNT_TYPE_EMPTY`): Account type is empty.
+ * - 185 (`ACH_ACCOUNT_TYPE`): ACH check type or account type is invalid.
  * - 198 (`ACH_E02`): ACH: Account Closed.
  * - 199 (`ACH_E03`): ACH: No Account / Unable to Locate Account.
  * - 200 (`ACH_E04`): ACH: Invalid Account Number.
@@ -195,19 +196,18 @@ namespace WlSdk;
  * - 253 (`ACH_R83`): ACH: Foreign Receiving DFI Unable to Settle.
  * - 254 (`ACH_R84`): ACH: Entry Not Processed by Gateway.
  * - 255 (`ACH_R85`): ACH: Incorrectly Coded Outbound International Payment.
- * - 185 (`ACH_ACCOUNT_TYPE`): ACH check type or account type is invalid.
  * - 105 (`ACH_SUPPORT`): ACH payment method is not supported by processor.
  * - 123 (`ACH_UNCOLLECTED`): ACH error: uncollected.
  * - 39 (`ADDRESS_INVALID`): Invalid payment address chosen.
  * - 40 (`ADDRESS_NX`): Chosen payment address does not exist.
  * - 176 (`AGREEMENT_DISAGREE`): Disagreement with the Payment Agreement.
+ * - 179 (`AMOUNT_CHANGE`): Amount was unexpectedly changed during the purchase process.
+ *   This means that `rs_pay_transaction` amount and pay processor transaction amount differs.
  * - 35 (`AMOUNT_CONSOLIDATE`): Sum of amounts for all individual payment sources does not equal the total expected
  * amount.
  * - 191 (`AMOUNT_CONSOLIDATE_PACKAGE`): Total package price can't be divided equally between package items without
  * loosing cents.
  *   The calculated amount of one of item in the package has more than two digits after the decimal point in result.
- * - 179 (`AMOUNT_CHANGE`): Amount was unexpectedly changed during the purchase process.
- *   This means that `rs_pay_transaction` amount and pay processor transaction amount differs.
  * - 34 (`AMOUNT_INVALID`): Amount is invalid.
  * - 75 (`AMOUNT_TOTAL`): Total price of cart greater than `1000000000.00`.
  * - 32 (`AMOUNT_ZERO`): Amount equals zero.
@@ -218,8 +218,10 @@ namespace WlSdk;
  * - 78 (`BSB_INVALID`): Bank state branch is invalid.
  * - 173 (`BUSINESS_CHURN`): This business is a lost customer.
  * - 17 (`CALL`): Client must call issuer for further information.
+ * - 177 (`CANCELED`): Element which should be paid with this payment has been canceled and payment should be blocked.
  * - 5 (`CARD_DECLINE`): Card data is valid, but you can not pay with it (e.g. hold placed on card).
  * - 42 (`CARD_INVALID`): Invalid payment card chosen.
+ * - 184 (`CARD_ISSUER_INVALID`): No such card issuer.
  * - 73 (`CARD_LIMIT`): Card over limit.
  * - 46 (`CARD_NAME_EMPTY`): Payment card nickname is empty.
  * - 47 (`CARD_NAME_LONG`): Payment card nickname is too long.
@@ -229,9 +231,7 @@ namespace WlSdk;
  * - 72 (`CARD_NSF`): Insufficient funds available.
  * - 43 (`CARD_NX`): Chosen payment card does not exist.
  * - 44 (`CARD_SELECT`): User has chosen payment card but he had no such rights.
- * - 184 (`CARD_ISSUER_INVALID`): No such card issuer.
  * - 190 (`CARD_UNSUPPORTED`): Card unsupported.
- * - 177 (`CANCELED`): Element which should be paid with this payment has been canceled and payment should be blocked.
  * - 99 (`COMMENT_LONG`): Comment for payment method too long.
  *
  *   The maximum length of comment string is `1024` characters.
@@ -390,11 +390,29 @@ namespace WlSdk;
  * - 12 (`REQUEST`): Error during request to service. In case we have not even got response.
  * - 172 (`REQUEST_THROTTLE`): Too many requests.
  * - 3 (`RETRY`): Temporary service error. Repeat request.
+ * - 169 (`SAVE_FAIL_CHARGED`): The sale was approved, but the payment source could not be saved, and the reversal of
+ * the sale was not
+ *   confirmed.
+ *
+ *   The money of the payer may still be held by the payment processor: neither a void nor a refund was confirmed. The
+ *   payer must not try again, and the staff of the business must check the sale in the account of the payment
+ *   processor.
+ *
+ *   The IDs 169-171 belonged to codes of Stripe for one day in trunk (8-9 June 2021, r152926-r153056) and are taken
+ *   again: an ID above 255 can not be kept (see the docblock of the interface).
+ * - 170 (`SAVE_FAIL_REFUNDED`): The sale was approved, but the payment source could not be saved, so the sale was
+ * refunded.
+ *
+ *   Also given for a bank account payment whose sale was voided: when such a void takes effect is not known, so the
+ *   payer is told about a reversal that may take a few business days, never that nothing was charged.
+ * - 171 (`SAVE_FAIL_VOIDED`): The sale of a card was approved, but the card could not be saved, so the sale was
+ * voided: nothing was charged.
  * - 103 (`SECURITY_LARGE`): Payment is blocked due security reasons (because payment amount is too large).
  * - 188 (`SKIP_IN_TESTS`): Only for test, when there is an error in the test that we cannot influence, for example:
  * “server is not available”.
  * - 31 (`STRIPE_EMPTY`): Stripe data is empty.
  * - 16 (`STRIPE_INVALID`): Invalid data on magnetic stripe. Maybe some part does not exist.
+ * - 195 (`TENDER_TYPE_INVALID`): Incorrect payment card type specified.
  * - 161 (`TOKEN_ACCOUNT`): This recurrent payment token belongs to a different account of this merchant.
  *
  *   Two cases may cause this problem:
@@ -446,7 +464,6 @@ namespace WlSdk;
  * - 102 (`VOID_RESTRICT`): Void operation is restricted by rules of the system.
  * - 101 (`VOID_SUPPORT`): Void operation is not supported by the merchant processor.
  * - 104 (`WAIT_TIMEOUT`): Timeout waiting for settlement.
- * - 195 (`TENDER_TYPE_INVALID`): Incorrect payment card type specified.
  */
 class RsPayException
 {
@@ -486,17 +503,20 @@ class RsPayException
     /** Account number is too short. */
     public const ACCOUNT_NUMBER_SHORT = 66;
 
+    /** Account owner name does not equal billing name. */
+    public const ACCOUNT_OWNER_DOES_NOT_MATCH = 182;
+
     /** Account owner is empty. */
     public const ACCOUNT_OWNER_EMPTY = 69;
 
     /** Account name is too long. */
     public const ACCOUNT_OWNER_LONG = 70;
 
-    /** Account owner name does not equal billing name. */
-    public const ACCOUNT_OWNER_DOES_NOT_MATCH = 182;
-
     /** Account type is empty. */
     public const ACCOUNT_TYPE_EMPTY = 65;
+
+    /** ACH check type or account type is invalid. */
+    public const ACH_ACCOUNT_TYPE = 185;
 
     /** ACH: Account Closed. */
     public const ACH_E02 = 198;
@@ -777,9 +797,6 @@ class RsPayException
     /** ACH: Incorrectly Coded Outbound International Payment. */
     public const ACH_R85 = 255;
 
-    /** ACH check type or account type is invalid. */
-    public const ACH_ACCOUNT_TYPE = 185;
-
     /** ACH payment method is not supported by processor. */
     public const ACH_SUPPORT = 105;
 
@@ -795,14 +812,14 @@ class RsPayException
     /** Disagreement with the Payment Agreement. */
     public const AGREEMENT_DISAGREE = 176;
 
+    /** Amount was unexpectedly changed during the purchase process. */
+    public const AMOUNT_CHANGE = 179;
+
     /** Sum of amounts for all individual payment sources does not equal the total expected amount. */
     public const AMOUNT_CONSOLIDATE = 35;
 
     /** Total package price can't be divided equally between package items without loosing cents. */
     public const AMOUNT_CONSOLIDATE_PACKAGE = 191;
-
-    /** Amount was unexpectedly changed during the purchase process. */
-    public const AMOUNT_CHANGE = 179;
 
     /** Amount is invalid. */
     public const AMOUNT_INVALID = 34;
@@ -834,11 +851,17 @@ class RsPayException
     /** Client must call issuer for further information. */
     public const CALL = 17;
 
+    /** Element which should be paid with this payment has been canceled and payment should be blocked. */
+    public const CANCELED = 177;
+
     /** Card data is valid, but you can not pay with it (e.g. hold placed on card). */
     public const CARD_DECLINE = 5;
 
     /** Invalid payment card chosen. */
     public const CARD_INVALID = 42;
+
+    /** No such card issuer. */
+    public const CARD_ISSUER_INVALID = 184;
 
     /** Card over limit. */
     public const CARD_LIMIT = 73;
@@ -861,14 +884,8 @@ class RsPayException
     /** User has chosen payment card but he had no such rights. */
     public const CARD_SELECT = 44;
 
-    /** No such card issuer. */
-    public const CARD_ISSUER_INVALID = 184;
-
     /** Card unsupported. */
     public const CARD_UNSUPPORTED = 190;
-
-    /** Element which should be paid with this payment has been canceled and payment should be blocked. */
-    public const CANCELED = 177;
 
     /** Comment for payment method too long. */
     public const COMMENT_LONG = 99;
@@ -1137,6 +1154,15 @@ class RsPayException
     /** Temporary service error. Repeat request. */
     public const RETRY = 3;
 
+    /** The sale was approved, but the payment source could not be saved, and the reversal of the sale was not */
+    public const SAVE_FAIL_CHARGED = 169;
+
+    /** The sale was approved, but the payment source could not be saved, so the sale was refunded. */
+    public const SAVE_FAIL_REFUNDED = 170;
+
+    /** The sale of a card was approved, but the card could not be saved, so the sale was voided: nothing was charged. */
+    public const SAVE_FAIL_VOIDED = 171;
+
     /** Payment is blocked due security reasons (because payment amount is too large). */
     public const SECURITY_LARGE = 103;
 
@@ -1148,6 +1174,9 @@ class RsPayException
 
     /** Invalid data on magnetic stripe. Maybe some part does not exist. */
     public const STRIPE_INVALID = 16;
+
+    /** Incorrect payment card type specified. */
+    public const TENDER_TYPE_INVALID = 195;
 
     /** This recurrent payment token belongs to a different account of this merchant. */
     public const TOKEN_ACCOUNT = 161;
@@ -1187,7 +1216,4 @@ class RsPayException
 
     /** Timeout waiting for settlement. */
     public const WAIT_TIMEOUT = 104;
-
-    /** Incorrect payment card type specified. */
-    public const TENDER_TYPE_INVALID = 195;
 }
