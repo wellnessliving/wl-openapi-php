@@ -105,6 +105,9 @@ namespace WlSdk\Wl\Report\View;
  *   Table representation.
  * - 1453 (`Wl\Lead\Franchise\Report\LeadByLocationReportController`): "Lead by location" report page controller. Table
  * representation.
+ * - 2571 (`Wl\Lead\Franchise\Report\EnterpriseLeadReportController`): "Leads by location" report of a franchisor on
+ * the Next-Gen Dashboard.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1698 (`Wl\Mail\History\Report\MailHistoryReportController`): "Email History" report controller.
  * - 1665 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReportController`): Controller for "Tips Earned Summary".
  * - 1745 (`Wl\Staff\Pay\Report\StaffPayDetailReportController`): Controller for "Payroll Details".
@@ -371,6 +374,9 @@ class ReportViewControllerAbstract
 
     /** "Lead by location" report page controller. Table representation. */
     public const LeadByLocationReportController = 1453;
+
+    /** "Leads by location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseLeadReportController = 2571;
 
     /** "Email History" report controller. */
     public const MailHistoryReportController = 1698;

@@ -92,6 +92,24 @@ class ViewGetResponse
     public ?int $id_industry = null;
 
     /**
+     * `true` if the program `FitCircle` of Explorer is on for the location, `false` otherwise. It is on only while
+     * the
+     * Explorer listing of the location is on too.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_fit_circle = null;
+
+    /**
+     * `true` if the program `FitPassport Discovery Pass` of Explorer is on for the location, `false` otherwise. It
+     * is on
+     * only while the Explorer listing of the location is on too.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_fit_passport = null;
+
+    /**
      * `true` if to display phone number on location page. `false` otherwise.
      *
      * @var bool|null
@@ -309,6 +327,8 @@ class ViewGetResponse
         $this->html_description_full = isset($data['html_description_full']) ? (string)$data['html_description_full'] : null;
         $this->html_description_preview = isset($data['html_description_preview']) ? (string)$data['html_description_preview'] : null;
         $this->id_industry = isset($data['id_industry']) ? (int)$data['id_industry'] : null;
+        $this->is_fit_circle = isset($data['is_fit_circle']) ? (bool)$data['is_fit_circle'] : null;
+        $this->is_fit_passport = isset($data['is_fit_passport']) ? (bool)$data['is_fit_passport'] : null;
         $this->is_phone = isset($data['is_phone']) ? (bool)$data['is_phone'] : null;
         $this->is_top_choice = isset($data['is_top_choice']) ? (bool)$data['is_top_choice'] : null;
         $this->k_business = isset($data['k_business']) ? (string)$data['k_business'] : null;

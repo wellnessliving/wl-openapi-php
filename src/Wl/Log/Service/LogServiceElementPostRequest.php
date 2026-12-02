@@ -20,10 +20,10 @@ class LogServiceElementPostRequest
     /**
      * Translations of the title of the entry.
      *
-     * The key is the sid of a language of {@link \WlSdk\Core\Locale\Language\LocaleLanguageSid}, for example `ru`,
-     * the value is the title in that
-     * language. A reader sees the title in the language of their account where it is given, and in English
-     * otherwise.
+     * The key is the sid of a language, the two letters of its code in lower case, for example `ru`; the value is
+     * the
+     * title in that language. A reader sees the title in the language of their account where it is given, and in
+     * English otherwise.
      *
      * @var array|null
      */

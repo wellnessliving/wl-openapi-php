@@ -179,8 +179,8 @@ class NextAvailableDay78GetRequest
     public ?string $k_service = null;
 
     /**
-     * The service bundle whose services are booked by this request. Primary key in the
-     * BundleSql table. An empty string for a booking that is not a bundle.
+     * The service bundle whose services are booked by this request. Primary key of the service bundle. An empty
+     * string for a booking that is not a bundle.
      *
      * It marks the request as a booking of a bundle, which the booking window follows: the window of a bundle is
      * one

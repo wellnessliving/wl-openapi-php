@@ -57,6 +57,13 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1385 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReport`): "All Transactions" report.
  * - 1504 (`Wl\Login\Franchise\Detail\DetailListReport`): Franchise client detail report generator.
  * - 1451 (`Wl\Lead\Franchise\Report\LeadByLocationReport`): "Leads by location" report.
+ * - 2570 (`Wl\Lead\Franchise\Report\EnterpriseLeadReport`): "Leads by location" report of a franchisor on the Next-Gen
+ * Dashboard.
+ *
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
+ * is not changed and stays in the list of
+ *   reports beside this one, and the access to each of them is set by the role separately.
  * - 1697 (`Wl\Mail\History\Report\MailHistoryReport`): "Email History" report.
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
  * limiter.
@@ -301,6 +308,9 @@ class ReportGeneratorReportAbstract
 
     /** "Leads by location" report. */
     public const LeadByLocationReport = 1451;
+
+    /** "Leads by location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseLeadReport = 2570;
 
     /** "Email History" report. */
     public const MailHistoryReport = 1697;
