@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 231.
+ * Last used ID: 236.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -356,6 +356,13 @@ namespace WlSdk;
  *   * When status of a recurrently paid transaction is changed to {@link \WlSdk\RsPayTransactionStatusSid}.
  *
  *   Should be disabled by default according to the task (see link below).
+ * - 236 (`PAY_BANK_FAIL_STUDIO`): A bank payment of a client to the studio failed.
+ *
+ *   Sent to the staff of the studio when a waiting bank payment of Stripe (the Canadian pre-authorized debit or the
+ *   US bank debit) fails after the purchase, so that the studio knows that the client owes the amount again.
+ *
+ *   The class of the email is `Thoth\WlPay\Bank\Fail\Studio\Mail` of SAL, see {@link \WlSdk\RsMailSid}. It is a
+ *   text and not a `@see` link for the reason told at {@link \WlSdk\RsMailSid}.
  * - 228 (`PAY_DISPUTE_FUNDS_FAIL`): Funds of a Stripe dispute must be moved by hand.
  *
  *   Sent to Finance when the recovery of the amount from the studio (the transfer reversal) or the repayment to the
@@ -966,6 +973,9 @@ class RsMailSid
 
     /** Automatic payment success. */
     public const PAY_AUTOMATIC_SUCCESS = 116;
+
+    /** A bank payment of a client to the studio failed. */
+    public const PAY_BANK_FAIL_STUDIO = 236;
 
     /** Funds of a Stripe dispute must be moved by hand. */
     public const PAY_DISPUTE_FUNDS_FAIL = 228;
