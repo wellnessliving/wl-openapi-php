@@ -13,14 +13,14 @@ class AttendanceListByTokenGetResponseListWaitSidBookBackground
     public ?string $none = null;
 
     /**
-     * A background task is queued and waiting to be processed.
+     * A background task is queued, waiting to be processed, or is being processed now.
      *
      * @var string|null
      */
     public ?string $pending = null;
 
     /**
-     * A background task exists but has no scheduled date, indicating a failure.
+     * A background task has stopped with an error and is not being processed.
      *
      * @var string|null
      */
