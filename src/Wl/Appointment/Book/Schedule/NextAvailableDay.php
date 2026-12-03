@@ -25,6 +25,9 @@ class NextAvailableDay
      *  date so the client side can pre-select it in the booking calendar. This request may take longer
      *  than usual on production and uses an extended execution time limit.
      *
+     * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+     *  own confirmed bookings of the same service are excluded.
+     *
      * @return NextAvailableDayGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
