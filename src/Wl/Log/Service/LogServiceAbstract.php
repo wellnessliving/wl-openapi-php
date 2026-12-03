@@ -22,9 +22,21 @@ namespace WlSdk\Wl\Log\Service;
  *   ({@link \WlSdk\Wl\Log\Service\LogServiceElement}). The CID makes one option of the Activity filter, `Tuition
  * Plans`,
  *   whose title is the translation of the name of this class in the context `wl.report.filter.log.class`.
+ * - 2582 (`Wl\Skin\Widget\Log\SkinWidgetServiceLog`): Log of the skins of the React widgets (Schedule, Appointments,
+ * Store, Lead Capture, Events, Assets, Forms).
+ *
+ *   The skins of the React widgets are kept by the widget service, outside the monolith, and the widget service writes
+ *   the entries of this log itself through {@link \WlSdk\Wl\Log\Service\LogServiceElement}: the monolith keeps only
+ * the
+ *   CID. The entries are searched by the checkbox of {@link \WlSdk\Wl\Log\LogBusinessAbstract} in the Activity filter
+ * of Edit Log, so that
+ *   the changes of the legacy and of the React widget skins are one option there.
  */
 class LogServiceAbstract
 {
     /** Log of the changes of the tuition plans, which the Tuitions microservice writes to Edit Log. */
     public const TuitionPlanLog = 2568;
+
+    /** Log of the skins of the React widgets (Schedule, Appointments, Store, Lead Capture, Events, Assets, Forms). */
+    public const SkinWidgetServiceLog = 2582;
 }

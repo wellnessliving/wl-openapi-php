@@ -57,6 +57,28 @@ class LogServiceElementPostRequest
     public ?int $cid_log = null;
 
     /**
+     * The source of the change, one of {@link \WlSdk\Wl\Mode\ModeSid} cases: the Source column of Edit Log shows
+     * it.
+     *
+     * `0` (the default): {@link \WlSdk\Wl\Mode\ModeSid} for a change of a user, {@link \WlSdk\Wl\Mode\ModeSid} for
+     * a change without an
+     * actor.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
+     * The IP address, IPv4 or IPv6, of the person who made the change: the IP column of Edit Log shows it.
+     *
+     * Empty (the default): the address of the server that sends the request.
+     *
+     * @var string|null
+     */
+    public ?string $ip_actor = null;
+
+    /**
      * Key of the business whose entity has changed.
      *
      * @var string|null
@@ -87,6 +109,8 @@ class LogServiceElementPostRequest
             'a_value_new' => $this->a_value_new,
             'a_value_old' => $this->a_value_old,
             'cid_log' => $this->cid_log,
+            'id_mode' => $this->id_mode,
+            'ip_actor' => $this->ip_actor,
             'k_business' => $this->k_business,
             'text_title' => $this->text_title,
             'uid_actor' => $this->uid_actor,
