@@ -96,6 +96,22 @@ class PurchaseReceiptGetResponse
     public ?string $html_receipt = null;
 
     /**
+     * Whether the payment of the purchase is a bank payment that the bank has not confirmed yet.
+     *
+     * `true` if the purchase is paid by a bank transfer (EFT) that waits for the confirmation of the bank, which
+     * can
+     * take up to 5 business days. The money is not collected yet, so the receipt is not a proof of payment: a
+     * client
+     * that draws the receipt by itself from the properties of this API shows a note about it. The same note is
+     * already
+     * at the top of {@link \WlSdk\Wl\Purchase\Receipt\PurchaseReceiptGetResponse::$html_receipt}. `false` for
+     * every other purchase.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_wait_bank = null;
+
+    /**
      * The normalized purchase ID.
      *
      * @var string|null
@@ -146,6 +162,7 @@ class PurchaseReceiptGetResponse
         $this->dtl_purchase = isset($data['dtl_purchase']) ? (string)$data['dtl_purchase'] : null;
         $this->has_signature = isset($data['has_signature']) ? (bool)$data['has_signature'] : null;
         $this->html_receipt = isset($data['html_receipt']) ? (string)$data['html_receipt'] : null;
+        $this->is_wait_bank = isset($data['is_wait_bank']) ? (bool)$data['is_wait_bank'] : null;
         $this->text_purchase_id = isset($data['text_purchase_id']) ? (string)$data['text_purchase_id'] : null;
         $this->text_receipt = isset($data['text_receipt']) ? (string)$data['text_receipt'] : null;
         $this->uid_payor = isset($data['uid_payor']) ? (string)$data['uid_payor'] : null;

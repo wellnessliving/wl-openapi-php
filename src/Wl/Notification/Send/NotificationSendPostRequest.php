@@ -9,6 +9,9 @@ class NotificationSendPostRequest
      *
      * Use {@link \WlSdk\Wl\Notification\Send\NotificationInfo} for more information about available fields.
      *
+     * The field `uid` must be empty when {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty: recipients
+     * are set by `s_uid`.
+     *
      * @var array|null
      */
     public ?array $a_data = null;
@@ -51,6 +54,8 @@ class NotificationSendPostRequest
     /**
      * List of UIDs joined with comma, if notification should be sent to certain recipients.
      * Empty string means to send to all clients of the business or location with proper subscription level.
+     *
+     * Every UID must be an active client of the business, otherwise API returns an error.
      *
      * @var string|null
      */
