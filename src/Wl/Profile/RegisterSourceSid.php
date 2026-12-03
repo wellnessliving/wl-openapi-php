@@ -20,6 +20,14 @@ namespace WlSdk\Wl\Profile;
  *   Independent of {@link \WlSdk\Wl\Profile\RegisterSourceSid}/{@link \WlSdk\Wl\Profile\RegisterSourceSid} - a guest
  * may be
  *    asked for a field even when a registered client is not, and vice versa.
+ * - 9 (`KIOSK`): Source when a user registers on the Self Registration Kiosk.
+ *
+ *   The kiosk asks the sign-up field set: the same fields, levels and order as {@link
+ * \WlSdk\Wl\Profile\RegisterSourceSid}.
+ *   Unlike {@link \WlSdk\Wl\Profile\RegisterSourceSid}, the levels hold for every role, a staff member and an
+ * administrator
+ *   among them, and the Email is always asked. A registration through the kiosk is told apart from a sign-up by
+ *   this value.
  * - 5 (`PURCHASE`): Source when a user registers while making a purchase.
  *
  *   <b>Don't use to edit existing user profile.</b>
@@ -41,6 +49,9 @@ class RegisterSourceSid
 
     /** Source when a guest (an unregistered visitor) books a service or makes a purchase. */
     public const GUEST = 6;
+
+    /** Source when a user registers on the Self Registration Kiosk. */
+    public const KIOSK = 9;
 
     /** Source when a user registers while making a purchase. */
     public const PURCHASE = 5;
