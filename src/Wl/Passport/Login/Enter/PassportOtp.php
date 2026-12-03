@@ -86,10 +86,9 @@ class PassportOtp
      * limit of the submits from the IP address is checked and spent first; only then the request is refused when
      * no
      * account uses the email (`mail-nx`), when the account is an admin (`user-admin`) or a staff member of the
-     * business, active or not (`user-staff`). The account that `get()` sent the code to is signed
-     * in, even if the email gives another account by now; where it is not kept (the cache lost it), the account is
-     * found
-     * by the email again. No account is created.
+     * business, active or not (`user-staff`). The account is found by the email again, as in
+     * `get()`: if the email gives another account by now (the account was merged into another
+     * one), the code is not found for it and is refused. No account is created.
      *
      * @return PassportOtpPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -38,6 +38,10 @@ class Field
      * Updates the configuration of the specified progress field, validating measurement unit, type, and title
      * constraints before persisting the changes. Logs the change when the field data is modified.
      *
+     * This is a partial update: only the values that are sent change. A value that is not sent keeps the saved
+     * one,
+     * so a flag is switched off only by sending `false`.
+     *
      * @return FieldPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

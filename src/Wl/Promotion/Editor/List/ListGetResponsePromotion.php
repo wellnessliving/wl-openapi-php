@@ -95,6 +95,15 @@ class ListGetResponsePromotion
     public ?int $id_program = null;
 
     /**
+     * The service category of the program of the Purchase Option. One of the {@link \WlSdk\RsProgramCategorySid}
+     * constants.
+     *
+     * @var int|null
+     * @see \WlSdk\RsProgramCategorySid
+     */
+    public ?int $id_program_category = null;
+
+    /**
      * The type of the Purchase Option. One of the {@link \WlSdk\RsProgramTypeSid} constants.
      *
      * @var int|null
@@ -259,6 +268,7 @@ class ListGetResponsePromotion
         $this->i_client = isset($data['i_client']) ? (int)$data['i_client'] : null;
         $this->i_quantity_limit = isset($data['i_quantity_limit']) ? (int)$data['i_quantity_limit'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
+        $this->id_program_category = isset($data['id_program_category']) ? (int)$data['id_program_category'] : null;
         $this->id_program_type = isset($data['id_program_type']) ? (int)$data['id_program_type'] : null;
         $this->is_active = isset($data['is_active']) ? (bool)$data['is_active'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;

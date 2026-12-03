@@ -39,7 +39,8 @@ class Skin
      * Saves the specified skin fields.
      *
      * Applies the given field values to the skin data and logs the change when any field value has
-     *  actually changed.
+     *  actually changed. The other values of the skin and its name, custom LESS, location, redirect and thank-you
+     *  text keep their stored values.
      *
      * The skin of a schedule widget keeps the list of its staff members in the option `a_uid_staff` of the field
      *  `filter-show`, by their user keys. The deprecated option `a_staff`, by their staff keys, is still taken: it

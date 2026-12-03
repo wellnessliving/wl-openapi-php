@@ -79,6 +79,17 @@ class ActionWritePostRequest
     public ?bool $is_auto_renewal = null;
 
     /**
+     * Whether the clients see the custom rule.
+     *
+     * `true` if the clients see the rule, `false` if they do not. `null` leaves it unchanged. Only a custom rule
+     * takes
+     * it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_public = null;
+
+    /**
      * Business key.
      *
      * `null` if not set yet.
@@ -110,6 +121,10 @@ class ActionWritePostRequest
      *
      * `null` if not set yet.
      *
+     * DELETE: the rule to delete, with the points that the clients earned by it. Only a rule of a type that may
+     * have
+     * several rules is deleted. `null` to turn off a type of the rules by `id_reward_score` instead.
+     *
      * @var string|null
      */
     public ?string $k_reward_action = null;
@@ -132,6 +147,16 @@ class ActionWritePostRequest
      */
     public ?string $k_shop_product = null;
 
+    /**
+     * The title of the custom rule.
+     *
+     * The spaces around it are removed; it may not be empty and is at most 2048 characters long. `null` leaves it
+     * unchanged. Only a custom rule takes it.
+     *
+     * @var string|null
+     */
+    public ?string $s_title = null;
+
     public function params(): array
     {
         return array_filter(
@@ -144,12 +169,14 @@ class ActionWritePostRequest
             'id_duration' => $this->id_duration,
             'is_account_credit' => $this->is_account_credit,
             'is_auto_renewal' => $this->is_auto_renewal,
+            'is_public' => $this->is_public,
             'k_business' => $this->k_business,
             'k_class' => $this->k_class,
             'k_promotion' => $this->k_promotion,
             'k_reward_action' => $this->k_reward_action,
             'k_service' => $this->k_service,
             'k_shop_product' => $this->k_shop_product,
+            's_title' => $this->s_title,
             ],
             static fn ($v) => $v !== null
         );
