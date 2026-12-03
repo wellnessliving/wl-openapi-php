@@ -24,7 +24,7 @@ class WaiverSetting
      * and
      * the number of the clients who signed the saved text. A franchisee whose franchisor makes the clients sign
      * one
-     * waiver across all the locations gets the waiver of the franchisor.
+     * waiver across all the locations gets the waiver of the franchisor, without the number of the signed waivers.
      *
      * @return WaiverSettingGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

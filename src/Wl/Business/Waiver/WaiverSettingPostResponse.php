@@ -12,7 +12,11 @@ class WaiverSettingPostResponse
      * text.
      * A new text makes them old, and then the clients sign the waiver again.
      *
-     * `0` if no client signed the saved text.
+     * `0` if no client signed the saved text. `0` also for a franchisee whose franchisor makes the clients sign
+     * one
+     * waiver across all the locations: the signatures belong to the franchisor, and the franchisee can not change
+     * the
+     * text, so no change of its own makes a client sign again.
      *
      * @var int|null
      */

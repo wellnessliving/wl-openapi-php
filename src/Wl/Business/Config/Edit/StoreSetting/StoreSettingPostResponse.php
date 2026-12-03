@@ -37,6 +37,27 @@ class StoreSettingPostResponse
     public ?array $a_pay_method = null;
 
     /**
+     * The sales taxes of the business, each with the locations where it applies.
+     *
+     * In a POST request: the new list, which replaces the saved one. A tax with a key is changed, a tax without a
+     * key
+     * is created, and a saved tax that is not in the list is removed. The name of a tax is required and unique in
+     * the
+     * list; a new or a changed name is 50 characters at most, while a saved longer name is accepted unchanged. The
+     * value is from `0.001` to `1000`. The tax applies either to all the locations of the business or to a list of
+     * its active locations. `null` if it is not sent: the taxes are kept. An empty list can not be sent by a form,
+     * so
+     * all the taxes are removed by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
+     *
+     * In the result: the saved taxes.
+     *
+     * Each element:
+     *
+     * @var StoreSettingPostResponseTax[]|null
+     */
+    public ?array $a_tax = null;
+
+    /**
      * The preset tip percentages that are offered at checkout, for example `15.00`.
      *
      * In a POST request: the new list, which replaces the saved one while preset tips are on
@@ -202,6 +223,7 @@ class StoreSettingPostResponse
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
         $this->a_pay_method = isset($data['a_pay_method']) ? (array)$data['a_pay_method'] : null;
+        $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new StoreSettingPostResponseTax((array)$item), (array)$data['a_tax']) : null;
         $this->a_tip_percent = isset($data['a_tip_percent']) ? (array)$data['a_tip_percent'] : null;
         $this->id_commission_type = isset($data['id_commission_type']) ? (int)$data['id_commission_type'] : null;
         $this->id_commission_type_ach = isset($data['id_commission_type_ach']) ? (int)$data['id_commission_type_ach'] : null;

@@ -41,6 +41,27 @@ class StoreSettingPostRequest
     public ?array $a_pay_method = null;
 
     /**
+     * The sales taxes of the business, each with the locations where it applies.
+     *
+     * In a POST request: the new list, which replaces the saved one. A tax with a key is changed, a tax without a
+     * key
+     * is created, and a saved tax that is not in the list is removed. The name of a tax is required and unique in
+     * the
+     * list; a new or a changed name is 50 characters at most, while a saved longer name is accepted unchanged. The
+     * value is from `0.001` to `1000`. The tax applies either to all the locations of the business or to a list of
+     * its active locations. `null` if it is not sent: the taxes are kept. An empty list can not be sent by a form,
+     * so
+     * all the taxes are removed by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
+     *
+     * In the result: the saved taxes.
+     *
+     * Each element:
+     *
+     * @var array[]|null
+     */
+    public ?array $a_tax = null;
+
+    /**
      * The preset tip percentages that are offered at checkout, for example `15.00`.
      *
      * In a POST request: the new list, which replaces the saved one while preset tips are on
@@ -107,6 +128,20 @@ class StoreSettingPostRequest
      * @var bool|null
      */
     public ?bool $is_apply_surcharge_ach = null;
+
+    /**
+     * `true` to remove all the sales taxes of the business.
+     *
+     * The same as an empty list of {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax}, which a form can not send.
+     * Must not be sent
+     * together with a list of the taxes that is not empty. `false` or `null` if it is not sent: the taxes are
+     * saved by
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_clear = null;
 
     /**
      * Whether the business accepts tips at checkout.
@@ -209,11 +244,13 @@ class StoreSettingPostRequest
             'k_business' => $this->k_business,
             'a_card_system' => $this->a_card_system,
             'a_pay_method' => $this->a_pay_method,
+            'a_tax' => $this->a_tax,
             'a_tip_percent' => $this->a_tip_percent,
             'id_commission_type' => $this->id_commission_type,
             'id_commission_type_ach' => $this->id_commission_type_ach,
             'is_apply_surcharge' => $this->is_apply_surcharge,
             'is_apply_surcharge_ach' => $this->is_apply_surcharge_ach,
+            'is_tax_clear' => $this->is_tax_clear,
             'is_tip' => $this->is_tip,
             'is_tip_no' => $this->is_tip_no,
             'is_tip_predefine' => $this->is_tip_predefine,
