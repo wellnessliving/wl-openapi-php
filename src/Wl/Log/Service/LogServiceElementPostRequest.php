@@ -57,8 +57,8 @@ class LogServiceElementPostRequest
     public ?int $cid_log = null;
 
     /**
-     * The source of the change, one of {@link \WlSdk\Wl\Mode\ModeSid} cases: the Source column of Edit Log shows
-     * it.
+     * The source of the change. One of {@link \WlSdk\Wl\Mode\ModeSid} constants: the Source column of Edit Log
+     * shows it.
      *
      * `0` (the default): {@link \WlSdk\Wl\Mode\ModeSid} for a change of a user, {@link \WlSdk\Wl\Mode\ModeSid} for
      * a change without an

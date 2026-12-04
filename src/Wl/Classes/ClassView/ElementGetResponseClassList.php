@@ -21,6 +21,29 @@ class ElementGetResponseClassList
     public ?ElementGetResponseClassListConfig $a_config = null;
 
     /**
+     * Keys are client type keys.
+     * Values are the titles of the client types.
+     * The active client types that can book the class online when `id_bookable` is
+     * {@link \WlSdk\Wl\Service\BookableSid}. Empty otherwise.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var array|null
+     */
+    public ?array $a_login_type_restriction = null;
+
+    /**
+     * Keys are client group keys.
+     * Values are the titles of the client groups.
+     * The client groups that can book the class online when `id_bookable` is {@link
+     * \WlSdk\Wl\Service\BookableSid}.
+     * Empty otherwise.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var array|null
+     */
+    public ?array $a_member_group_restriction = null;
+
+    /**
      * Tags for quick search.
      *
      * @var ElementGetResponseClassListSearchTag|null
@@ -101,6 +124,15 @@ class ElementGetResponseClassList
      * @var int|null
      */
     public ?int $i_age_to_year = null;
+
+    /**
+     * How the class can be booked online by clients. One of {@link \WlSdk\Wl\Service\BookableSid} constants.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Service\BookableSid
+     */
+    public ?int $id_bookable = null;
 
     /**
      * Determines whether age restriction exist and should be taken into account prior to booking this class/event.
@@ -225,6 +257,8 @@ class ElementGetResponseClassList
     {
         $this->a_schedule = isset($data['a_schedule']) ? new ElementGetResponseClassListSchedule((array)$data['a_schedule']) : null;
         $this->a_config = isset($data['a_config']) ? new ElementGetResponseClassListConfig((array)$data['a_config']) : null;
+        $this->a_login_type_restriction = isset($data['a_login_type_restriction']) ? (array)$data['a_login_type_restriction'] : null;
+        $this->a_member_group_restriction = isset($data['a_member_group_restriction']) ? (array)$data['a_member_group_restriction'] : null;
         $this->a_search_tag = isset($data['a_search_tag']) ? new ElementGetResponseClassListSearchTag((array)$data['a_search_tag']) : null;
         $this->a_visits_required = isset($data['a_visits_required']) ? new ElementGetResponseClassListVisitsRequired((array)$data['a_visits_required']) : null;
         $this->has_own_image = isset($data['has_own_image']) ? (bool)$data['has_own_image'] : null;
@@ -236,6 +270,7 @@ class ElementGetResponseClassList
         $this->i_age_to = isset($data['i_age_to']) ? (int)$data['i_age_to'] : null;
         $this->i_age_to_month = isset($data['i_age_to_month']) ? (int)$data['i_age_to_month'] : null;
         $this->i_age_to_year = isset($data['i_age_to_year']) ? (int)$data['i_age_to_year'] : null;
+        $this->id_bookable = isset($data['id_bookable']) ? (int)$data['id_bookable'] : null;
         $this->is_age_public = isset($data['is_age_public']) ? (bool)$data['is_age_public'] : null;
         $this->is_bookable = isset($data['is_bookable']) ? (bool)$data['is_bookable'] : null;
         $this->is_online_private = isset($data['is_online_private']) ? (bool)$data['is_online_private'] : null;

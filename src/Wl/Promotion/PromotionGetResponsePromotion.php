@@ -121,6 +121,18 @@ class PromotionGetResponsePromotion
     public ?int $id_duration_type = null;
 
     /**
+     * The scheme of processing of on-hold periods of the purchases of this Purchase Option.
+     * One of {@link \WlSdk\Wl\Promotion\Pay\PromotionPayHoldSid} constants for a membership, `0` for the other
+     * types that can be put on
+     * hold. Present only for a user with access to the backend of the business and only for a Purchase Option
+     * that can be put on hold; for a type other than a membership, only when its hold settings were saved.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Pay\PromotionPayHoldSid
+     */
+    public ?int $id_hold = null;
+
+    /**
      * The Purchase Option type. For more information, see {@link \WlSdk\RsProgramSid}.
      *
      * @var int|null
@@ -149,6 +161,15 @@ class PromotionGetResponsePromotion
      * @var bool|null
      */
     public ?bool $is_business_wide = null;
+
+    /**
+     * `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise.
+     * Present only for a user with access to the backend of the business and only for a Purchase Option that can
+     * be put on hold: a membership, a pass, a limited pass or a duration pass.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_hold = null;
 
     /**
      * If `true`, this promotion is for introductory clients. Otherwise, this will be `false`.
@@ -277,10 +298,12 @@ class PromotionGetResponsePromotion
         $this->i_payment_period = isset($data['i_payment_period']) ? (int)$data['i_payment_period'] : null;
         $this->id_duration = isset($data['id_duration']) ? (int)$data['id_duration'] : null;
         $this->id_duration_type = isset($data['id_duration_type']) ? (int)$data['id_duration_type'] : null;
+        $this->id_hold = isset($data['id_hold']) ? (int)$data['id_hold'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
         $this->id_restriction = isset($data['id_restriction']) ? (int)$data['id_restriction'] : null;
         $this->is_active = isset($data['is_active']) ? (bool)$data['is_active'] : null;
         $this->is_business_wide = isset($data['is_business_wide']) ? (bool)$data['is_business_wide'] : null;
+        $this->is_hold = isset($data['is_hold']) ? (bool)$data['is_hold'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;
         $this->is_online = isset($data['is_online']) ? (bool)$data['is_online'] : null;
         $this->is_payroll = isset($data['is_payroll']) ? (bool)$data['is_payroll'] : null;
