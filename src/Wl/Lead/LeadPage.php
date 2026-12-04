@@ -23,8 +23,9 @@ class LeadPage
      * Returns the settings applied to a new lead (the welcome email and the promotion given to the lead) and the
      * profile fields of the form of a new lead, with their order and whether they are active and required. The
      * values
-     * are returned whatever the plan of the business is. The business is taken from
-     * {@link \WlSdk\Wl\Lead\LeadPage}.
+     * are returned only for a business on the Advanced plan or higher, the same as the POST saves them. The
+     * business
+     * is taken from {@link \WlSdk\Wl\Lead\LeadPage}.
      *
      * @return LeadPageGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
