@@ -24,6 +24,10 @@ class SignOut
      * handle the logout, then clears the current session. Throws an error if the user is authenticated
      * via SAML SSO, as API-based logout is not supported in that case.
      *
+     * A user who has signed in through `FusionAuth` is not signed out here when the client can redirect the window
+     * ({@link \WlSdk\Core\Passport\Login\SignOut\SignOut}): the sign-out is done by the controller, to which the
+     * address is returned.
+     *
      * @return SignOutPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
