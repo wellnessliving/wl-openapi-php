@@ -20,6 +20,10 @@ class SignInUrl
     /**
      * Makes the address of the sign-in on `FusionAuth`.
      *
+     * Signs the return URL, so that the sign-in page of `FusionAuth` accepts it, and gives the address of the page
+     * that
+     * starts the sign-in. The address is empty if the application must show its own sign-in form.
+     *
      * @return SignInUrlGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
