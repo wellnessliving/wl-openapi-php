@@ -144,6 +144,39 @@ class StoreSettingPostRequest
     public ?bool $is_tax_clear = null;
 
     /**
+     * Whether the sales taxes apply to products by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `true` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_product = null;
+
+    /**
+     * Whether the sales taxes apply to purchase options by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_promotion = null;
+
+    /**
+     * Whether the sales taxes apply to services by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_visit = null;
+
+    /**
      * Whether the business accepts tips at checkout.
      *
      * In a POST request: the new value. While tips are off, {@link
@@ -251,6 +284,9 @@ class StoreSettingPostRequest
             'is_apply_surcharge' => $this->is_apply_surcharge,
             'is_apply_surcharge_ach' => $this->is_apply_surcharge_ach,
             'is_tax_clear' => $this->is_tax_clear,
+            'is_tax_product' => $this->is_tax_product,
+            'is_tax_promotion' => $this->is_tax_promotion,
+            'is_tax_visit' => $this->is_tax_visit,
             'is_tip' => $this->is_tip,
             'is_tip_no' => $this->is_tip_no,
             'is_tip_predefine' => $this->is_tip_predefine,

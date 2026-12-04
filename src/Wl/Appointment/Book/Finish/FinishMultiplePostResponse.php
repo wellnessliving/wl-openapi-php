@@ -8,7 +8,9 @@ namespace WlSdk\Wl\Appointment\Book\Finish;
 class FinishMultiplePostResponse
 {
     /**
-     * The booked appointments. Every element has the key:
+     * The booked appointments. Every element has the keys:
+     *
+     * An element may hold other keys, which depend on the way of the booking and are not a part of the contract.
      *
      * @var FinishMultiplePostResponseAppointment[]|null
      */

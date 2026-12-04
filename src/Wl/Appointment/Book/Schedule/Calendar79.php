@@ -1,0 +1,39 @@
+<?php
+
+namespace WlSdk\Wl\Appointment\Book\Schedule;
+
+use WlSdk\WlSdkClient;
+
+/**
+ * Retrieves a list with all calendar days in specified period with available and unavailable appointment booking
+ * schedule.
+ */
+class Calendar79
+{
+    /** @var WlSdkClient */
+    private $client;
+
+    public function __construct(WlSdkClient $client)
+    {
+        $this->client = $client;
+    }
+
+    /**
+     * Retrieves a list with all calendar days in specified period with available and unavailable appointment booking schedule.
+     *
+     * Returns each day in the requested month marked as available or unavailable for booking the given
+     *  service at the given location. Availability is determined by the business schedule, holidays,
+     *  and staff availability for the selected date range.
+     *
+     * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
+     *  own confirmed bookings of the same service are excluded.
+     *
+     * @return Calendar79GetResponse
+     * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
+     * @throws \RuntimeException On network or cURL error.
+     */
+    public function get(Calendar79GetRequest $request): Calendar79GetResponse
+    {
+        return new Calendar79GetResponse($this->client->request('/Wl/Appointment/Book/Schedule/Calendar79.json', $request->params(), 'GET'));
+    }
+}

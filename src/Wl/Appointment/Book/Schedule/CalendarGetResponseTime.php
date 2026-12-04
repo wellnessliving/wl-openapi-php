@@ -76,7 +76,8 @@ class CalendarGetResponseTime
      * Populated only when no specific staff member is requested and the booking is not back-to-back.
      * When {@link \WlSdk\Wl\Appointment\Book\Schedule\DayTime} is set, this is a staff member from that list.
      *
-     * `'0'` when not applicable or for asset bookings.
+     * `'0'` when not applicable or for asset bookings, and for an appointment type with several staff members
+     * on one appointment, which one staff member does not describe.
      *
      * @var string|null
      */

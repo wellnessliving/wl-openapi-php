@@ -22,8 +22,11 @@ class StoreSetting
      *
      * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the
      * preset
-     * tip percentages, the surcharges of credit card and ACH payments, and the sales taxes with their locations. A
-     * business that has not chosen its payment methods gets the default ones.
+     * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the
+     * kinds
+     * of items the taxes apply to, and the name of the currency. A business that has not chosen its payment
+     * methods
+     * gets the default ones.
      *
      * @return StoreSettingGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

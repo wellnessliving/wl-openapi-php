@@ -40,6 +40,17 @@ class InfoGetResponse
     public ?InfoGetResponseRepeat $a_repeat = null;
 
     /**
+     * How the request of the appointment was answered and who answered it, or `null` if the appointment was not
+     * requested or its request is not answered yet:
+     *
+     * The first answer counts for every staff member of an appointment of several staff members, so this tells a
+     * staff member who answers later that the request was answered already, by whom and how.
+     *
+     * @var InfoGetResponseRequestAnswer|null
+     */
+    public ?InfoGetResponseRequestAnswer $a_request_answer = null;
+
+    /**
      * List of assets used by this appointment. Each element contains:
      *
      * @var InfoGetResponseResource[]|null
@@ -52,6 +63,14 @@ class InfoGetResponse
      * @var InfoGetResponseShopProductOption[]|null
      */
     public ?array $a_shop_product_option = null;
+
+    /**
+     * Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`), then the
+     * others in their order. Empty if no staff member conducts it (an asset is booked).
+     *
+     * @var string[]|null
+     */
+    public ?array $a_uid_staff_list = null;
 
     /**
      * Date/time of appointment in location timezone.
@@ -227,8 +246,10 @@ class InfoGetResponse
         $this->a_previous = isset($data['a_previous']) ? new InfoGetResponsePrevious((array)$data['a_previous']) : null;
         $this->a_question = isset($data['a_question']) ? array_map(static fn ($item) => new InfoGetResponseQuestion((array)$item), (array)$data['a_question']) : null;
         $this->a_repeat = isset($data['a_repeat']) ? new InfoGetResponseRepeat((array)$data['a_repeat']) : null;
+        $this->a_request_answer = isset($data['a_request_answer']) ? new InfoGetResponseRequestAnswer((array)$data['a_request_answer']) : null;
         $this->a_resource = isset($data['a_resource']) ? array_map(static fn ($item) => new InfoGetResponseResource((array)$item), (array)$data['a_resource']) : null;
         $this->a_shop_product_option = isset($data['a_shop_product_option']) ? array_map(static fn ($item) => new InfoGetResponseShopProductOption((array)$item), (array)$data['a_shop_product_option']) : null;
+        $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
         $this->i_color_background = isset($data['i_color_background']) ? (int)$data['i_color_background'] : null;
         $this->i_color_border = isset($data['i_color_border']) ? (int)$data['i_color_border'] : null;

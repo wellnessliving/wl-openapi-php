@@ -26,6 +26,15 @@ class PaymentMultipleGetResponseClientService
     public ?PaymentMultipleGetResponseClientServicePromotionOwned $a_promotion_owned = null;
 
     /**
+     * The staff members of the appointment, the main one first, for the tip rows of a shared appointment
+     * (WL-27036): one tip row for each. One element for an appointment of one staff member and while the feature
+     * {@link \WlSdk\Wl\FeatureFlag\BusinessFeatureFlagAbstract} is off for the business, empty for an asset.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_uid_staff_list = null;
+
+    /**
      * `true` if appointment has unpaid add-ons, otherwise `false`.
      *
      * @var bool|null
@@ -100,6 +109,7 @@ class PaymentMultipleGetResponseClientService
         $this->a_addon = isset($data['a_addon']) ? new PaymentMultipleGetResponseClientServiceAddon((array)$data['a_addon']) : null;
         $this->a_promotion_applicable = isset($data['a_promotion_applicable']) ? new PaymentMultipleGetResponseClientServicePromotionApplicable((array)$data['a_promotion_applicable']) : null;
         $this->a_promotion_owned = isset($data['a_promotion_owned']) ? new PaymentMultipleGetResponseClientServicePromotionOwned((array)$data['a_promotion_owned']) : null;
+        $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->has_unpaid_addon = isset($data['has_unpaid_addon']) ? (bool)$data['has_unpaid_addon'] : null;
         $this->is_pay_need = isset($data['is_pay_need']) ? (bool)$data['is_pay_need'] : null;
         $this->is_required = isset($data['is_required']) ? (bool)$data['is_required'] : null;

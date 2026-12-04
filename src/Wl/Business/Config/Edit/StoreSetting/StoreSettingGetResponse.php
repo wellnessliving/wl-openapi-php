@@ -126,6 +126,39 @@ class StoreSettingGetResponse
     public ?bool $is_apply_surcharge_ach = null;
 
     /**
+     * Whether the sales taxes apply to products by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `true` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_product = null;
+
+    /**
+     * Whether the sales taxes apply to purchase options by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_promotion = null;
+
+    /**
+     * Whether the sales taxes apply to services by default.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_visit = null;
+
+    /**
      * Whether the business accepts tips at checkout.
      *
      * In a POST request: the new value. While tips are off, {@link
@@ -219,6 +252,15 @@ class StoreSettingGetResponse
      */
     public ?string $m_surcharge_ach = null;
 
+    /**
+     * The name of the currency of the business, for example `Canadian dollars`.
+     *
+     * Read only: the currency follows the country of the business, set in its general information.
+     *
+     * @var string|null
+     */
+    public ?string $text_currency = null;
+
     public function __construct(array $data)
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
@@ -229,11 +271,15 @@ class StoreSettingGetResponse
         $this->id_commission_type_ach = isset($data['id_commission_type_ach']) ? (int)$data['id_commission_type_ach'] : null;
         $this->is_apply_surcharge = isset($data['is_apply_surcharge']) ? (bool)$data['is_apply_surcharge'] : null;
         $this->is_apply_surcharge_ach = isset($data['is_apply_surcharge_ach']) ? (bool)$data['is_apply_surcharge_ach'] : null;
+        $this->is_tax_product = isset($data['is_tax_product']) ? (bool)$data['is_tax_product'] : null;
+        $this->is_tax_promotion = isset($data['is_tax_promotion']) ? (bool)$data['is_tax_promotion'] : null;
+        $this->is_tax_visit = isset($data['is_tax_visit']) ? (bool)$data['is_tax_visit'] : null;
         $this->is_tip = isset($data['is_tip']) ? (bool)$data['is_tip'] : null;
         $this->is_tip_no = isset($data['is_tip_no']) ? (bool)$data['is_tip_no'] : null;
         $this->is_tip_predefine = isset($data['is_tip_predefine']) ? (bool)$data['is_tip_predefine'] : null;
         $this->is_tip_sign = isset($data['is_tip_sign']) ? (bool)$data['is_tip_sign'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_surcharge_ach = isset($data['m_surcharge_ach']) ? (string)$data['m_surcharge_ach'] : null;
+        $this->text_currency = isset($data['text_currency']) ? (string)$data['text_currency'] : null;
     }
 }
