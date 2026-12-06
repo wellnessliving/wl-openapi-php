@@ -104,6 +104,23 @@ class StoreSettingPostResponse
     public ?int $id_commission_type_ach = null;
 
     /**
+     * The location that is selected by default for a staff member at checkout. One of {@link
+     * \WlSdk\Wl\Business\Config\LocationDefaultSid}
+     * constants.
+     *
+     * In a POST request: the new location. It is saved only while staff members must select a location at checkout
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_location_select}), and is
+     * ignored otherwise. `null` if it is not sent: the saved
+     * location is kept, and no location is selected by default when staff members start to select one.
+     *
+     * In the result: the saved location. `null` while staff members do not select a location at checkout.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Business\Config\LocationDefaultSid
+     */
+    public ?int $id_location_default = null;
+
+    /**
      * Whether a surcharge is added to credit card payments.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -124,6 +141,65 @@ class StoreSettingPostResponse
      * @var bool|null
      */
     public ?bool $is_apply_surcharge_ach = null;
+
+    /**
+     * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
+     * instead of typing it.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_discount_code_mode_select = null;
+
+    /**
+     * Whether clients may buy in the online store as a guest, without signing in or creating an account.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_guest_purchase = null;
+
+    /**
+     * Whether clients must select a location at checkout in the online store.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_client_select = null;
+
+    /**
+     * Whether the online store shows the purchase options of all the locations, not only of the location that the
+     * client chose.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_regardless = null;
+
+    /**
+     * Whether staff members must select a location at checkout.
+     *
+     * In a POST request: the new value. While it is off, the location selected by default
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$id_location_default}) is not
+     * kept. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_select = null;
 
     /**
      * Whether the sales taxes apply to products by default.
@@ -261,6 +337,25 @@ class StoreSettingPostResponse
      */
     public ?string $text_currency = null;
 
+    /**
+     * The URL of the page of the discount codes of the business, where the codes listed at staff checkout are
+     * managed.
+     *
+     * Empty if the current user may not manage the discount codes.
+     *
+     * @var string|null
+     */
+    public ?string $url_discount_code = null;
+
+    /**
+     * The URL of the page of the fields of the client profile, where the fields that a guest fills in are set.
+     *
+     * Empty if the current user may not edit the fields of the client profile.
+     *
+     * @var string|null
+     */
+    public ?string $url_field = null;
+
     public function __construct(array $data)
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
@@ -269,8 +364,14 @@ class StoreSettingPostResponse
         $this->a_tip_percent = isset($data['a_tip_percent']) ? (array)$data['a_tip_percent'] : null;
         $this->id_commission_type = isset($data['id_commission_type']) ? (int)$data['id_commission_type'] : null;
         $this->id_commission_type_ach = isset($data['id_commission_type_ach']) ? (int)$data['id_commission_type_ach'] : null;
+        $this->id_location_default = isset($data['id_location_default']) ? (int)$data['id_location_default'] : null;
         $this->is_apply_surcharge = isset($data['is_apply_surcharge']) ? (bool)$data['is_apply_surcharge'] : null;
         $this->is_apply_surcharge_ach = isset($data['is_apply_surcharge_ach']) ? (bool)$data['is_apply_surcharge_ach'] : null;
+        $this->is_discount_code_mode_select = isset($data['is_discount_code_mode_select']) ? (bool)$data['is_discount_code_mode_select'] : null;
+        $this->is_guest_purchase = isset($data['is_guest_purchase']) ? (bool)$data['is_guest_purchase'] : null;
+        $this->is_location_client_select = isset($data['is_location_client_select']) ? (bool)$data['is_location_client_select'] : null;
+        $this->is_location_regardless = isset($data['is_location_regardless']) ? (bool)$data['is_location_regardless'] : null;
+        $this->is_location_select = isset($data['is_location_select']) ? (bool)$data['is_location_select'] : null;
         $this->is_tax_product = isset($data['is_tax_product']) ? (bool)$data['is_tax_product'] : null;
         $this->is_tax_promotion = isset($data['is_tax_promotion']) ? (bool)$data['is_tax_promotion'] : null;
         $this->is_tax_visit = isset($data['is_tax_visit']) ? (bool)$data['is_tax_visit'] : null;
@@ -281,5 +382,7 @@ class StoreSettingPostResponse
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_surcharge_ach = isset($data['m_surcharge_ach']) ? (string)$data['m_surcharge_ach'] : null;
         $this->text_currency = isset($data['text_currency']) ? (string)$data['text_currency'] : null;
+        $this->url_discount_code = isset($data['url_discount_code']) ? (string)$data['url_discount_code'] : null;
+        $this->url_field = isset($data['url_field']) ? (string)$data['url_field'] : null;
     }
 }

@@ -10,6 +10,9 @@ namespace WlSdk\Core\Drive;
  * - 1 (`GIF`): Gif image.
  * - 2 (`JPEG`): Jpeg image.
  * - 3 (`PNG`): Png image.
+ * - 5 (`SVG`): Svg image.
+ *
+ *   A file of this type is stored only when a save asks for it by the parameter `can_svg_image`.
  */
 class DriveTypeSid
 {
@@ -24,4 +27,7 @@ class DriveTypeSid
 
     /** Png image. */
     public const PNG = 3;
+
+    /** Svg image. */
+    public const SVG = 5;
 }

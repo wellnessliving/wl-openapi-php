@@ -108,6 +108,23 @@ class StoreSettingPostRequest
     public ?int $id_commission_type_ach = null;
 
     /**
+     * The location that is selected by default for a staff member at checkout. One of {@link
+     * \WlSdk\Wl\Business\Config\LocationDefaultSid}
+     * constants.
+     *
+     * In a POST request: the new location. It is saved only while staff members must select a location at checkout
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_location_select}), and is
+     * ignored otherwise. `null` if it is not sent: the saved
+     * location is kept, and no location is selected by default when staff members start to select one.
+     *
+     * In the result: the saved location. `null` while staff members do not select a location at checkout.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Business\Config\LocationDefaultSid
+     */
+    public ?int $id_location_default = null;
+
+    /**
      * Whether a surcharge is added to credit card payments.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -128,6 +145,65 @@ class StoreSettingPostRequest
      * @var bool|null
      */
     public ?bool $is_apply_surcharge_ach = null;
+
+    /**
+     * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
+     * instead of typing it.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_discount_code_mode_select = null;
+
+    /**
+     * Whether clients may buy in the online store as a guest, without signing in or creating an account.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_guest_purchase = null;
+
+    /**
+     * Whether clients must select a location at checkout in the online store.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_client_select = null;
+
+    /**
+     * Whether the online store shows the purchase options of all the locations, not only of the location that the
+     * client chose.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_regardless = null;
+
+    /**
+     * Whether staff members must select a location at checkout.
+     *
+     * In a POST request: the new value. While it is off, the location selected by default
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$id_location_default}) is not
+     * kept. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_select = null;
 
     /**
      * `true` to remove all the sales taxes of the business.
@@ -281,8 +357,14 @@ class StoreSettingPostRequest
             'a_tip_percent' => $this->a_tip_percent,
             'id_commission_type' => $this->id_commission_type,
             'id_commission_type_ach' => $this->id_commission_type_ach,
+            'id_location_default' => $this->id_location_default,
             'is_apply_surcharge' => $this->is_apply_surcharge,
             'is_apply_surcharge_ach' => $this->is_apply_surcharge_ach,
+            'is_discount_code_mode_select' => $this->is_discount_code_mode_select,
+            'is_guest_purchase' => $this->is_guest_purchase,
+            'is_location_client_select' => $this->is_location_client_select,
+            'is_location_regardless' => $this->is_location_regardless,
+            'is_location_select' => $this->is_location_select,
             'is_tax_clear' => $this->is_tax_clear,
             'is_tax_product' => $this->is_tax_product,
             'is_tax_promotion' => $this->is_tax_promotion,

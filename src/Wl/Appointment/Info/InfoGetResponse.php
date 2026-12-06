@@ -44,7 +44,9 @@ class InfoGetResponse
      * requested or its request is not answered yet:
      *
      * The first answer counts for every staff member of an appointment of several staff members, so this tells a
-     * staff member who answers later that the request was answered already, by whom and how.
+     * staff member who answers later that the request was answered already, by whom and how. It is given to a
+     * staff
+     * member of the business or an administrator only, `null` for a client.
      *
      * @var InfoGetResponseRequestAnswer|null
      */
@@ -130,6 +132,22 @@ class InfoGetResponse
     public ?int $id_virtual_provider = null;
 
     /**
+     * Whether a user marked the appointment as cancelled or as a no-show.
+     *
+     * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business
+     * (then
+     * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
+     * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+     *
+     * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
+     * current
+     * user has no staff access to the appointment (a client who reads their own appointment).
+     *
+     * @var bool|null
+     */
+    public ?bool $is_cancel_staff = null;
+
+    /**
      * Whether the booking was made as a Phone Call.
      *
      * This is the type of the service at the time of booking. It stays `true` after the service is switched to
@@ -209,6 +227,32 @@ class InfoGetResponse
     public ?string $k_staff = null;
 
     /**
+     * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
+     *
+     * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff
+     * member
+     * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+     *
+     * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
+     * current user has no staff access to the appointment (a client who reads their own appointment).
+     *
+     * @var string|null
+     */
+    public ?string $text_cancel_name = null;
+
+    /**
+     * The reason of the cancel, as it was entered when the appointment was cancelled.
+     *
+     * An empty string if no reason was given, if the appointment is not marked as cancelled (early or late) or as
+     * a
+     * no-show, and if the current user has no staff access to the appointment (a client who reads their
+     * own appointment).
+     *
+     * @var string|null
+     */
+    public ?string $text_cancel_reason = null;
+
+    /**
      * Phone number the staff calls for this Phone Call booking.
      *
      * The number in the international E.164 format, for example `+15550101001`.
@@ -240,6 +284,18 @@ class InfoGetResponse
      */
     public ?string $uid_staff = null;
 
+    /**
+     * The absolute URL of the profile of the staff member named in `text_cancel_name`, for example
+     * `https://example.com/rs/staff-edit.html?k_staff=12345`.
+     *
+     * An empty string if `text_cancel_name` is not the name of an active staff member of the business, if the
+     * appointment is not marked as cancelled (early or late) or as a no-show, and if the current user has no staff
+     * access to the appointment (a client who reads their own appointment).
+     *
+     * @var string|null
+     */
+    public ?string $url_cancel_staff = null;
+
     public function __construct(array $data)
     {
         $this->a_next = isset($data['a_next']) ? new InfoGetResponseNext((array)$data['a_next']) : null;
@@ -257,6 +313,7 @@ class InfoGetResponse
         $this->i_index = isset($data['i_index']) ? (int)$data['i_index'] : null;
         $this->id_appointment_pay = isset($data['id_appointment_pay']) ? (int)$data['id_appointment_pay'] : null;
         $this->id_virtual_provider = isset($data['id_virtual_provider']) ? (int)$data['id_virtual_provider'] : null;
+        $this->is_cancel_staff = isset($data['is_cancel_staff']) ? (bool)$data['is_cancel_staff'] : null;
         $this->is_phone_call = isset($data['is_phone_call']) ? (bool)$data['is_phone_call'] : null;
         $this->is_virtual = isset($data['is_virtual']) ? (bool)$data['is_virtual'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
@@ -267,9 +324,12 @@ class InfoGetResponse
         $this->k_service_category = isset($data['k_service_category']) ? (string)$data['k_service_category'] : null;
         $this->k_session_pass = isset($data['k_session_pass']) ? (string)$data['k_session_pass'] : null;
         $this->k_staff = isset($data['k_staff']) ? (string)$data['k_staff'] : null;
+        $this->text_cancel_name = isset($data['text_cancel_name']) ? (string)$data['text_cancel_name'] : null;
+        $this->text_cancel_reason = isset($data['text_cancel_reason']) ? (string)$data['text_cancel_reason'] : null;
         $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
         $this->uid_appointment = isset($data['uid_appointment']) ? (string)$data['uid_appointment'] : null;
         $this->uid_staff = isset($data['uid_staff']) ? (string)$data['uid_staff'] : null;
+        $this->url_cancel_staff = isset($data['url_cancel_staff']) ? (string)$data['url_cancel_staff'] : null;
     }
 }
