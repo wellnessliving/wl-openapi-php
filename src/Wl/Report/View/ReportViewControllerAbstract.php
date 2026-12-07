@@ -110,6 +110,12 @@ namespace WlSdk\Wl\Report\View;
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1698 (`Wl\Mail\History\Report\MailHistoryReportController`): "Email History" report controller.
  * - 1665 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReportController`): Controller for "Tips Earned Summary".
+ * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Membership Details by Location" report
+ * of a franchisor on the Next-Gen Dashboard.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ * - 2623 (`Wl\Purchase\Franchise\Membership\FranchiseSummaryReportController`): "Memberships Summary by Location"
+ * report of a franchisor on the Next-Gen Dashboard.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1745 (`Wl\Staff\Pay\Report\StaffPayDetailReportController`): Controller for "Payroll Details".
  * - 1752 (`Wl\Staff\Pay\Report\StaffPaySummaryReportController`): Controller for "Payroll Summary".
  * - 2194 (`Wl\Sms\History\Report\SmsHistoryReportController`): "SMS History" report controller.
@@ -383,6 +389,12 @@ class ReportViewControllerAbstract
 
     /** Controller for "Tips Earned Summary". */
     public const PurchaseTipSumReportController = 1665;
+
+    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseDetailReportController = 2626;
+
+    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseSummaryReportController = 2623;
 
     /** Controller for "Payroll Details". */
     public const StaffPayDetailReportController = 1745;

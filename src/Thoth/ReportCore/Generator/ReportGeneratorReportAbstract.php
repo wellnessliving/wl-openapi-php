@@ -68,6 +68,20 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
  * limiter.
  * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
+ * - 2625 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReport`): "Membership Details by Location" report of a
+ * franchisor on the Next-Gen Dashboard.
+ *
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
+ * is not changed and stays in the list of
+ *   reports beside this one, and the access to each of them is set by the role separately.
+ * - 2622 (`Wl\Purchase\Franchise\Membership\FranchiseSummaryReport`): "Memberships Summary by Location" report of a
+ * franchisor on the Next-Gen Dashboard.
+ *
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
+ * is not changed and stays in the list of
+ *   reports beside this one, and the access to each of them is set by the role separately.
  * - 1744 (`Wl\Staff\Pay\Report\StaffPayDetailReport`): Report to show detailed list of instructor's classes and
  * payments for these classes.
  * - 1751 (`Wl\Staff\Pay\Report\StaffPaySummaryReport`): "Payroll Summary" report.
@@ -320,6 +334,12 @@ class ReportGeneratorReportAbstract
 
     /** Report to show sum of the earned tips by staff members. */
     public const PurchaseTipSumReport = 1666;
+
+    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseDetailReport = 2625;
+
+    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseSummaryReport = 2622;
 
     /** Report to show detailed list of instructor's classes and payments for these classes. */
     public const StaffPayDetailReport = 1744;

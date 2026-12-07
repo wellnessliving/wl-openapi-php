@@ -18,6 +18,7 @@ class DataGetRequest
      *     <li>{@link \WlSdk\RsReportSid} - All Clients Report (Reports tab, features date search)</li>
      *     <li>{@link \WlSdk\RsReportSid} - All Clients Report (Clients tab) Batch Report</li>
      *     <li>{@link \WlSdk\RsReportSid} - Batch Report</li>
+     *     <li>{@link \WlSdk\RsReportSid} - Cash Closeout Report</li>
      *     <li>{@link \WlSdk\RsReportSid} - Sales per Client Report</li>
      *     <li>{@link \WlSdk\RsReportSid} - All Sales Report</li>
      * </ul>

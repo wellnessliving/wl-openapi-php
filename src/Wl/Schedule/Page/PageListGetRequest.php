@@ -23,6 +23,18 @@ class PageListGetRequest
     public ?string $dtu_start = null;
 
     /**
+     * `true` to add the visits in Early Cancel (Make-up) to the list: to the upcoming visits while the session has
+     * not
+     * ended, to the previous visits after it has ended. Their `id_visit` is
+     * {@link \WlSdk\Wl\Visit\VisitSid}.
+     *
+     * `false` to leave these visits out. Then `id_visit` is never {@link \WlSdk\Wl\Visit\VisitSid}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_cancel_makeup = null;
+
+    /**
      * If `true`, then all the client previous visits will be retrieved.
      * If `false` or left as `null`, then all the client upcoming visits will be retrieved.
      *
@@ -50,6 +62,7 @@ class PageListGetRequest
             [
             'dtu_end' => $this->dtu_end,
             'dtu_start' => $this->dtu_start,
+            'is_cancel_makeup' => $this->is_cancel_makeup,
             'is_past' => $this->is_past,
             'k_business' => $this->k_business,
             'uid' => $this->uid,

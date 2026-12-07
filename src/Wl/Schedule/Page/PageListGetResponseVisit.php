@@ -27,6 +27,8 @@ class PageListGetResponseVisit
 
     /**
      * Visit status ID. One of {@link \WlSdk\Wl\Visit\VisitSid} constants.
+     * {@link \WlSdk\Wl\Visit\VisitSid} is returned only when {@link \WlSdk\Wl\Schedule\Page\PageList}
+     * is `true`.
      *
      * @var int|null
      * @see \WlSdk\Wl\Visit\VisitSid
