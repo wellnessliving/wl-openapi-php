@@ -47,6 +47,18 @@ class DeletePostRequest
      */
     public ?string $text_application = null;
 
+    /**
+     * Whether the client can redirect the whole window to the address from {@link
+     * \WlSdk\Wl\Profile\Setting\Delete\DeletePostResponse::$url_sign_out}.
+     *
+     * A user who has signed in through `FusionAuth` is signed out of it only by the browser. If this is `true`,
+     * and the
+     * deleted user has signed in so, the API gives the address of `FusionAuth` that signs the user out.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_redirect = null;
+
     public function params(): array
     {
         return array_filter(
@@ -55,6 +67,7 @@ class DeletePostRequest
             'a_uid' => $this->a_uid,
             'is_backend' => $this->is_backend,
             'text_application' => $this->text_application,
+            'is_redirect' => $this->is_redirect,
             ],
             static fn ($v) => $v !== null
         );

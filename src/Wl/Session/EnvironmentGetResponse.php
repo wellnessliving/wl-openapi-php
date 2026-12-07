@@ -239,6 +239,17 @@ class EnvironmentGetResponse
     public ?bool $is_location_geo = null;
 
     /**
+     * `true` if a guest of a custom application has selected a location and `k_location` is that selected
+     * location;
+     * `false` if `k_location` was chosen by the server, because nothing is selected, or if the user is signed in.
+     *
+     * A client uses this flag to show a location as selected only when the guest has really selected it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_location_guest = null;
+
+    /**
      * `true` - in backend application user must be redirected to location selection; `false` - otherwise.
      *
      * @var bool|null
@@ -357,6 +368,7 @@ class EnvironmentGetResponse
         $this->is_family_relation_display_client = isset($data['is_family_relation_display_client']) ? (bool)$data['is_family_relation_display_client'] : null;
         $this->is_franchisor = isset($data['is_franchisor']) ? (bool)$data['is_franchisor'] : null;
         $this->is_location_geo = isset($data['is_location_geo']) ? (bool)$data['is_location_geo'] : null;
+        $this->is_location_guest = isset($data['is_location_guest']) ? (bool)$data['is_location_guest'] : null;
         $this->is_location_redirect = isset($data['is_location_redirect']) ? (bool)$data['is_location_redirect'] : null;
         $this->is_profile_required = isset($data['is_profile_required']) ? (bool)$data['is_profile_required'] : null;
         $this->is_request_required_information = isset($data['is_request_required_information']) ? (bool)$data['is_request_required_information'] : null;

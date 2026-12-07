@@ -147,6 +147,29 @@ class StoreSettingPostRequest
     public ?bool $is_apply_surcharge_ach = null;
 
     /**
+     * Whether the commissions of the staff members chosen in the settings of a product or a purchase option apply
+     * automatically when that item is sold.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_auto_product_commission = null;
+
+    /**
+     * Whether staff members may apply commissions manually at checkout.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_commission = null;
+
+    /**
      * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
      * instead of typing it.
      *
@@ -360,6 +383,8 @@ class StoreSettingPostRequest
             'id_location_default' => $this->id_location_default,
             'is_apply_surcharge' => $this->is_apply_surcharge,
             'is_apply_surcharge_ach' => $this->is_apply_surcharge_ach,
+            'is_auto_product_commission' => $this->is_auto_product_commission,
+            'is_commission' => $this->is_commission,
             'is_discount_code_mode_select' => $this->is_discount_code_mode_select,
             'is_guest_purchase' => $this->is_guest_purchase,
             'is_location_client_select' => $this->is_location_client_select,

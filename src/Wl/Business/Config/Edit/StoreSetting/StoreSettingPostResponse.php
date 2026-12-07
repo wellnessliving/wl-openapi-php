@@ -37,6 +37,19 @@ class StoreSettingPostResponse
     public ?array $a_pay_method = null;
 
     /**
+     * The standard payment methods that the business may accept, in the order of the Store Settings page, whether
+     * they
+     * are accepted or not. The custom payment methods of the business are not in this list; the accepted methods
+     * are
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_pay_method}.
+     *
+     * Each element:
+     *
+     * @var StoreSettingPostResponsePayMethodStandard[]|null
+     */
+    public ?array $a_pay_method_standard = null;
+
+    /**
      * The sales taxes of the business, each with the locations where it applies.
      *
      * In a POST request: the new list, which replaces the saved one. A tax with a key is changed, a tax without a
@@ -141,6 +154,29 @@ class StoreSettingPostResponse
      * @var bool|null
      */
     public ?bool $is_apply_surcharge_ach = null;
+
+    /**
+     * Whether the commissions of the staff members chosen in the settings of a product or a purchase option apply
+     * automatically when that item is sold.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_auto_product_commission = null;
+
+    /**
+     * Whether staff members may apply commissions manually at checkout.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_commission = null;
 
     /**
      * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
@@ -356,10 +392,21 @@ class StoreSettingPostResponse
      */
     public ?string $url_field = null;
 
+    /**
+     * The URL of the list of the staff members of the business, where the commission rates of a staff member are
+     * set.
+     *
+     * Empty if the current user may not open the list of the staff members.
+     *
+     * @var string|null
+     */
+    public ?string $url_staff = null;
+
     public function __construct(array $data)
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
         $this->a_pay_method = isset($data['a_pay_method']) ? (array)$data['a_pay_method'] : null;
+        $this->a_pay_method_standard = isset($data['a_pay_method_standard']) ? array_map(static fn ($item) => new StoreSettingPostResponsePayMethodStandard((array)$item), (array)$data['a_pay_method_standard']) : null;
         $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new StoreSettingPostResponseTax((array)$item), (array)$data['a_tax']) : null;
         $this->a_tip_percent = isset($data['a_tip_percent']) ? (array)$data['a_tip_percent'] : null;
         $this->id_commission_type = isset($data['id_commission_type']) ? (int)$data['id_commission_type'] : null;
@@ -367,6 +414,8 @@ class StoreSettingPostResponse
         $this->id_location_default = isset($data['id_location_default']) ? (int)$data['id_location_default'] : null;
         $this->is_apply_surcharge = isset($data['is_apply_surcharge']) ? (bool)$data['is_apply_surcharge'] : null;
         $this->is_apply_surcharge_ach = isset($data['is_apply_surcharge_ach']) ? (bool)$data['is_apply_surcharge_ach'] : null;
+        $this->is_auto_product_commission = isset($data['is_auto_product_commission']) ? (bool)$data['is_auto_product_commission'] : null;
+        $this->is_commission = isset($data['is_commission']) ? (bool)$data['is_commission'] : null;
         $this->is_discount_code_mode_select = isset($data['is_discount_code_mode_select']) ? (bool)$data['is_discount_code_mode_select'] : null;
         $this->is_guest_purchase = isset($data['is_guest_purchase']) ? (bool)$data['is_guest_purchase'] : null;
         $this->is_location_client_select = isset($data['is_location_client_select']) ? (bool)$data['is_location_client_select'] : null;
@@ -384,5 +433,6 @@ class StoreSettingPostResponse
         $this->text_currency = isset($data['text_currency']) ? (string)$data['text_currency'] : null;
         $this->url_discount_code = isset($data['url_discount_code']) ? (string)$data['url_discount_code'] : null;
         $this->url_field = isset($data['url_field']) ? (string)$data['url_field'] : null;
+        $this->url_staff = isset($data['url_staff']) ? (string)$data['url_staff'] : null;
     }
 }

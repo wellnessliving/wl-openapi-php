@@ -20,16 +20,19 @@ class StoreSetting
     /**
      * Returns the payment settings of the store of a business.
      *
-     * Returns the accepted standard payment methods, the accepted card types, the settings of the tips with the
-     * preset
-     * tip percentages, the surcharges of credit card and ACH payments, the sales taxes with their locations, the
-     * kinds
-     * of items the taxes apply to, the selection of a location at checkout with the location selected by default,
-     * the
-     * list of the discount codes at staff checkout, the purchases as a guest, the name of the currency, and the
-     * links of
-     * the pages of the discount codes and of the fields of the client profile. A business
-     * that has not chosen its payment methods gets the default ones.
+     * Returns the list of the standard payment methods with the accepted ones, the accepted card types, the
+     * settings of
+     * the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit
+     * card and
+     * ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of
+     * a
+     * location at checkout with the location selected by default, the list of the discount codes at staff
+     * checkout, the
+     * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the
+     * fields of
+     * the client profile and of the staff members. A business that has not chosen its payment methods gets the
+     * default
+     * ones.
      *
      * @return StoreSettingGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
