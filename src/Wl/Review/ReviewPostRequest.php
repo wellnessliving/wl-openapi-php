@@ -5,6 +5,17 @@ namespace WlSdk\Wl\Review;
 class ReviewPostRequest
 {
     /**
+     * The staff members of the visit whom the review is about, as the client picked them.
+     *
+     * Empty if the client picked nobody: then the review is about every staff member of the visit. Each picked
+     * staff
+     * member must be a staff member of the visit. Ignored without `k_visit`, where only an empty list is accepted.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_uid_staff = null;
+
+    /**
      * The rating given to the location (1 to 5 stars).
      *
      * This will be `null` if not set yet.
@@ -43,6 +54,7 @@ class ReviewPostRequest
     {
         return array_filter(
             [
+            'a_uid_staff' => $this->a_uid_staff,
             'i_rate' => $this->i_rate,
             'k_location' => $this->k_location,
             'k_visit' => $this->k_visit,
