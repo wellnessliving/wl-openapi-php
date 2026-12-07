@@ -55,6 +55,20 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
  * limiter.
  * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
+ * - 2625 (`Wl\Purchase\Franchise\Membership\EnterpriseMembershipDetailReport`): "Membership Details by Location"
+ * report of a franchisor on the Next-Gen Dashboard.
+ *
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
+ * is not changed and stays in the list of
+ *   reports beside this one, and the access to each of them is set by the role separately.
+ * - 2622 (`Wl\Purchase\Franchise\Membership\EnterpriseMembershipSummaryReport`): "Memberships Summary by Location"
+ * report of a franchisor on the Next-Gen Dashboard.
+ *
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
+ * is not changed and stays in the list of
+ *   reports beside this one, and the access to each of them is set by the role separately.
  * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
  * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.
  * - 1608 (`Wl\Visit\Revenue\Report\VisitRevenueDetailReport`): "Revenue by Service" report.
@@ -298,6 +312,12 @@ class ReportGeneratorReportAbstract
 
     /** Report to show sum of the earned tips by staff members. */
     public const PurchaseTipSumReport = 1666;
+
+    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseMembershipDetailReport = 2625;
+
+    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseMembershipSummaryReport = 2622;
 
     /** "Visits Remaining" report. */
     public const VisitRemainReport = 1628;

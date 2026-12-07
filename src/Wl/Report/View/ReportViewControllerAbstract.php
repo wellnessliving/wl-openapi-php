@@ -98,6 +98,12 @@ namespace WlSdk\Wl\Report\View;
  * - 920 (`Thoth\ReportCore\Generator\Example\ExampleReportController`): "Example report" view controller. Table
  * representation.
  * - 1665 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReportController`): Controller for "Tips Earned Summary".
+ * - 2626 (`Wl\Purchase\Franchise\Membership\EnterpriseMembershipDetailReportController`): "Membership Details by
+ * Location" report of a franchisor on the Next-Gen Dashboard.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ * - 2623 (`Wl\Purchase\Franchise\Membership\EnterpriseMembershipSummaryReportController`): "Memberships Summary by
+ * Location" report of a franchisor on the Next-Gen Dashboard.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1629 (`Wl\Visit\Remain\Report\VisitRemainReportController`): "Visits Remaining" report page controller. Table
  * representation.
  * - 1607 (`Wl\Visit\Revenue\Report\VisitRevenueDetailReportController`): Controller for "Revenue by Service" report.
@@ -362,6 +368,12 @@ class ReportViewControllerAbstract
 
     /** Controller for "Tips Earned Summary". */
     public const PurchaseTipSumReportController = 1665;
+
+    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseMembershipDetailReportController = 2626;
+
+    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseMembershipSummaryReportController = 2623;
 
     /** "Visits Remaining" report page controller. Table representation. */
     public const VisitRemainReportController = 1629;
