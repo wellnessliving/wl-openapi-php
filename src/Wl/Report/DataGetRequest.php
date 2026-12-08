@@ -21,6 +21,7 @@ class DataGetRequest
      *     <li>{@link \WlSdk\RsReportSid} - Cash Closeout Report</li>
      *     <li>{@link \WlSdk\RsReportSid} - Sales per Client Report</li>
      *     <li>{@link \WlSdk\RsReportSid} - All Sales Report</li>
+     *     <li>{@link \WlSdk\RsReportSid} - Edit Log (staff activity log)</li>
      * </ul>
      *
      * @var int|null

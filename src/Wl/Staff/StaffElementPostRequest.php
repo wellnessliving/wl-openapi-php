@@ -17,6 +17,20 @@ class StaffElementPostRequest
     public ?string $k_staff = null;
 
     /**
+     * The keys of the locations of the business whose classes are in the class attendance report email.
+     *
+     *
+     * Not used when the report covers all locations ({@link \WlSdk\Wl\Staff\StaffElement}) or only
+     * the own classes of the staff member ({@link \WlSdk\Wl\Staff\StaffElement}). Otherwise at least one
+     * location is required while the report is sent.
+     *
+     * `null` means to not change the current value of the field. A new staff member has no locations then.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_attendance_location = null;
+
+    /**
      * The list of locations where the staff member works.
      *
      * `null` means to not change the current value of the field.
@@ -107,6 +121,96 @@ class StaffElementPostRequest
     public ?bool $is_appointment = null;
 
     /**
+     * Whether the class attendance report email covers the classes of all locations of the business.
+     *
+     * `false` limits the report to {@link \WlSdk\Wl\Staff\StaffElement}.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `true` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_attendance_location_all = null;
+
+    /**
+     * Whether the class attendance report email is sent to the staff member in the business.
+     *
+     * `true` requires the time {@link \WlSdk\Wl\Staff\StaffElement}, sent now or stored before. `false` removes
+     * the report of the business; the other fields of the report are not stored then.
+     *
+     * `null` means to not change the current value of the field. A new staff member gets no report then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_attendance_mail = null;
+
+    /**
+     * Whether the class attendance report email is about the classes of the next day. `false` if it is about the
+     * classes of the day when it is sent.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_attendance_next = null;
+
+    /**
+     * Whether the class attendance report email covers only the classes that the staff member conducts.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_attendance_own = null;
+
+    /**
+     * Whether the staff member gets an email when a client books a session.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_book_mail = null;
+
+    /**
+     * Whether the booking email is sent only for the sessions that the staff member conducts.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_book_own = null;
+
+    /**
+     * Whether the staff member gets an email when a client cancels a session.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_cancel_mail = null;
+
+    /**
+     * Whether the cancellation email is sent only for the sessions that the staff member conducts.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_cancel_own = null;
+
+    /**
      * Whether the staff member conducts classes.
      *
      * `false` is refused while the staff member has upcoming classes in the business.
@@ -149,6 +253,18 @@ class StaffElementPostRequest
     public ?bool $is_microsite = null;
 
     /**
+     * Whether the staff member has own settings of the notification emails.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_notification_custom = null;
+
+    /**
      * Whether password set is disabled. `true` - if the email is associated to a client profile which has a
      * password set,
      *   `false` - otherwise.
@@ -156,6 +272,30 @@ class StaffElementPostRequest
      * @var bool|null
      */
     public ?bool $is_password_set_disable = null;
+
+    /**
+     * Whether the staff member gets an email when a client leaves a review.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_review_mail = null;
+
+    /**
+     * Whether the staff member gets an email about a sale.
+     *
+     * The setting is the same in all businesses of the staff member. A staff member who works in another business
+     * too may be changed only by this staff member or by an administrator of `WellnessLiving`.
+     *
+     * `null` means to not change the current value of the field. A new staff member has `false` then.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_sale_mail = null;
 
     /**
      * Whether the staff member can to sign in.
@@ -323,6 +463,18 @@ class StaffElementPostRequest
     public ?string $text_postal = null;
 
     /**
+     * The time of the day when the class attendance report email is sent, local in the business, in the form
+     * `HH:MM:SS`, for example `18:30:00`.
+     *
+     * A time from `12:00:00` sends the next report on the day of the save, an earlier time on the next day.
+     *
+     * `null` means to not change the current value of the field.
+     *
+     * @var string|null
+     */
+    public ?string $tl_attendance = null;
+
+    /**
      * User key of a staff member.
      *
      *
@@ -342,6 +494,7 @@ class StaffElementPostRequest
         return array_filter(
             [
             'k_staff' => $this->k_staff,
+            'a_attendance_location' => $this->a_attendance_location,
             'a_location' => $this->a_location,
             'dl_end' => $this->dl_end,
             'dl_start' => $this->dl_start,
@@ -349,11 +502,22 @@ class StaffElementPostRequest
             'id_role' => $this->id_role,
             'is_active' => $this->is_active,
             'is_appointment' => $this->is_appointment,
+            'is_attendance_location_all' => $this->is_attendance_location_all,
+            'is_attendance_mail' => $this->is_attendance_mail,
+            'is_attendance_next' => $this->is_attendance_next,
+            'is_attendance_own' => $this->is_attendance_own,
+            'is_book_mail' => $this->is_book_mail,
+            'is_book_own' => $this->is_book_own,
+            'is_cancel_mail' => $this->is_cancel_mail,
+            'is_cancel_own' => $this->is_cancel_own,
             'is_class' => $this->is_class,
             'is_employ' => $this->is_employ,
             'is_event' => $this->is_event,
             'is_microsite' => $this->is_microsite,
+            'is_notification_custom' => $this->is_notification_custom,
             'is_password_set_disable' => $this->is_password_set_disable,
+            'is_review_mail' => $this->is_review_mail,
+            'is_sale_mail' => $this->is_sale_mail,
             'is_uid' => $this->is_uid,
             'k_business' => $this->k_business,
             'k_business_role' => $this->k_business_role,
@@ -371,6 +535,7 @@ class StaffElementPostRequest
             'text_phone_mobile' => $this->text_phone_mobile,
             'text_position' => $this->text_position,
             'text_postal' => $this->text_postal,
+            'tl_attendance' => $this->tl_attendance,
             'uid_staff' => $this->uid_staff,
             ],
             static fn ($v) => $v !== null
