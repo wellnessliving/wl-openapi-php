@@ -26,12 +26,18 @@ class NotificationSend
      *
      * <p>Besides, API returns an error (`sid_exception`) when:</p>
      * <ul>
-     *   <li>`uid-conflict`: `s_uid` is empty, but `a_data` has `uid`;</li>
+     *   <li>`uid-conflict`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty, but {@link
+     * \WlSdk\Wl\Notification\Send\NotificationSend} has
+     *     `uid`;</li>
      *   <li>`notification-unavailable`: the notification cannot be sent for the business (it is disabled, the
      * business
      *     is a lost customer, or no delivery channel works);</li>
-     *   <li>`recipient-empty`: `s_uid` is empty and the business or location has no active clients;</li>
-     *   <li>`recipient-invalid`: a UID of `s_uid` is not an active client of the business.</li>
+     *   <li>`recipient-empty`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty and the business or
+     * location has no active
+     *     clients;</li>
+     *   <li>`recipient-invalid`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not a key or is
+     * not an active client
+     *     of the business.</li>
      * </ul>
      *
      * @return NotificationSendPostResponse

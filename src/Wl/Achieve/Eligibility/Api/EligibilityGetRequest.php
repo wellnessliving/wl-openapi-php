@@ -28,7 +28,7 @@ class EligibilityGetRequest
     public ?string $s_offer = null;
 
     /**
-     * The client the offer would be shown to.
+     * The client the offer would be shown to. It must be the signed-in user.
      *
      * @var string|null
      */

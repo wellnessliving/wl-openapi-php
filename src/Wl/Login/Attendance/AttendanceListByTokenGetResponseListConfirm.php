@@ -318,6 +318,19 @@ class AttendanceListByTokenGetResponseListConfirm
     public ?string $k_login_promotion = null;
 
     /**
+     * The key of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass
+     * was issued. Such a visit is returned with `id_visit` {@link \WlSdk\Wl\Visit\VisitSid} and has no
+     * `k_login_promotion`. The Purchase Option may belong to another client (a shared pass).
+     * An empty string for any other visit, including an early cancel that issued no make-up pass (the client holds
+     * the maximum of the make-up passes or reached their purchase limit) and a visit whose status was changed
+     * after
+     * such a cancel.
+     *
+     * @var string|null
+     */
+    public ?string $k_login_promotion_spend = null;
+
+    /**
      * The key of the visit.
      *
      * @var string|null
@@ -433,6 +446,15 @@ class AttendanceListByTokenGetResponseListConfirm
      * @var string|null
      */
     public ?string $text_promotion = null;
+
+    /**
+     * The title of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass
+     * was issued, see `k_login_promotion_spend`. The plain title, without the guest label of `text_promotion`.
+     * An empty string when `k_login_promotion_spend` is empty.
+     *
+     * @var string|null
+     */
+    public ?string $text_promotion_spend = null;
 
     /**
      * The Purchase Option restriction description. It can be empty string when the Purchase Option has no
@@ -558,6 +580,7 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->is_wait_priority = isset($data['is_wait_priority']) ? (bool)$data['is_wait_priority'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
+        $this->k_login_promotion_spend = isset($data['k_login_promotion_spend']) ? (string)$data['k_login_promotion_spend'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
         $this->o_purchase_item = isset($data['o_purchase_item']) ? (string)$data['o_purchase_item'] : null;
         $this->s_expire = isset($data['s_expire']) ? (string)$data['s_expire'] : null;
@@ -573,6 +596,7 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_promotion_return = isset($data['text_promotion_return']) ? (string)$data['text_promotion_return'] : null;
         $this->text_promotion = isset($data['text_promotion']) ? (string)$data['text_promotion'] : null;
+        $this->text_promotion_spend = isset($data['text_promotion_spend']) ? (string)$data['text_promotion_spend'] : null;
         $this->text_restrict_title = isset($data['text_restrict_title']) ? (string)$data['text_restrict_title'] : null;
         $this->text_visit_status_class = isset($data['text_visit_status_class']) ? (string)$data['text_visit_status_class'] : null;
         $this->text_visit_status_icon = isset($data['text_visit_status_icon']) ? (string)$data['text_visit_status_icon'] : null;
