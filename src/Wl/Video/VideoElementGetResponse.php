@@ -10,6 +10,9 @@ class VideoElementGetResponse
     /**
      * The keys of the locations where this video is available.
      *
+     * In POST requests, on an edit the stored locations are kept if this field is not sent. To remove all the
+     * locations, send an empty list (`a_location[]=` or `[]` in JSON). Empty items of the list are ignored.
+     *
      * @var string[]|null
      */
     public ?array $a_location = null;
@@ -38,6 +41,12 @@ class VideoElementGetResponse
      * video).
      * Use this field instead of {@link \WlSdk\Wl\Video\VideoElementGetResponse::$a_staff} in POST requests.
      *
+     * In POST requests, on an edit the stored staff members are kept if neither this field nor
+     * {@link \WlSdk\Wl\Video\VideoElementGetResponse::$a_staff} is sent. To remove all the staff members, send an
+     * empty list
+     * (`a_staff_uid[]=` or `[]` in JSON). Empty items of the list are ignored.
+     * This will be `null` in a POST request that does not send this field.
+     *
      * @var string[]|null
      */
     public ?array $a_staff_uid = null;
@@ -45,12 +54,21 @@ class VideoElementGetResponse
     /**
      * The video category keys where this video can be found.
      *
+     * In POST requests, at least one category is required: on a create this field must be sent, on an edit the
+     * stored
+     * categories are kept if this field is not sent. The list cannot be cleared. Empty items of the list are
+     * ignored.
+     *
      * @var string[]|null
      */
     public ?array $a_video_category = null;
 
     /**
      * The video tag keys.
+     *
+     * In POST requests, on an edit the stored tags are kept if this field is not sent. To remove all the tags,
+     * send an
+     * empty list (`a_video_tag[]=` or `[]` in JSON). Empty items of the list are ignored.
      *
      * @var string[]|null
      */
@@ -61,6 +79,9 @@ class VideoElementGetResponse
      *
      * This will be `null` if the published date is not set yet.
      *
+     * In POST requests, on an edit the stored date is kept if this field is not sent. An empty string clears the
+     * date.
+     *
      * @var string|null
      */
     public ?string $dtl_publish = null;
@@ -69,6 +90,9 @@ class VideoElementGetResponse
      * The date and time when the video was unpublished.
      *
      * This will be `null` if the unpublished date is not set yet.
+     *
+     * In POST requests, on an edit the stored date is kept if this field is not sent. An empty string clears the
+     * date.
      *
      * @var string|null
      */
@@ -84,12 +108,18 @@ class VideoElementGetResponse
     /**
      * The video embed code.
      *
+     * In POST requests, on an edit the stored embed code is kept if this field is not sent or is an empty string.
+     *
      * @var string|null
      */
     public ?string $html_embed = null;
 
     /**
      * The count of burned calories associated with the video.
+     *
+     * In POST requests, it may not be negative. On an edit the stored count is kept if this field is not sent, and
+     * on a create it is `0`. An empty string sets `0`.
+     * This will be `null` in a POST request that does not send this field.
      *
      * @var int|null
      */
@@ -138,6 +168,8 @@ class VideoElementGetResponse
      * {@link \WlSdk\Core\Sid\YesNoSid} if the video is available in all locations.
      * {@link \WlSdk\Core\Sid\YesNoSid} if the video is available only in certain locations.
      *
+     * In POST requests, on an edit the stored value is kept if this field is not sent.
+     *
      * @var int|null
      * @see \WlSdk\Core\Sid\YesNoSid
      */
@@ -148,6 +180,11 @@ class VideoElementGetResponse
      *
      * One of {@link \WlSdk\Wl\Video\VideoSourceSid} constants.
      *
+     * In POST requests, on an edit the stored source is kept if this field is not sent, and on a create it is
+     * {@link \WlSdk\Wl\Video\VideoSourceSid}.
+     * This will be `null` in a POST request that does not send this field, and in a GET request for a video whose
+     * source is not stored.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Video\VideoSourceSid
      */
@@ -156,6 +193,8 @@ class VideoElementGetResponse
     /**
      * If `true`, the calorie count will be displayed on the video.
      * If `false`, the calorie count will be hidden on the video.
+     *
+     * In POST requests, on an edit the stored value is kept if this field is not sent.
      *
      * @var bool|null
      */
@@ -179,6 +218,8 @@ class VideoElementGetResponse
     /**
      * If `true`, the video level for the video is enabled.
      * If `false`, the video level for the video is disabled.
+     *
+     * In POST requests, on an edit the stored value is kept if this field is not sent.
      *
      * @var bool|null
      */
@@ -211,6 +252,10 @@ class VideoElementGetResponse
     /**
      * The video category primary key.
      *
+     * In POST requests, it must be one of {@link \WlSdk\Wl\Video\VideoElementGetResponse::$a_video_category}. On
+     * an edit the stored primary
+     * category is kept if this field is not sent.
+     *
      * @var string|null
      */
     public ?string $k_video_category_primary = null;
@@ -218,6 +263,10 @@ class VideoElementGetResponse
     /**
      * The video level key.
      * This will be `0` if `All Levels` is selected.
+     *
+     * In POST requests, on an edit the stored level is kept if this field is not sent. `0` or an empty string
+     * selects
+     * `All Levels`.
      *
      * @var string|null
      */
@@ -262,6 +311,14 @@ class VideoElementGetResponse
 
     /**
      * The video name.
+     *
+     * In POST requests, it is trimmed and must be 3 to 255 characters long and at most 255 bytes long in UTF-8. It
+     * is
+     * required on a create. On an edit the stored name is kept if this field is not sent, and it cannot be
+     * cleared.
+     * This will be `null` in a POST request that does not send this field, and in a GET request for a video that
+     * has
+     * no name in any language.
      *
      * @var string|null
      */
@@ -314,6 +371,14 @@ class VideoElementGetResponse
 
     /**
      * The video description.
+     *
+     * In POST requests, it must be at most `DESCRIPTION_LENGTH_MAX` characters long. On an edit
+     * the stored description is kept if this field is not sent, and on a create it is empty. An empty string
+     * clears
+     * the description.
+     * This will be `null` in a POST request that does not send this field, and in a GET request for a video that
+     * has
+     * no name in any language.
      *
      * @var string|null
      */

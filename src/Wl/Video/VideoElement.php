@@ -42,6 +42,22 @@ class VideoElement
      * created; otherwise the existing record is updated. Requires backend access with the
      * video library management privilege and an active video subscription.
      *
+     * On an edit, a field that is not sent keeps its stored value, and the checks run on the values that are
+     * saved.
+     * An empty string clears a scalar field: the publish dates, the description, the calories (to `0`) and the
+     * level
+     * (to all levels). A list is cleared by an empty list: `name[]=` in a form or `[]` in JSON; empty items of a
+     * list
+     * are ignored. The categories and the name cannot be cleared, and an empty embed code keeps the stored one.
+     *
+     * The error codes: a missing name on a create is `title-empty`; a name shorter than 3 characters is
+     * `value-too-short`; a name or a description that is too long is `value-too-long` (`value-byte-too-long` for a
+     * name longer than 255 bytes); a missing or empty list of the categories is `category-empty`; a negative
+     * number of
+     * calories is `rule-value-min`. An edit that sends the description without the name is refused with
+     * `title-empty`
+     * when the video has no name in the language of the request.
+     *
      * @return VideoElementPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

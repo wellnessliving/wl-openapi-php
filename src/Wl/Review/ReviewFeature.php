@@ -21,9 +21,10 @@ class ReviewFeature
      * Updates the featured status of the given review for the business.
      *
      * If featuring the review, unfeatures the currently featured review of the business and marks the specified
-     * review as featured; if unfeaturing, clears the featured flag of the business. Only a published review can be
-     * featured. The current user must have the privilege to manage client reviews and access to the location of
-     * the
+     * review as featured; if unfeaturing, clears the featured flag of the given review alone. Only a published
+     * review
+     * can be featured. The current user must have the privilege to manage client reviews and access to the
+     * location of the
      * review.
      *
      * @return ReviewFeaturePostResponse
