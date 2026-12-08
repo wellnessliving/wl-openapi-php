@@ -21,6 +21,15 @@ class ElementGetResponseClassList
     public ?ElementGetResponseClassListConfig $a_config = null;
 
     /**
+     * The asset categories that the class needs. An empty array if the class needs none.
+     * Returned only to the staff of the business in `k_business`; absent for the other users.
+     * Each element has the next structure:
+     *
+     * @var ElementGetResponseClassListResourceType|null
+     */
+    public ?ElementGetResponseClassListResourceType $a_resource_type = null;
+
+    /**
      * Keys are client type keys.
      * Values are the titles of the client types.
      * The active client types that can book the class online when `id_bookable` is
@@ -257,6 +266,7 @@ class ElementGetResponseClassList
     {
         $this->a_schedule = isset($data['a_schedule']) ? new ElementGetResponseClassListSchedule((array)$data['a_schedule']) : null;
         $this->a_config = isset($data['a_config']) ? new ElementGetResponseClassListConfig((array)$data['a_config']) : null;
+        $this->a_resource_type = isset($data['a_resource_type']) ? new ElementGetResponseClassListResourceType((array)$data['a_resource_type']) : null;
         $this->a_login_type_restriction = isset($data['a_login_type_restriction']) ? (array)$data['a_login_type_restriction'] : null;
         $this->a_member_group_restriction = isset($data['a_member_group_restriction']) ? (array)$data['a_member_group_restriction'] : null;
         $this->a_search_tag = isset($data['a_search_tag']) ? new ElementGetResponseClassListSearchTag((array)$data['a_search_tag']) : null;

@@ -9,7 +9,9 @@ class ReviewPostRequest
      *
      * Empty if the client picked nobody: then the review is about every staff member of the visit. Each picked
      * staff
-     * member must be a staff member of the visit. Ignored without `k_visit`, where only an empty list is accepted.
+     * member must be a staff member of the visit. A review without a visit of the client at the location has no
+     * staff
+     * members, so a list that is not empty is refused for it with the error `review-staff-visit`.
      *
      * @var string[]|null
      */

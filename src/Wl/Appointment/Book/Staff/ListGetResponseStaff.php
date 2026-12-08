@@ -86,7 +86,12 @@ class ListGetResponseStaff
     public ?string $s_position = null;
 
     /**
-     * Name of the staff member.
+     * Name of the staff member, in the form that the business shows to clients (the setting of the business, one
+     *   of {@link \WlSdk\Wl\Schedule\Design\StaffNameSid} constants).
+     * <p>When {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} is {@link \WlSdk\Wl\Login\LoginRoleSid} and
+     * the current user has the access to the
+     *   back office of the business, the full first and last name of the staff member, for example
+     *   `Anne Smith`.</p>
      *
      * @var string|null
      */

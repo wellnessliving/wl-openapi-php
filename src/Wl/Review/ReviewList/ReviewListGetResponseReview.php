@@ -6,8 +6,8 @@ class ReviewListGetResponseReview
 {
     /**
      * The staff members of the visit whom the review is about, sorted by name. Empty for a review of a location.
-     * A staff member of the business or an administrator gets the full names, anybody else the names as the
-     * business shows the staff members to the clients. Each element:
+     * A staff member of the business or an admin of the project gets the full names, anybody else the names as
+     * the business shows the staff members to the clients. Each element:
      *
      * @var ReviewListGetResponseReviewReviewStaff|null
      */
