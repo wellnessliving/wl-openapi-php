@@ -64,6 +64,35 @@ class StaffElementPostRequest
     public ?int $id_role = null;
 
     /**
+     * Whether the staff member is active in the business.
+     *
+     * `false` deactivates the staff member in the business, the same way as the profile page of the staff member
+     * does:
+     * this is how a staff member is removed from the business. The end date of the employment becomes today,
+     * unless
+     * {@link \WlSdk\Wl\Staff\StaffElement} or the saved end date names a date. Unless the staff member is active
+     * in another
+     * business, the staff member is also removed from the videos of the business. The deactivation is refused
+     * while the
+     * staff member has upcoming events, classes, bookings of the classes or appointments in the business.
+     *
+     * `true` activates an inactive staff member again. The end date of the employment is cleared, whatever
+     * {@link \WlSdk\Wl\Staff\StaffElement} is. The activation is refused when the plan of the business allows no
+     * more
+     * staff members.
+     *
+     * A change of the state is refused while the staff members of the business are imported. A refused change
+     * saves
+     * nothing of the request. A new staff member is always active, so `false` is refused when a staff member is
+     * created. A value equal to the current state changes nothing.
+     *
+     * `null` means to not change the current value of the field.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_active = null;
+
+    /**
      * Whether the staff member conducts appointments.
      *
      * `false` also removes the appointment types of the staff member in the business: their pay rates for these
@@ -318,6 +347,7 @@ class StaffElementPostRequest
             'dl_start' => $this->dl_start,
             'id_gender' => $this->id_gender,
             'id_role' => $this->id_role,
+            'is_active' => $this->is_active,
             'is_appointment' => $this->is_appointment,
             'is_class' => $this->is_class,
             'is_employ' => $this->is_employ,
