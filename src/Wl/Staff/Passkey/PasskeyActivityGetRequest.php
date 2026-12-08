@@ -9,7 +9,9 @@ class PasskeyActivityGetRequest
      *
      * A page beyond the end of the list is empty, while {@link
      * \WlSdk\Wl\Staff\Passkey\PasskeyActivityGetResponse::$i_count} still tells how many
-     * events the business has.
+     * events the business has. The list never holds more events than the search of the log gives at once, so a
+     * page
+     * number above the last possible page is refused.
      *
      * @var int|null
      */

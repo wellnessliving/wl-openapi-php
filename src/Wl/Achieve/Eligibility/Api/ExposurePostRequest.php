@@ -29,7 +29,7 @@ class ExposurePostRequest
     public ?string $s_offer = null;
 
     /**
-     * The client the action is about.
+     * The client the action is about. It must be the signed-in user.
      *
      * @var string|null
      */

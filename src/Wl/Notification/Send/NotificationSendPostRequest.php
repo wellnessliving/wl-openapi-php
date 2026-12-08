@@ -10,7 +10,7 @@ class NotificationSendPostRequest
      * Use {@link \WlSdk\Wl\Notification\Send\NotificationInfo} for more information about available fields.
      *
      * The field `uid` must be empty when {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty: recipients
-     * are set by `s_uid`.
+     * are set by {@link \WlSdk\Wl\Notification\Send\NotificationSend}.
      *
      * @var array|null
      */
