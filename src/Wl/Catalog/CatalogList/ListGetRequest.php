@@ -63,6 +63,21 @@ class ListGetRequest
     public ?bool $is_credit_card_check = true;
 
     /**
+     * Whether to return the events as the store shows them to a visitor who is not signed in.
+     *
+     * `true` to not check the events against the signed-in user: the card on file, the booking rules, the flag of
+     *   the location and the restrictions are checked as for a visitor. Used only when {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is
+     *   empty; a given {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is still used.
+     * `false` to check the events against {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, or against the
+     * signed-in user when
+     *   {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is empty.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_visitor = null;
+
+    /**
      * The business key.
      *
      * @var string|null
@@ -93,6 +108,7 @@ class ListGetRequest
             'i_last' => $this->i_last,
             'i_limit' => $this->i_limit,
             'is_credit_card_check' => $this->is_credit_card_check,
+            'is_visitor' => $this->is_visitor,
             'k_business' => $this->k_business,
             'k_location' => $this->k_location,
             'uid' => $this->uid,
