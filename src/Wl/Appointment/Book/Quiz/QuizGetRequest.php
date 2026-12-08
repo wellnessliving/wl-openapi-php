@@ -55,6 +55,13 @@ class QuizGetRequest
     public ?string $k_service = null;
 
     /**
+     * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
+     *
+     * @var string|null
+     */
+    public ?string $k_service_bundle = null;
+
+    /**
      * User key.
      * Empty if guest.
      *
@@ -73,6 +80,7 @@ class QuizGetRequest
             'k_id' => $this->k_id,
             'k_resource' => $this->k_resource,
             'k_service' => $this->k_service,
+            'k_service_bundle' => $this->k_service_bundle,
             'uid' => $this->uid,
             ],
             static fn ($v) => $v !== null
