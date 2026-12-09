@@ -23,6 +23,18 @@ class StoreSettingPostResponse
     public ?array $a_card_system = null;
 
     /**
+     * The card types that a business may accept, in the order of the Store Settings page, whether they are
+     * accepted or
+     * not. The accepted card types are {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_card_system}.
+     *
+     * Each element:
+     *
+     * @var StoreSettingPostResponseCardSystemAvailable[]|null
+     */
+    public ?array $a_card_system_available = null;
+
+    /**
      * The active locations of the business itself, in the order of the business. The locations of its franchisees
      * are
      * not in this list: a business may apply a tax only to its own locations, and the page offers these.
@@ -93,10 +105,10 @@ class StoreSettingPostResponse
      * percentage is a number from `0.01` to `100.00`, with at most
      * 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the sent list
      * is
-     * ignored. `null` if it is not sent: the list is kept. An empty list can not be
-     * sent by a form, so the list is cleared by turning the preset percentages off
-     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`):
-     * that is the only way to clear it.
+     * ignored. `null` if it is not sent: the list is kept. An empty list can not be sent by a form, so the list is
+     * cleared by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}, or by turning the preset
+     * percentages off
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`).
      *
      * In the result: the saved list.
      *
@@ -392,6 +404,15 @@ class StoreSettingPostResponse
     public ?string $text_currency = null;
 
     /**
+     * The sign of the currency of the business, for example `$`: the sign of a fixed surcharge.
+     *
+     * Read only, as {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$text_currency}.
+     *
+     * @var string|null
+     */
+    public ?string $text_currency_sign = null;
+
+    /**
      * The URL of the page of the discount codes of the business, where the codes listed at staff checkout are
      * managed.
      *
@@ -423,6 +444,7 @@ class StoreSettingPostResponse
     public function __construct(array $data)
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
+        $this->a_card_system_available = isset($data['a_card_system_available']) ? array_map(static fn ($item) => new StoreSettingPostResponseCardSystemAvailable((array)$item), (array)$data['a_card_system_available']) : null;
         $this->a_location = isset($data['a_location']) ? array_map(static fn ($item) => new StoreSettingPostResponseLocation((array)$item), (array)$data['a_location']) : null;
         $this->a_pay_method = isset($data['a_pay_method']) ? (array)$data['a_pay_method'] : null;
         $this->a_pay_method_standard = isset($data['a_pay_method_standard']) ? array_map(static fn ($item) => new StoreSettingPostResponsePayMethodStandard((array)$item), (array)$data['a_pay_method_standard']) : null;
@@ -450,6 +472,7 @@ class StoreSettingPostResponse
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_surcharge_ach = isset($data['m_surcharge_ach']) ? (string)$data['m_surcharge_ach'] : null;
         $this->text_currency = isset($data['text_currency']) ? (string)$data['text_currency'] : null;
+        $this->text_currency_sign = isset($data['text_currency_sign']) ? (string)$data['text_currency_sign'] : null;
         $this->url_discount_code = isset($data['url_discount_code']) ? (string)$data['url_discount_code'] : null;
         $this->url_field = isset($data['url_field']) ? (string)$data['url_field'] : null;
         $this->url_staff = isset($data['url_staff']) ? (string)$data['url_staff'] : null;

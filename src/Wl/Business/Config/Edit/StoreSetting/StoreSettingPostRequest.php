@@ -71,10 +71,10 @@ class StoreSettingPostRequest
      * percentage is a number from `0.01` to `100.00`, with at most
      * 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the sent list
      * is
-     * ignored. `null` if it is not sent: the list is kept. An empty list can not be
-     * sent by a form, so the list is cleared by turning the preset percentages off
-     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`):
-     * that is the only way to clear it.
+     * ignored. `null` if it is not sent: the list is kept. An empty list can not be sent by a form, so the list is
+     * cleared by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}, or by turning the preset
+     * percentages off
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`).
      *
      * In the result: the saved list.
      *
@@ -296,6 +296,20 @@ class StoreSettingPostRequest
     public ?bool $is_tip = null;
 
     /**
+     * `true` to remove all the preset tip percentages of the business, while the preset percentages stay on.
+     *
+     * The same as an empty list of {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tip_percent}, which a form can not
+     * send. Must not be sent
+     * together with a list of the percentages that is not empty. `false` or `null` if it is not sent: the list is
+     * saved
+     * by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tip_percent}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tip_clear = null;
+
+    /**
      * Whether the "No tip" option is offered at checkout.
      *
      * In a POST request: the new value. It is saved as `false` while tips are off ({@link
@@ -400,6 +414,7 @@ class StoreSettingPostRequest
             'is_tax_promotion' => $this->is_tax_promotion,
             'is_tax_visit' => $this->is_tax_visit,
             'is_tip' => $this->is_tip,
+            'is_tip_clear' => $this->is_tip_clear,
             'is_tip_no' => $this->is_tip_no,
             'is_tip_predefine' => $this->is_tip_predefine,
             'is_tip_sign' => $this->is_tip_sign,
