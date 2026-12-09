@@ -16,7 +16,9 @@ class StoreSettingPostRequest
      *
      * In a POST request: the new list, which replaces the saved one. It may not be empty, and each card type must
      * be
-     * one that a business may accept. `null` if it is not sent: the list is kept.
+     * one that a business may accept: {@link \WlSdk\ACardSystemSid}, {@link \WlSdk\ACardSystemSid},
+     * {@link \WlSdk\ACardSystemSid} or {@link \WlSdk\ACardSystemSid}. `null` if it is not sent: the
+     * list is kept.
      *
      * In the result: the saved list.
      *
@@ -66,11 +68,10 @@ class StoreSettingPostRequest
      *
      * In a POST request: the new list, which replaces the saved one while preset tips are on
      * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine}). Each
-     * percentage is a number above `0` and at most `1000000.00`,
-     * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off,
-     * the
-     * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept. An empty list can
-     * not be
+     * percentage is a number from `0.01` to `100.00`, with at most
+     * 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off, the sent list
+     * is
+     * ignored. `null` if it is not sent: the list is kept. An empty list can not be
      * sent by a form, so the list is cleared by turning the preset percentages off
      * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`):
      * that is the only way to clear it.
@@ -312,12 +313,12 @@ class StoreSettingPostRequest
      * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tip_percent}) are offered at
      * checkout.
      *
-     * In a POST request: the new value. When it is `false`, the list of the preset tip percentages is cleared. It
-     * is
+     * In a POST request: the new value. When `false` is sent, the list of the preset tip percentages is cleared.
+     * It is
      * saved as `false` while tips are off ({@link
-     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip}). `null` if it is not sent:
-     * the value is
-     * kept.
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip}), and the list is then kept.
+     * `null` if it
+     * is not sent: the value is kept.
      *
      * In the result: the saved value.
      *

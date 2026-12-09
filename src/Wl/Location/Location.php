@@ -26,10 +26,7 @@ class Location
      * {@link \WlSdk\Wl\Location\LocationGetResponse::$k_business} and {@link
      * \WlSdk\Wl\Location\LocationGetResponse::$k_location}, the stored values of the location, and an
      * empty string for a text that the location does not have. The links to the social networks are empty strings
-     * while the links are off. {@link \WlSdk\Wl\Location\LocationGetResponse::$is_phone} is `null` for a user
-     * without the privilege of
-     * `WellnessLiving` staff to edit locations, so that a POST request of the answer does not send it. The current
-     * user must have the access to edit the location.
+     * while the links are off. The current user must have the access to edit the location.
      *
      * A user without the privilege to manage the general information of locations must leave the city, the
      * address,
@@ -50,11 +47,11 @@ class Location
      *
      * When {@link \WlSdk\Wl\Location\LocationGetResponse::$k_location} is omitted, creates a new location
      * requiring {@link \WlSdk\Wl\Location\LocationGetResponse::$k_city},
-     *  {@link \WlSdk\Wl\Location\LocationGetResponse::$text_address}, and {@link
+     * {@link \WlSdk\Wl\Location\LocationGetResponse::$text_address}, and {@link
      * \WlSdk\Wl\Location\LocationGetResponse::$text_title}.
      * When {@link \WlSdk\Wl\Location\LocationGetResponse::$k_location} is provided, updates only the supplied
      * fields of the existing location.
-     *  Returns the key of the created or updated location.
+     * Returns the key of the created or updated location.
      * An empty string in {@link \WlSdk\Wl\Location\LocationGetResponse::$text_email}, {@link
      * \WlSdk\Wl\Location\LocationGetResponse::$text_phone} or
      * {@link \WlSdk\Wl\Location\LocationGetResponse::$text_postal} removes the stored value of that field.
@@ -62,16 +59,16 @@ class Location
      * needs
      * the privilege to manage the general information of locations.
      *
-     * An empty string in a field of the page of the location clears it: the description, the first name, the last
-     * name
-     * and the job title of the contact person, the second line of the address and the name of the page. Changing
-     * or
-     * clearing the second line of the address of an existing location needs the privilege to manage the general
-     * information of locations too. {@link \WlSdk\Wl\Location\LocationGetResponse::$is_phone} needs the privilege
-     * of `WellnessLiving` staff to
-     * edit locations, whatever its value. A location listed in Explorer needs the name of its page: the error
-     * `alias-empty` otherwise. A sent name of the page wins over a sent title. The links to the social networks
-     * are
+     * An empty string in a field of the page of the location clears it: the description, the contract, the first
+     * name,
+     * the last name and the job title of the contact person, the second line of the address and the name of the
+     * page.
+     * Changing or clearing the second line of the address of an existing location needs the privilege to manage
+     * the
+     * general information of locations too. A location listed in Explorer needs the name of its page, also after a
+     * new
+     * title makes a new name of the page: the error `alias-empty` otherwise. A sent name of the page wins over a
+     * sent title. The links to the social networks are
      * taken only while {@link \WlSdk\Wl\Location\LocationGetResponse::$is_social} is on: a link that is not empty
      * gives the error `social-off`
      * otherwise. {@link \WlSdk\Wl\Location\LocationGetResponse::$is_social} sent as `false` clears all the links.
@@ -80,11 +77,10 @@ class Location
      *
      * When {@link \WlSdk\Wl\Location\LocationGetResponse::$k_timezone} of an existing location changes, the dates
      * of its visits, appointments
-     *  and staff and resource busy times are converted to the new time zone, so that their local time stays the
+     * and staff and resource busy times are converted to the new time zone, so that their local time stays the
      * same.
-     *  This can take long for a big business. If the dates cannot be converted, the error `timezone-change-fail`
-     * is
-     *  returned and nothing is changed.
+     * This can take long for a big business. If the dates cannot be converted, the error `timezone-change-fail` is
+     * returned and nothing is changed.
      *
      * @return LocationPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -5,6 +5,22 @@ namespace WlSdk\Wl\Location;
 class LocationPostRequest
 {
     /**
+     * The contract of the location, in HTML.
+     *
+     * It is HTML because the page of the location edit takes it from an HTML editor and stores it compressed, and
+     * a
+     * GET request returns it in the same form as a POST request takes it.
+     *
+     * In a POST request: an empty string clears the contract. `null` if the field is not sent: an edit keeps the
+     * stored contract, and a new location gets none.
+     *
+     * In a GET result: the stored contract. An empty string if the location has none.
+     *
+     * @var string|null
+     */
+    public ?string $html_contract = null;
+
+    /**
      * The description of the location, in HTML.
      *
      * It is HTML because the description of the location is stored and shown on the page of the location as HTML,
@@ -40,14 +56,11 @@ class LocationPostRequest
     /**
      * `true` to show the phone number of the location on its page, `false` to hide it.
      *
-     * In a POST request: only a user with the privilege of `WellnessLiving` staff to edit locations may send it,
-     * whatever its value; for any other user a sent value is refused with the error `access`. `null` if the field
-     * is
-     * not sent: an edit keeps the stored value, and a new location does not show the phone number.
+     * In a POST request: `null` if the field is not sent: an edit keeps the stored value, and a new location does
+     * not
+     * show the phone number.
      *
-     * In a GET result: the stored value. `null` if the current user does not have that privilege, so that the
-     * answer
-     * posted back does not send it.
+     * In a GET result: the stored value.
      *
      * @var bool|null
      */
@@ -165,8 +178,8 @@ class LocationPostRequest
     /**
      * The first name of the contact person of the location.
      *
-     * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an
-     * edit
+     * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null`
+     * if the field is not sent: an edit
      * keeps the stored value, and a new location gets none.
      *
      * In a GET result: the stored value. An empty string if the location has none.
@@ -193,8 +206,8 @@ class LocationPostRequest
     /**
      * The job title of the contact person of the location.
      *
-     * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an
-     * edit
+     * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null`
+     * if the field is not sent: an edit
      * keeps the stored value, and a new location gets none.
      *
      * In a GET result: the stored value. An empty string if the location has none.
@@ -206,8 +219,8 @@ class LocationPostRequest
     /**
      * The last name of the contact person of the location.
      *
-     * In a POST request: at most 255 characters. An empty string clears it. `null` if the field is not sent: an
-     * edit
+     * In a POST request: at most 255 bytes, the error `contact-long` otherwise. An empty string clears it. `null`
+     * if the field is not sent: an edit
      * keeps the stored value, and a new location gets none.
      *
      * In a GET result: the stored value. An empty string if the location has none.
@@ -349,6 +362,7 @@ class LocationPostRequest
     {
         return array_filter(
             [
+            'html_contract' => $this->html_contract,
             'html_description' => $this->html_description,
             'is_directory' => $this->is_directory,
             'is_phone' => $this->is_phone,

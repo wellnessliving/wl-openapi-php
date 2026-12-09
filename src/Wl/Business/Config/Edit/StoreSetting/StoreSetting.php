@@ -47,10 +47,11 @@ class StoreSetting
     /**
      * Saves the payment settings of the store of a business.
      *
-     * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of
+     * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for
      * the
-     * sent fields is invalid. A sent list replaces the saved one. The change is written to the log of the store
-     * settings. Returns the saved settings, as the GET request does.
+     * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The
+     * change is
+     * written to the log of the store settings. Returns the saved settings, as the GET request does.
      *
      * @return StoreSettingPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
