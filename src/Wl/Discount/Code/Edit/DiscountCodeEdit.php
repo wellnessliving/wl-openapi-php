@@ -53,7 +53,10 @@ class DiscountCodeEdit
      * is not sent, the stored {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$a_login_type} and
      * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$a_member_group} that are not sent are
      * kept, and the limit by the client types and
-     * groups is on when either list is not empty; when it is sent, a list that is not sent is empty.
+     * groups is on when either list is not empty; when it is sent, a list that is not sent is empty. When
+     * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$s_component} is not sent, the stored
+     * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEdit}
+     * is kept if it is not sent; when it is sent, the bundles that are not sent are empty.
      *
      * Refused: {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$id_duration_type} {@link
      * \WlSdk\RsDurationTypeSid} without
