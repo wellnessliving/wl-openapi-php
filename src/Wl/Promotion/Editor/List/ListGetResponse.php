@@ -12,8 +12,7 @@ class ListGetResponse
      * pass, the
      * membership, the package and the guest pass.
      *
-     * It does not depend on the filters of the request. The dialog of the creation (WL-97153) chooses the type and
-     * then the
+     * It does not depend on the filters of the request. The dialog of the creation  chooses the type and then the
      * service category, so every type has its categories; a type that has none is a link to its editor.
      *
      * @var ListGetResponseCreate[]|null

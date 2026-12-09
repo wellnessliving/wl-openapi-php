@@ -56,14 +56,9 @@ class MailPatternChannelPostResponse
     public ?bool $is_sms_need_attention = null;
 
     /**
-     * Key of the settings of the notification.
+     * Key of the settings of the notification of the business.
      *
-     * On the input: key of the variant of the notification, as {@link
-     * \WlSdk\Wl\Mail\Pattern\Edit\MailPatternChannelList} gives it. Required
-     * for a notification type with variants and not read for other types.
-     *
-     * On the output: key of the settings of the notification of the business. Empty when the business has no
-     * settings of its own for the notification, because nothing was saved.
+     * Empty when the business has no settings of its own for the notification, because nothing was saved.
      *
      * @var string|null
      */

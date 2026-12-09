@@ -21,6 +21,19 @@ class StoreSettingPostResponse
     public ?array $a_card_system = null;
 
     /**
+     * The active locations of the business itself, in the order of the business. The locations of its franchisees
+     * are
+     * not in this list: a business may apply a tax only to its own locations, and the page offers these.
+     *
+     * Read only.
+     *
+     * Each element:
+     *
+     * @var StoreSettingPostResponseLocation[]|null
+     */
+    public ?array $a_location = null;
+
+    /**
      * The standard payment methods that the business accepts. Each is one of {@link \WlSdk\RsPayMethodSid}
      * constants. The
      * custom payment methods of the business are not in this list.
@@ -78,7 +91,11 @@ class StoreSettingPostResponse
      * percentage is a number above `0` and at most `1000000.00`,
      * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off,
      * the
-     * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept.
+     * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept. An empty list can
+     * not be
+     * sent by a form, so the list is cleared by turning the preset percentages off
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`):
+     * that is the only way to clear it.
      *
      * In the result: the saved list.
      *
@@ -405,6 +422,7 @@ class StoreSettingPostResponse
     public function __construct(array $data)
     {
         $this->a_card_system = isset($data['a_card_system']) ? (array)$data['a_card_system'] : null;
+        $this->a_location = isset($data['a_location']) ? array_map(static fn ($item) => new StoreSettingPostResponseLocation((array)$item), (array)$data['a_location']) : null;
         $this->a_pay_method = isset($data['a_pay_method']) ? (array)$data['a_pay_method'] : null;
         $this->a_pay_method_standard = isset($data['a_pay_method_standard']) ? array_map(static fn ($item) => new StoreSettingPostResponsePayMethodStandard((array)$item), (array)$data['a_pay_method_standard']) : null;
         $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new StoreSettingPostResponseTax((array)$item), (array)$data['a_tax']) : null;

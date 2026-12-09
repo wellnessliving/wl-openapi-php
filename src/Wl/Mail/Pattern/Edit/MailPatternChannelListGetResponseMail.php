@@ -26,23 +26,6 @@ class MailPatternChannelListGetResponseMail
     public ?bool $has_sms = null;
 
     /**
-     * Delay of the variant, in the units of `id_duration_delay`. Only for a notification type with variants.
-     *
-     * @var int|null
-     */
-    public ?int $i_delay = null;
-
-    /**
-     * Unit of the delay of the variant. One of {@link \WlSdk\ADurationSid} constants. `null` for a variant without
-     * a
-     * delay. Only for a notification type with variants.
-     *
-     * @var int|null
-     * @see \WlSdk\ADurationSid
-     */
-    public ?int $id_duration_delay = null;
-
-    /**
      * The notification type. One of {@link \WlSdk\RsMailSid} constants.
      *
      * @var int|null
@@ -89,10 +72,8 @@ class MailPatternChannelListGetResponseMail
     public ?bool $is_sms = null;
 
     /**
-     * Key of the settings of the notification: of the business, or of the system variant that the business
-     * sends. Pass it to {@link \WlSdk\Wl\Mail\Pattern\Edit\MailPatternChannel} for a notification type with
-     * variants. Empty when the
-     * business has no settings of its own for a notification type without variants.
+     * Key of the settings of the notification of the business. Empty when the business has no settings of its
+     * own for the notification.
      *
      * @var string|null
      */
@@ -117,8 +98,6 @@ class MailPatternChannelListGetResponseMail
         $this->has_mail = isset($data['has_mail']) ? (bool)$data['has_mail'] : null;
         $this->has_push = isset($data['has_push']) ? (bool)$data['has_push'] : null;
         $this->has_sms = isset($data['has_sms']) ? (bool)$data['has_sms'] : null;
-        $this->i_delay = isset($data['i_delay']) ? (int)$data['i_delay'] : null;
-        $this->id_duration_delay = isset($data['id_duration_delay']) ? (int)$data['id_duration_delay'] : null;
         $this->id_mail = isset($data['id_mail']) ? (int)$data['id_mail'] : null;
         $this->id_mail_group = isset($data['id_mail_group']) ? (int)$data['id_mail_group'] : null;
         $this->is_mail = isset($data['is_mail']) ? (bool)$data['is_mail'] : null;

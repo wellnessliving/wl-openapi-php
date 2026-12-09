@@ -41,9 +41,15 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
  * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
  * report (item view).
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 799 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReport`): "All Transactions" report.
  *
  *   This is a placeholder for now.
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
  * - 900 (`Thoth\Report\SalesReport\Product\ProductCostItemReport`): "Cost of Goods Sold" report.
  * - 2226 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReport`): Executes a registry-stored SQL query and exposes

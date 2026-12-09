@@ -52,20 +52,6 @@ class MailPatternChannelPostRequest
      */
     public ?string $k_business = null;
 
-    /**
-     * Key of the settings of the notification.
-     *
-     * On the input: key of the variant of the notification, as {@link
-     * \WlSdk\Wl\Mail\Pattern\Edit\MailPatternChannelList} gives it. Required
-     * for a notification type with variants and not read for other types.
-     *
-     * On the output: key of the settings of the notification of the business. Empty when the business has no
-     * settings of its own for the notification, because nothing was saved.
-     *
-     * @var string|null
-     */
-    public ?string $k_mail_pattern = null;
-
     public function params(): array
     {
         return array_filter(
@@ -75,7 +61,6 @@ class MailPatternChannelPostRequest
             'is_active' => $this->is_active,
             'is_sms_confirm' => $this->is_sms_confirm,
             'k_business' => $this->k_business,
-            'k_mail_pattern' => $this->k_mail_pattern,
             ],
             static fn ($v) => $v !== null
         );

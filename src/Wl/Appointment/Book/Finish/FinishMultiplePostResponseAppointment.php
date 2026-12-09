@@ -21,6 +21,15 @@ class FinishMultiplePostResponseAppointment
     public ?string $dt_date = null;
 
     /**
+     * `true` if the visit of the client is on the wait list of the appointment ({@link \WlSdk\Wl\Visit\VisitSid}),
+     * `false`
+     * otherwise. Also `false` for a visit that is removed before the answer is made.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_wait = null;
+
+    /**
      * The appointment key.
      *
      * @var string|null
@@ -67,6 +76,7 @@ class FinishMultiplePostResponseAppointment
     {
         $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->dt_date = isset($data['dt_date']) ? (string)$data['dt_date'] : null;
+        $this->is_wait = isset($data['is_wait']) ? (bool)$data['is_wait'] : null;
         $this->k_appointment = isset($data['k_appointment']) ? (string)$data['k_appointment'] : null;
         $this->k_appointment_repeat = isset($data['k_appointment_repeat']) ? (string)$data['k_appointment_repeat'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;

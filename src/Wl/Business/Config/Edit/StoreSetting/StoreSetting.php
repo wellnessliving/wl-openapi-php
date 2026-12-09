@@ -24,8 +24,9 @@ class StoreSetting
      * settings of
      * the tips with the preset tip percentages, the commissions of the staff members, the surcharges of credit
      * card and
-     * ACH payments, the sales taxes with their locations, the kinds of items the taxes apply to, the selection of
-     * a
+     * ACH payments, the sales taxes with their locations, the active locations of the business itself, the kinds
+     * of
+     * items the taxes apply to, the selection of a
      * location at checkout with the location selected by default, the list of the discount codes at staff
      * checkout, the
      * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the

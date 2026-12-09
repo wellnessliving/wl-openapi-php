@@ -10,8 +10,7 @@ class MailPatternChannelListGetResponse
     /**
      * The notifications of the page.
      *
-     * One item for a notification type without variants. For a notification type with variants, one item for each
-     * variant of the business; one item for the system variant when the business has none.
+     * One item for each notification type of the page.
      *
      * Every element has the following keys:
      *

@@ -69,7 +69,11 @@ class StoreSettingPostRequest
      * percentage is a number above `0` and at most `1000000.00`,
      * with at most 2 decimal places; a percentage repeated in the list is saved once. While preset tips are off,
      * the
-     * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept.
+     * list is cleared and the sent one is ignored. `null` if it is not sent: the list is kept. An empty list can
+     * not be
+     * sent by a form, so the list is cleared by turning the preset percentages off
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tip_predefine} `false`):
+     * that is the only way to clear it.
      *
      * In the result: the saved list.
      *

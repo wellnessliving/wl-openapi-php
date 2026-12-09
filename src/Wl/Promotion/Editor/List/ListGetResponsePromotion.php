@@ -119,6 +119,14 @@ class ListGetResponsePromotion
     public ?bool $is_active = null;
 
     /**
+     * Whether the Purchase Option is switched on but has expired. It is not active, and it can not be made active
+     * here: its expiration date is changed in the editor.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_expired = null;
+
+    /**
      * Whether the Purchase Option is an introductory offer.
      *
      * @var bool|null
@@ -271,6 +279,7 @@ class ListGetResponsePromotion
         $this->id_program_category = isset($data['id_program_category']) ? (int)$data['id_program_category'] : null;
         $this->id_program_type = isset($data['id_program_type']) ? (int)$data['id_program_type'] : null;
         $this->is_active = isset($data['is_active']) ? (bool)$data['is_active'] : null;
+        $this->is_expired = isset($data['is_expired']) ? (bool)$data['is_expired'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;
         $this->is_location_all = isset($data['is_location_all']) ? (bool)$data['is_location_all'] : null;
         $this->is_online_sell = isset($data['is_online_sell']) ? (bool)$data['is_online_sell'] : null;
