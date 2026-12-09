@@ -35,9 +35,12 @@ class NotificationSend
      *   <li>`recipient-empty`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty and the business or
      * location has no active
      *     clients;</li>
-     *   <li>`recipient-invalid`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not a key or is
-     * not an active client
-     *     of the business.</li>
+     *   <li>`recipient-invalid`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not an active
+     * client of the business;
+     *   </li>
+     *   <li>`recipient-syntax`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not a key;</li>
+     *   <li>`recipient-many`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} has more than
+     *     `RECIPIENT_MAX` UIDs.</li>
      * </ul>
      *
      * @return NotificationSendPostResponse
