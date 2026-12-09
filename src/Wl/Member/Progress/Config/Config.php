@@ -35,9 +35,19 @@ class Config
     /**
      * Saves the Progress Log settings of a business.
      *
-     * Only the settings that are sent are changed, the others keep their stored values. The settings are checked
-     * together after the change, and nothing is saved when any of them is wrong. The result holds all the settings
-     * as they are saved.
+     * Only the settings that are sent are changed, the others keep their stored values, with one exception: a
+     * setting that works only together with another one is cleared when that one is switched off or changed. So
+     * {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$i_day_prior} is cleared when {@link
+     * \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_require} becomes `false`,
+     * {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_staff} when {@link
+     * \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_client} becomes `false`, and the day of the week and
+     * of the month when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_duration} changes. Such a
+     * setting is not saved either when it is sent
+     * while the other one is off.
+     *
+     * The settings are checked together after the change, and nothing is saved when any of them is wrong. The
+     * result
+     * holds all the settings as they are saved.
      *
      * @return ConfigPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

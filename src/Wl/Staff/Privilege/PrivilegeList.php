@@ -26,10 +26,10 @@ class PrivilegeList
      * The API can be called:
      * * by the signed-in user, to check their own privileges;
      * * by a `WellnessLiving` administrator , to check
-     *   the privileges of any user;
+     * the privileges of any user;
      * * by a staff member with the {@link \WlSdk\Wl\Privilege\PrivilegeSid} privilege in the business, to check
      * the
-     *   privileges of another active staff member of the same business.
+     * privileges of another active staff member of the same business.
      *
      * The named admin privileges are returned only when the user checks their own privileges, and are empty
      * otherwise.

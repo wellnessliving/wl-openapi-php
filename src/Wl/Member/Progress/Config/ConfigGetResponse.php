@@ -63,8 +63,8 @@ class ConfigGetResponse
      * Day of the week on which a period starts.
      *
      * It is used only when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_duration} is {@link
-     * \WlSdk\ADurationSid}. In the result it is `null`
-     * in the other cases, and when it is not set.
+     * \WlSdk\ADurationSid}, and is required then: a
+     * weekly period without it is refused. In the result it is `null` in the other cases.
      *
      * `null` on `post()` means that the stored value is kept.
      *
