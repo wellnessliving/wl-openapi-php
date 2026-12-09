@@ -64,7 +64,7 @@ class ReservationListGetResponseReservation
     public ?string $k_visit = null;
 
     /**
-     * Name of the business.
+     * Name of the business. `null` if the business has no title.
      *
      * @var string|null
      */

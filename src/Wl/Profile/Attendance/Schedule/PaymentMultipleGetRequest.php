@@ -8,9 +8,9 @@ class PaymentMultipleGetRequest
      * List of appointment keys for which to load unpaid data.
      *
      * When specified, appointments are looked up directly by these keys, instead of by all unpaid
-     *  appointments booked for {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} on the day specified
+     * appointments booked for {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} on the day specified
      * in
-     *  {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
      *
      * @var string[]|null
      */
@@ -35,9 +35,9 @@ class PaymentMultipleGetRequest
 
     /**
      * When set to `true` it's mean that need load full information about unpaid visits:
-     *  * List of available/existing POs.
-     *  * List of unpaid addons.
-     *  When set to `false` loaded only general information about visits on passed day.
+     * * List of available/existing POs.
+     * * List of unpaid addons.
+     * When set to `false` loaded only general information about visits on passed day.
      *
      * @var bool|null
      */
@@ -77,7 +77,7 @@ class PaymentMultipleGetRequest
      * The user's key.
      *
      * Can be empty when the payment is for one or more walk-in visits, in which case
-     *    {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} must be passed instead.
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} must be passed instead.
      *
      * @var string|null
      */

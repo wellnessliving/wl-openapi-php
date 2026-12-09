@@ -21,9 +21,9 @@ class PaymentMultiple
      * Loads unpaid appointments data for the multiple payment panel.
      *
      * Loads unpaid appointments together with their addons, applicable purchase options, and
-     *  purchase options already owned by the client. Appointments are loaded either for a client
-     *  and their relatives on a specific day, or for an explicit list of appointments specified in
-     *  {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
+     * purchase options already owned by the client. Appointments are loaded either for a client
+     * and their relatives on a specific day, or for an explicit list of appointments specified in
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
      *
      * @return PaymentMultipleGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -38,8 +38,8 @@ class PaymentMultiple
      * Applies existing purchase options for appointments pay and generates a link for payment in the store.
      *
      * Applies purchase options and session passes already owned by the client to the selected
-     *  visits. Redirects to the store cart or checkout page so the client can complete payment for
-     *  any remaining unpaid addons or newly purchased purchase options.
+     * visits. Redirects to the store cart or checkout page so the client can complete payment for
+     * any remaining unpaid addons or newly purchased purchase options.
      *
      * @return PaymentMultiplePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

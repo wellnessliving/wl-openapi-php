@@ -9,7 +9,7 @@ class ListGetResponse
 {
     /**
      * The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the found
-     *   items, see {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
+     * items, see {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
      * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}. Each element has the following keys:
      *
      * @var ListGetResponseProduct[]|null
@@ -30,12 +30,12 @@ class ListGetResponse
 
     /**
      * Categories of the sidebar of the paged mode, sorted by their order. Only the categories that have items
-     *   after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
-     *   {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, with the category `0` when there are items without a
+     * after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
+     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, with the category `0` when there are items without a
      * category. Returned only
-     *   when {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is `0`, empty otherwise.
+     * when {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is `0`, empty otherwise.
      *
-     *   Each element has the following keys:
+     * Each element has the following keys:
      *
      * @var ListGetResponseShopCategory[]|null
      */
@@ -45,9 +45,9 @@ class ListGetResponse
      * Whether the catalog of the paged mode has no items at all.
      *
      * `true` if no item is left after the filters `a_sale_id`, `a_schema`, `a_settings` and `is_application_hide`
-     *   of {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, `false` otherwise. The category, the search and
+     * of {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, `false` otherwise. The category, the search and
      * `k_location` of the filter
-     *   do not change it. Always `false` when the paged mode is not used.
+     * do not change it. Always `false` when the paged mode is not used.
      *
      * @var bool|null
      */
@@ -57,7 +57,7 @@ class ListGetResponse
      * Whether there are more items after the page of the paged mode.
      *
      * `true` if more items follow the page, `false` if the page is the last one, if the items were looked up by
-     *   {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or if the paged mode is not used.
+     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or if the paged mode is not used.
      *
      * @var bool|null
      */
