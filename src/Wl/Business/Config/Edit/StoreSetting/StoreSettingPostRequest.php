@@ -164,6 +164,31 @@ class StoreSettingPostRequest
     public ?bool $is_auto_product_commission = null;
 
     /**
+     * Whether clients must add a credit card to their profile to book services online.
+     *
+     * In a POST request: the new value. It is saved as `true` while clients must add a credit card to register
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_register_require_card}),
+     * whatever is sent. `null` if it is not sent: the value is
+     * kept, and it is turned on when the rule of the registration is turned on.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_booking_require_card = null;
+
+    /**
+     * Whether clients may remove their saved payment methods from their profile.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_client_remove_method = null;
+
+    /**
      * Whether staff members may apply commissions manually at checkout.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -232,6 +257,44 @@ class StoreSettingPostRequest
      * @var bool|null
      */
     public ?bool $is_location_select = null;
+
+    /**
+     * Whether clients must add a credit card to their profile to register.
+     *
+     * In a POST request: the new value. While it is on, clients must add a credit card to book services too
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_booking_require_card}).
+     * `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_register_require_card = null;
+
+    /**
+     * Whether a new credit card or bank account of a client is saved to the profile of the client by default: the
+     * initial state of the choice to save it in the payment form.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `true` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_save = null;
+
+    /**
+     * Whether clients choose whether their credit card or bank account is saved when they pay online. While it is
+     * off,
+     * the payment method is always saved.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_save_optional = null;
 
     /**
      * `true` to remove all the sales taxes of the business.
@@ -403,12 +466,17 @@ class StoreSettingPostRequest
             'is_apply_surcharge' => $this->is_apply_surcharge,
             'is_apply_surcharge_ach' => $this->is_apply_surcharge_ach,
             'is_auto_product_commission' => $this->is_auto_product_commission,
+            'is_booking_require_card' => $this->is_booking_require_card,
+            'is_client_remove_method' => $this->is_client_remove_method,
             'is_commission' => $this->is_commission,
             'is_discount_code_mode_select' => $this->is_discount_code_mode_select,
             'is_guest_purchase' => $this->is_guest_purchase,
             'is_location_client_select' => $this->is_location_client_select,
             'is_location_regardless' => $this->is_location_regardless,
             'is_location_select' => $this->is_location_select,
+            'is_register_require_card' => $this->is_register_require_card,
+            'is_save' => $this->is_save,
+            'is_save_optional' => $this->is_save_optional,
             'is_tax_clear' => $this->is_tax_clear,
             'is_tax_product' => $this->is_tax_product,
             'is_tax_promotion' => $this->is_tax_promotion,

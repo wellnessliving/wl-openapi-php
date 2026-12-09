@@ -198,6 +198,31 @@ class StoreSettingPostResponse
     public ?bool $is_auto_product_commission = null;
 
     /**
+     * Whether clients must add a credit card to their profile to book services online.
+     *
+     * In a POST request: the new value. It is saved as `true` while clients must add a credit card to register
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_register_require_card}),
+     * whatever is sent. `null` if it is not sent: the value is
+     * kept, and it is turned on when the rule of the registration is turned on.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_booking_require_card = null;
+
+    /**
+     * Whether clients may remove their saved payment methods from their profile.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_client_remove_method = null;
+
+    /**
      * Whether staff members may apply commissions manually at checkout.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -266,6 +291,44 @@ class StoreSettingPostResponse
      * @var bool|null
      */
     public ?bool $is_location_select = null;
+
+    /**
+     * Whether clients must add a credit card to their profile to register.
+     *
+     * In a POST request: the new value. While it is on, clients must add a credit card to book services too
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_booking_require_card}).
+     * `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_register_require_card = null;
+
+    /**
+     * Whether a new credit card or bank account of a client is saved to the profile of the client by default: the
+     * initial state of the choice to save it in the payment form.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `true` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_save = null;
+
+    /**
+     * Whether clients choose whether their credit card or bank account is saved when they pay online. While it is
+     * off,
+     * the payment method is always saved.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_save_optional = null;
 
     /**
      * Whether the sales taxes apply to products by default.
@@ -456,12 +519,17 @@ class StoreSettingPostResponse
         $this->is_apply_surcharge = isset($data['is_apply_surcharge']) ? (bool)$data['is_apply_surcharge'] : null;
         $this->is_apply_surcharge_ach = isset($data['is_apply_surcharge_ach']) ? (bool)$data['is_apply_surcharge_ach'] : null;
         $this->is_auto_product_commission = isset($data['is_auto_product_commission']) ? (bool)$data['is_auto_product_commission'] : null;
+        $this->is_booking_require_card = isset($data['is_booking_require_card']) ? (bool)$data['is_booking_require_card'] : null;
+        $this->is_client_remove_method = isset($data['is_client_remove_method']) ? (bool)$data['is_client_remove_method'] : null;
         $this->is_commission = isset($data['is_commission']) ? (bool)$data['is_commission'] : null;
         $this->is_discount_code_mode_select = isset($data['is_discount_code_mode_select']) ? (bool)$data['is_discount_code_mode_select'] : null;
         $this->is_guest_purchase = isset($data['is_guest_purchase']) ? (bool)$data['is_guest_purchase'] : null;
         $this->is_location_client_select = isset($data['is_location_client_select']) ? (bool)$data['is_location_client_select'] : null;
         $this->is_location_regardless = isset($data['is_location_regardless']) ? (bool)$data['is_location_regardless'] : null;
         $this->is_location_select = isset($data['is_location_select']) ? (bool)$data['is_location_select'] : null;
+        $this->is_register_require_card = isset($data['is_register_require_card']) ? (bool)$data['is_register_require_card'] : null;
+        $this->is_save = isset($data['is_save']) ? (bool)$data['is_save'] : null;
+        $this->is_save_optional = isset($data['is_save_optional']) ? (bool)$data['is_save_optional'] : null;
         $this->is_tax_product = isset($data['is_tax_product']) ? (bool)$data['is_tax_product'] : null;
         $this->is_tax_promotion = isset($data['is_tax_promotion']) ? (bool)$data['is_tax_promotion'] : null;
         $this->is_tax_visit = isset($data['is_tax_visit']) ? (bool)$data['is_tax_visit'] : null;

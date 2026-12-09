@@ -29,7 +29,9 @@ class StoreSetting
      * items the taxes apply to, the selection of a
      * location at checkout with the location selected by default, the list of the discount codes at staff
      * checkout, the
-     * purchases as a guest, the name of the currency, and the links of the pages of the discount codes, of the
+     * purchases as a guest, the saving of the payment methods of the clients, the credit card that clients must
+     * add to
+     * register or to book, the name of the currency, and the links of the pages of the discount codes, of the
      * fields of
      * the client profile and of the staff members. A business that has not chosen its payment methods gets the
      * default
