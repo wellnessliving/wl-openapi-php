@@ -39,8 +39,8 @@ class NotificationSend
      * client of the business;
      *   </li>
      *   <li>`recipient-syntax`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not a key;</li>
-     *   <li>`recipient-many`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} has more than
-     *     `RECIPIENT_MAX` UIDs.</li>
+     *   <li>`recipient-many`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} has more than 1000 UIDs
+     *     (`RECIPIENT_MAX`).</li>
      * </ul>
      *
      * @return NotificationSendPostResponse

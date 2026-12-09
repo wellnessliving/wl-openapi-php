@@ -56,7 +56,7 @@ class NotificationSendPostRequest
      * Empty string means to send to all clients of the business or location with proper subscription level.
      *
      * Every UID must be an active client of the business, otherwise API returns an error.
-     * No more than `RECIPIENT_MAX` UIDs are allowed.
+     * No more than 1000 UIDs are allowed (`RECIPIENT_MAX`).
      *
      * @var string|null
      */
