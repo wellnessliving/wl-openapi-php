@@ -15,7 +15,7 @@ class WlSdkInfo
     /**
      * OpenAPI specification version used to generate this SDK.
      */
-    public const SPEC_VERSION = '1.1.20261209202147';
+    public const SPEC_VERSION = '1.1.20261210081103';
 
     /**
      * Date the SDK was last generated (Y-m-d).

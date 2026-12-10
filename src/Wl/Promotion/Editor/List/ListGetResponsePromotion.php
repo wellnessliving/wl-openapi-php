@@ -42,33 +42,6 @@ class ListGetResponsePromotion
     public ?array $a_shop_category = null;
 
     /**
-     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date when the Purchase Option is
-     * planned to be switched
-     * off. `null` if none is planned.
-     *
-     * @var string|null
-     */
-    public ?string $dl_terminate = null;
-
-    /**
-     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date and time when the Purchase
-     * Option is published,
-     * local to the business. `null` if it is published at once.
-     *
-     * @var string|null
-     */
-    public ?string $dtl_publish = null;
-
-    /**
-     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date and time when the Purchase
-     * Option is
-     * unpublished, local to the business. `null` if it is published until it is removed.
-     *
-     * @var string|null
-     */
-    public ?string $dtl_unpublish = null;
-
-    /**
      * The number of the clients who use the Purchase Option. A client counts once however many purchases they
      * have, the purchases that are finished or cancelled do not count, and the purchases of the copies of the
      * Purchase Option made for one client count under the Purchase Option itself.
@@ -230,6 +203,15 @@ class ListGetResponsePromotion
     public ?string $text_program_type = null;
 
     /**
+     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date when the Purchase Option is
+     * published, in the
+     * format of the business. Empty if it is published at once.
+     *
+     * @var string|null
+     */
+    public ?string $text_publish = null;
+
+    /**
      * The titles of the service categories of the Purchase Option, those of its components for a package.
      *
      * @var string|null
@@ -237,11 +219,29 @@ class ListGetResponsePromotion
     public ?string $text_service_category = null;
 
     /**
+     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date when the Purchase Option is
+     * planned to be switched
+     * off, in the format of the business. Empty if none is planned.
+     *
+     * @var string|null
+     */
+    public ?string $text_terminate = null;
+
+    /**
      * The title of the Purchase Option in the language of the business.
      *
      * @var string|null
      */
     public ?string $text_title = null;
+
+    /**
+     * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The date when the Purchase Option is
+     * unpublished, in the
+     * format of the business. Empty if it is published until it is removed.
+     *
+     * @var string|null
+     */
+    public ?string $text_unpublish = null;
 
     /**
      * The visits that the Purchase Option includes, with the attending restriction, or the word for no limit.
@@ -270,9 +270,6 @@ class ListGetResponsePromotion
         $this->a_client_type = isset($data['a_client_type']) ? (array)$data['a_client_type'] : null;
         $this->a_location = isset($data['a_location']) ? (array)$data['a_location'] : null;
         $this->a_shop_category = isset($data['a_shop_category']) ? (array)$data['a_shop_category'] : null;
-        $this->dl_terminate = isset($data['dl_terminate']) ? (string)$data['dl_terminate'] : null;
-        $this->dtl_publish = isset($data['dtl_publish']) ? (string)$data['dtl_publish'] : null;
-        $this->dtl_unpublish = isset($data['dtl_unpublish']) ? (string)$data['dtl_unpublish'] : null;
         $this->i_client = isset($data['i_client']) ? (int)$data['i_client'] : null;
         $this->i_quantity_limit = isset($data['i_quantity_limit']) ? (int)$data['i_quantity_limit'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
@@ -293,8 +290,11 @@ class ListGetResponsePromotion
         $this->text_price = isset($data['text_price']) ? (string)$data['text_price'] : null;
         $this->text_price_period = isset($data['text_price_period']) ? (string)$data['text_price_period'] : null;
         $this->text_program_type = isset($data['text_program_type']) ? (string)$data['text_program_type'] : null;
+        $this->text_publish = isset($data['text_publish']) ? (string)$data['text_publish'] : null;
         $this->text_service_category = isset($data['text_service_category']) ? (string)$data['text_service_category'] : null;
+        $this->text_terminate = isset($data['text_terminate']) ? (string)$data['text_terminate'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
+        $this->text_unpublish = isset($data['text_unpublish']) ? (string)$data['text_unpublish'] : null;
         $this->text_visit = isset($data['text_visit']) ? (string)$data['text_visit'] : null;
         $this->url_edit = isset($data['url_edit']) ? (string)$data['url_edit'] : null;
         $this->url_image = isset($data['url_image']) ? (string)$data['url_image'] : null;
