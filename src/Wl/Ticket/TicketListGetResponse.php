@@ -22,6 +22,16 @@ class TicketListGetResponse
     public ?array $a_order = null;
 
     /**
+     * Off-site location of the session: an asset of the Off-site Location category assigned to the class period of
+     * the session, which the schedule shows instead of the location. `null` if the session has no off-site
+     * location.
+     * Has the next structure:
+     *
+     * @var TicketListGetResponseResourceLocation|null
+     */
+    public ?TicketListGetResponseResourceLocation $a_resource_location = null;
+
+    /**
      * Staff members of the session, who lead it. Every item has the next structure:
      *
      * @var TicketListGetResponseStaff[]|null
@@ -166,6 +176,7 @@ class TicketListGetResponse
     {
         $this->a_location = isset($data['a_location']) ? new TicketListGetResponseLocation((array)$data['a_location']) : null;
         $this->a_order = isset($data['a_order']) ? array_map(static fn ($item) => new TicketListGetResponseOrder((array)$item), (array)$data['a_order']) : null;
+        $this->a_resource_location = isset($data['a_resource_location']) ? new TicketListGetResponseResourceLocation((array)$data['a_resource_location']) : null;
         $this->a_staff = isset($data['a_staff']) ? array_map(static fn ($item) => new TicketListGetResponseStaff((array)$item), (array)$data['a_staff']) : null;
         $this->a_ticket = isset($data['a_ticket']) ? array_map(static fn ($item) => new TicketListGetResponseTicket((array)$item), (array)$data['a_ticket']) : null;
         $this->a_ticket_option = isset($data['a_ticket_option']) ? array_map(static fn ($item) => new TicketListGetResponseTicketOption((array)$item), (array)$data['a_ticket_option']) : null;

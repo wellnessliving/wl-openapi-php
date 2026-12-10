@@ -21,7 +21,7 @@ class TicketList
      * Returns tickets and orders of the session.
      *
      * Returns every ticket of the session, cancelled ones included, the orders they belong to, the counters of the
-     * session, and the data needed to show the session: its name, location, start and end.
+     * session, and the data needed to show the session: its name, location, off-site location, start and end.
      * Requires access of the current staff member to the business.
      *
      * @return TicketListGetResponse
