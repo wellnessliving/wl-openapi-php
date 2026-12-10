@@ -36,6 +36,31 @@ class BusinessPolicyGetResponse
     public ?array $a_penalty = null;
 
     /**
+     * The purchase options to which a visit is returned on a late cancellation, while `can_return_penalty` is
+     * `true`.
+     *
+     * The keys of the purchase options as the business policy stores them, so a purchase option removed since may
+     * be
+     * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+     * purchase option.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_return_penalty = null;
+
+    /**
+     * The purchase options to which a visit is returned on a no-show, while `can_return_truancy` is `true`.
+     *
+     * The keys of the purchase options as the business policy stores them, so a purchase option removed since may
+     * be
+     * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
+     * purchase option.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_return_truancy = null;
+
+    /**
      * The services that have a wait list.
      *
      * The keys are the IDs of the services, of {@link \WlSdk\Wl\Service\ServiceSid} constants: classes, events,
@@ -49,6 +74,26 @@ class BusinessPolicyGetResponse
      * @var array|null
      */
     public ?array $a_wait_service = null;
+
+    /**
+     * Whether a visit is returned to the purchase option of the client on a late cancellation, the setting "Return
+     * visit on late cancel". `false` if the visit stays used.
+     *
+     * The visit is returned only for the purchase options of `a_return_penalty`.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_return_penalty = null;
+
+    /**
+     * Whether a visit is returned to the purchase option of the client on a no-show, the setting "Return visit on
+     * no-show". `false` if the visit stays used.
+     *
+     * The visit is returned only for the purchase options of `a_return_truancy`.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_return_truancy = null;
 
     /**
      * How long before the start of a session the clients may book it at the latest, in the unit of
@@ -397,7 +442,11 @@ class BusinessPolicyGetResponse
     {
         $this->a_member_group_book_window = isset($data['a_member_group_book_window']) ? (array)$data['a_member_group_book_window'] : null;
         $this->a_penalty = isset($data['a_penalty']) ? array_map(static fn ($item) => new BusinessPolicyGetResponsePenalty((array)$item), (array)$data['a_penalty']) : null;
+        $this->a_return_penalty = isset($data['a_return_penalty']) ? (array)$data['a_return_penalty'] : null;
+        $this->a_return_truancy = isset($data['a_return_truancy']) ? (array)$data['a_return_truancy'] : null;
         $this->a_wait_service = isset($data['a_wait_service']) ? (array)$data['a_wait_service'] : null;
+        $this->can_return_penalty = isset($data['can_return_penalty']) ? (bool)$data['can_return_penalty'] : null;
+        $this->can_return_truancy = isset($data['can_return_truancy']) ? (bool)$data['can_return_truancy'] : null;
         $this->i_book_before = isset($data['i_book_before']) ? (int)$data['i_book_before'] : null;
         $this->i_book_future = isset($data['i_book_future']) ? (int)$data['i_book_future'] : null;
         $this->i_book_in_progress = isset($data['i_book_in_progress']) ? (int)$data['i_book_in_progress'] : null;

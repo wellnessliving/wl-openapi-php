@@ -26,7 +26,7 @@ class NextAvailableDay79
      *  than usual on production and uses an extended execution time limit.
      *
      * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-     *  own confirmed bookings of the same service are excluded.
+     * own confirmed bookings of the same service are excluded.
      *
      * @return NextAvailableDay79GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

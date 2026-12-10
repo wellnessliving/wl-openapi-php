@@ -22,7 +22,10 @@ class BusinessPolicy
      *
      * The result holds the values of the page "Business Policies" of the setup of the business, the same values
      * that
-     * the method POST takes. The current user needs the privilege to edit the business policies in the business.
+     * the method POST takes. The result also holds the return-visit policy of the section "Cancellation" of the
+     * page,
+     * which the method POST does not take: `can_return_penalty`, `can_return_truancy`, `a_return_penalty` and
+     * `a_return_truancy`. The current user needs the privilege to edit the business policies in the business.
      *
      * @return BusinessPolicyGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

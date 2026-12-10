@@ -21,8 +21,8 @@ class Info
      * Gets information about appointment.
      *
      * Returns detailed information about the specified appointment, including service details, staff member,
-     *  date and time in the location's timezone, booking status, client information, and any associated
-     *  assets or add-ons. Access is validated against the current user's permissions.
+     * date and time in the location's timezone, booking status, client information, and any associated
+     * assets or add-ons. Access is validated against the current user's permissions.
      *
      * @return InfoGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

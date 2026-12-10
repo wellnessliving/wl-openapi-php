@@ -21,8 +21,8 @@ class Payment
      * Calculates pricing information for an appointment booking, including taxes, discounts, surcharges, and totals.
      *
      * Returns the full breakdown of amounts owed for the booking, including available Purchase Options,
-     *  applicable discount codes, surcharge amounts, and the final total. Intended to be called before
-     *  submitting payment so the client side can display a pricing summary to the user.
+     * applicable discount codes, surcharge amounts, and the final total. Intended to be called before
+     * submitting payment so the client side can display a pricing summary to the user.
      *
      * @deprecated Use {@link \Wl\Appointment\Book\Payment\PaymentPostApi} instead.
      *
@@ -39,8 +39,8 @@ class Payment
      * Allows to pay an appointment or appointment purchase option for the client.
      *
      * Accepts payment method and booking data, charges the client for the appointment or the selected
-     *  Purchase Option, and records the transaction. Requires the client to be authenticated and the
-     *  booking data to include a valid service or asset key.
+     * Purchase Option, and records the transaction. Requires the client to be authenticated and the
+     * booking data to include a valid service or asset key.
      *
      * @deprecated Use {@link \Wl\Appointment\Book\Payment\PaymentPostApi} instead.
      *

@@ -26,7 +26,7 @@ class Calendar79
      *  and staff availability for the selected date range.
      *
      * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-     *  own confirmed bookings of the same service are excluded.
+     * own confirmed bookings of the same service are excluded.
      *
      * @return Calendar79GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

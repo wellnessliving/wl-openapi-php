@@ -71,6 +71,28 @@ class PromotionGetResponsePromotion
     public ?string $dl_terminate = null;
 
     /**
+     * The local date and time from which clients can buy the Purchase Option online.
+     * `null` if the Purchase Option is published at once.
+     * The value has no time zone: the store reads it in the time zone of the location of the sale (of the only
+     * location of the business when no location is selected), or of the business when there is no location.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var string|null
+     */
+    public ?string $dtl_publish = null;
+
+    /**
+     * The local date and time from which clients can no longer buy the Purchase Option online.
+     * `null` if the Purchase Option stays published until it is removed.
+     * The value has no time zone: the store reads it in the time zone of the location of the sale (of the only
+     * location of the business when no location is selected), or of the business when there is no location.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var string|null
+     */
+    public ?string $dtl_unpublish = null;
+
+    /**
      * Approximate revenue per session value.
      *
      * @var string|null
@@ -292,6 +314,8 @@ class PromotionGetResponsePromotion
         $this->a_tag = isset($data['a_tag']) ? (array)$data['a_tag'] : null;
         $this->dl_expire = isset($data['dl_expire']) ? (string)$data['dl_expire'] : null;
         $this->dl_terminate = isset($data['dl_terminate']) ? (string)$data['dl_terminate'] : null;
+        $this->dtl_publish = isset($data['dtl_publish']) ? (string)$data['dtl_publish'] : null;
+        $this->dtl_unpublish = isset($data['dtl_unpublish']) ? (string)$data['dtl_unpublish'] : null;
         $this->f_revenue_single = isset($data['f_revenue_single']) ? (string)$data['f_revenue_single'] : null;
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;

@@ -79,7 +79,7 @@ class PaymentGetRequest
 
     /**
      * Variable price. Is set only during booking an appointment with variable type of the price
-     *   {@link \WlSdk\RsServicePriceSid} from spa backend {@link \WlSdk\Wl\Mode\ModeSid}.
+     * {@link \WlSdk\RsServicePriceSid} from spa backend {@link \WlSdk\Wl\Mode\ModeSid}.
      *
      * @var string|null
      */

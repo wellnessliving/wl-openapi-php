@@ -82,6 +82,18 @@ class InfoGetResponse
     public ?string $dt_date_local = null;
 
     /**
+     * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06
+     * 09:00:00`.
+     *
+     * An empty string if the appointment is not cancelled (also if it is marked as a no-show and was not
+     * cancelled),
+     * and if the current user has no staff access to the appointment (a client who reads their own appointment).
+     *
+     * @var string|null
+     */
+    public ?string $dtu_cancel = null;
+
+    /**
      * Background color of the appointment on the schedule (RGB).
      *
      * Uses the service color, or the asset color for a booking with no service.
@@ -136,8 +148,12 @@ class InfoGetResponse
      *
      * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business
      * (then
-     * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
-     * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+     * `text_cancel_name` is `Admin`). `false` if no user marked it: the automatic attendance tracking did, or the
+     * system removed a request of the appointment that was neither approved nor denied (then `text_cancel_name`
+     * says
+     * that the request was not paid or approved in time). The schedule shows the first case as "Marked as ... by
+     * ..."
+     * and the second one as "Marked as ... via ...".
      *
      * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
      * current
@@ -231,7 +247,10 @@ class InfoGetResponse
      *
      * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff
      * member
-     * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+     * of the business. If no user marked it (see `is_cancel_staff`): `WellnessLiving: the request was not paid or
+     * approved in time` if the system removed a request of the appointment that was neither approved nor denied,
+     * and
+     * `automatic attendance tracking` otherwise.
      *
      * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
      * current user has no staff access to the appointment (a client who reads their own appointment).
@@ -307,6 +326,7 @@ class InfoGetResponse
         $this->a_shop_product_option = isset($data['a_shop_product_option']) ? array_map(static fn ($item) => new InfoGetResponseShopProductOption((array)$item), (array)$data['a_shop_product_option']) : null;
         $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
+        $this->dtu_cancel = isset($data['dtu_cancel']) ? (string)$data['dtu_cancel'] : null;
         $this->i_color_background = isset($data['i_color_background']) ? (int)$data['i_color_background'] : null;
         $this->i_color_border = isset($data['i_color_border']) ? (int)$data['i_color_border'] : null;
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;

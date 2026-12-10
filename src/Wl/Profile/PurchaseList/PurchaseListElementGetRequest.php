@@ -25,6 +25,10 @@ class PurchaseListElementGetRequest
      * The business key. Used with {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} variable and
      * also with gift card components.
      *
+     * The fields of the edited copy of the purchase option ({@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited} and the fields
+     * it names) are given only when this is the business of the purchase.
+     *
      * @var string|null
      */
     public ?string $k_business = null;

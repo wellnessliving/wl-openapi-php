@@ -41,6 +41,26 @@ class ElementGetResponseClassListSchedule
     public ?string $dl_start = null;
 
     /**
+     * The date and time from which clients see the schedule, in the local time of the location, in the MySQL
+     * format (for example, `2026-05-25 09:00:00`).
+     * `null` if the schedule has no publish date.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var string|null
+     */
+    public ?string $dtl_publish = null;
+
+    /**
+     * The date and time from which clients no longer see the schedule, in the local time of the location, in
+     * the MySQL format (for example, `2026-05-25 09:00:00`).
+     * `null` if the schedule has no unpublish date.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var string|null
+     */
+    public ?string $dtl_unpublish = null;
+
+    /**
      * The day of the week, where the class schedule exists, starting with 1 for Monday and ending with 7 for
      * Sunday.
      *
@@ -61,6 +81,16 @@ class ElementGetResponseClassListSchedule
      * @var bool|null
      */
     public ?bool $is_cancel = null;
+
+    /**
+     * `true` if clients see the schedule now by its publish and unpublish dates, `false` otherwise.
+     * The cancellation and the end date of the schedule are not taken into account here: see `is_cancel` and
+     * `dl_end`.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_published = null;
 
     /**
      * The location key of the schedule.
@@ -97,9 +127,12 @@ class ElementGetResponseClassListSchedule
         $this->a_uid_staff_key = isset($data['a_uid_staff_key']) ? (array)$data['a_uid_staff_key'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;
+        $this->dtl_publish = isset($data['dtl_publish']) ? (string)$data['dtl_publish'] : null;
+        $this->dtl_unpublish = isset($data['dtl_unpublish']) ? (string)$data['dtl_unpublish'] : null;
         $this->i_day = isset($data['i_day']) ? (int)$data['i_day'] : null;
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
         $this->is_cancel = isset($data['is_cancel']) ? (bool)$data['is_cancel'] : null;
+        $this->is_published = isset($data['is_published']) ? (bool)$data['is_published'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->m_price = isset($data['m_price']) ? (string)$data['m_price'] : null;
         $this->text_room = isset($data['text_room']) ? (string)$data['text_room'] : null;

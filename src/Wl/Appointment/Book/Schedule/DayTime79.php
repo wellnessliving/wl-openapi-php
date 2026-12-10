@@ -25,7 +25,7 @@ class DayTime79
      *  both frontend and backend modes, as well as asset bookings and back-to-back scheduling.
      *
      * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-     *  own confirmed bookings of the same service are excluded.
+     * own confirmed bookings of the same service are excluded.
      *
      * @return DayTime79GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
