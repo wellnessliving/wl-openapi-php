@@ -28,6 +28,15 @@ class Phone
      * \WlSdk\Wl\Privilege\PrivilegeSid}
      * privilege for the client. The number is returned in the international E.164 format.
      *
+     * For a visit, also returns what a change of the number for this and all following sessions
+     * ({@link \WlSdk\Wl\Appointment\Edit\EditRangeSid} in the PUT request) would change: `i_forward`,
+     * `dl_forward_last`,
+     * `is_forward_endless` and `i_forward_different`. They are built from the same selection of the visits as the
+     * PUT
+     * request, so `i_forward` is the number of the visits that such a PUT request changes. They are empty (`0`,
+     * `''`,
+     * `false`) if the current user may see the number, but may not change it now.
+     *
      * @return PhoneGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
@@ -50,6 +59,16 @@ class Phone
      * not.
      * The pencil to change the number in the client profile is shown by the same rule.
      * Returns the saved number in the international E.164 format.
+     *
+     * With `id_edit_range` {@link \WlSdk\Wl\Appointment\Edit\EditRangeSid}, the number of a recurring Phone Call
+     * is changed for the
+     * visit and for the following visits of its series: the visits of the same client in the same series that have
+     * a
+     * later date and have not started, are not cancelled, are Phone Calls and whose number the current user may
+     * change. The visits that fail the rule are skipped, not refused. All the visits get the number in one
+     * transaction, or none of them does. One activity feed entry of the client tells the change of all of them; no
+     * entry is written if no number changed. `i_visit_change` and `a_visit_change` tell the visits that the change
+     * covered, also those that already had the number.
      *
      * @return PhonePutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

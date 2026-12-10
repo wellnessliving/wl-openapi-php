@@ -21,8 +21,8 @@ class PurchaseListElement
      * Retrieves information about 1 purchase item.
      *
      * Loads the full details of a single purchase item for display on the client profile, including
-     *  pricing, discounts, taxes, refunds, and current status. The item can be identified by
-     *  purchase item key, redemption code, or login promotion key.
+     * pricing, discounts, taxes, refunds, and current status. The item can be identified by
+     * purchase item key, redemption code, or login promotion key.
      *
      * @return PurchaseListElementGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
