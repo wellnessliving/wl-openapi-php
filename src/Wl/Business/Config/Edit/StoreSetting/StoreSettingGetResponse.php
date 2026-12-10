@@ -98,6 +98,22 @@ class StoreSettingGetResponse
     public ?array $a_tax = null;
 
     /**
+     * The time zones that the batch report may be set to: the zones of the locale of the business, with the saved
+     * zone
+     * of the batch report, as the Store Settings page lists them (`\AGeoTimezoneView`). All the zones where the
+     * locale
+     * has none. Empty while the batch report is not available ({@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_batch_available}).
+     *
+     * Each element:
+     *
+     * Read only.
+     *
+     * @var StoreSettingGetResponseTimezone[]|null
+     */
+    public ?array $a_timezone = null;
+
+    /**
      * The preset tip percentages that are offered at checkout, for example `15.00`.
      *
      * In a POST request: the new list, which replaces the saved one while preset tips are on
@@ -115,6 +131,24 @@ class StoreSettingGetResponse
      * @var string[]|null
      */
     public ?array $a_tip_percent = null;
+
+    /**
+     * The cut-off time of the batch report: the time of the day, in seconds from midnight, after which the sales
+     * go into
+     * the report of the next day. It is counted in the timezone {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$k_timezone_batch_report}.
+     *
+     * In a POST request: the new value, sent together with {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$k_timezone_batch_report}, never
+     * alone. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved time; while the business has saved no time and no timezone, the one that the
+     * payment
+     * processor of the business gives. `0` if there is none.
+     *
+     * @var int|null
+     */
+    public ?int $i_time_batch_report = null;
 
     /**
      * The type of the surcharge of credit card payments: a fixed amount or a percent of the payment. One of
@@ -198,6 +232,16 @@ class StoreSettingGetResponse
     public ?bool $is_auto_product_commission = null;
 
     /**
+     * Whether the batch report can be set for the business: `false` if the payment processor of any merchant of
+     * the
+     * business does not batch its transactions. The settings of the batch report are shown only while it is
+     * `true`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_batch_available = null;
+
+    /**
      * Whether clients must add a credit card to their profile to book services online.
      *
      * In a POST request: the new value. It is saved as `true` while clients must add a credit card to register
@@ -232,6 +276,17 @@ class StoreSettingGetResponse
      * @var bool|null
      */
     public ?bool $is_commission = null;
+
+    /**
+     * Whether staff members may add a custom note to the receipt of a client at checkout.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_custom_receipt_note = null;
 
     /**
      * Whether staff members choose a discount code from a list of the discount codes of the business at checkout,
@@ -344,6 +399,19 @@ class StoreSettingGetResponse
     public ?bool $is_save_optional = null;
 
     /**
+     * Whether the batch numbers of the payment processor are used in the All Sales Report and the Batch
+     * Reconciliation
+     * Report instead of the batch numbers of WellnessLiving.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_sync_batch_number = null;
+
+    /**
      * Whether the sales taxes apply to products by default.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -436,6 +504,21 @@ class StoreSettingGetResponse
     public ?bool $is_tip_sign = null;
 
     /**
+     * The key of the timezone in which the cut-off time of the batch report is counted.
+     *
+     * In a POST request: the new value, sent together with {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$i_time_batch_report}, never alone.
+     * `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved timezone; while the business has saved no time and no timezone, the one that the
+     * payment
+     * processor of the business or the timezone of the business gives. Empty if there is none.
+     *
+     * @var string|null
+     */
+    public ?string $k_timezone_batch_report = null;
+
+    /**
      * The surcharge of credit card payments: the amount for the type {@link \WlSdk\RsCommissionTypeSid}, or the
      * percent for the type {@link \WlSdk\RsCommissionTypeSid}, for example `2.50`.
      *
@@ -471,6 +554,21 @@ class StoreSettingGetResponse
     public ?string $m_surcharge_ach = null;
 
     /**
+     * The text that is shown at the bottom of every receipt of a client, in the current language.
+     *
+     * In a POST request: the new text, at most 2000 characters. `null` if it is not sent: the text is kept. An
+     * empty
+     * text is saved as it is.
+     *
+     * In the result: the saved text; the default one ("Thanks for visiting" and the title of the business) while
+     * the
+     * saved text is empty.
+     *
+     * @var string|null
+     */
+    public ?string $s_receipt = null;
+
+    /**
      * The name of the currency of the business, for example `Canadian dollars`.
      *
      * Read only: the currency follows the country of the business, set in its general information.
@@ -487,6 +585,15 @@ class StoreSettingGetResponse
      * @var string|null
      */
     public ?string $text_currency_sign = null;
+
+    /**
+     * The current date and time in the timezone of the batch report, in the format of the locale of the business,
+     * with
+     * the abbreviation of the timezone. Empty if the business has no such timezone.
+     *
+     * @var string|null
+     */
+    public ?string $text_date_current = null;
 
     /**
      * The URL of the page of the discount codes of the business, where the codes listed at staff checkout are
@@ -534,16 +641,20 @@ class StoreSettingGetResponse
         $this->a_pay_method = isset($data['a_pay_method']) ? (array)$data['a_pay_method'] : null;
         $this->a_pay_method_standard = isset($data['a_pay_method_standard']) ? array_map(static fn ($item) => new StoreSettingGetResponsePayMethodStandard((array)$item), (array)$data['a_pay_method_standard']) : null;
         $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new StoreSettingGetResponseTax((array)$item), (array)$data['a_tax']) : null;
+        $this->a_timezone = isset($data['a_timezone']) ? array_map(static fn ($item) => new StoreSettingGetResponseTimezone((array)$item), (array)$data['a_timezone']) : null;
         $this->a_tip_percent = isset($data['a_tip_percent']) ? (array)$data['a_tip_percent'] : null;
+        $this->i_time_batch_report = isset($data['i_time_batch_report']) ? (int)$data['i_time_batch_report'] : null;
         $this->id_commission_type = isset($data['id_commission_type']) ? (int)$data['id_commission_type'] : null;
         $this->id_commission_type_ach = isset($data['id_commission_type_ach']) ? (int)$data['id_commission_type_ach'] : null;
         $this->id_location_default = isset($data['id_location_default']) ? (int)$data['id_location_default'] : null;
         $this->is_apply_surcharge = isset($data['is_apply_surcharge']) ? (bool)$data['is_apply_surcharge'] : null;
         $this->is_apply_surcharge_ach = isset($data['is_apply_surcharge_ach']) ? (bool)$data['is_apply_surcharge_ach'] : null;
         $this->is_auto_product_commission = isset($data['is_auto_product_commission']) ? (bool)$data['is_auto_product_commission'] : null;
+        $this->is_batch_available = isset($data['is_batch_available']) ? (bool)$data['is_batch_available'] : null;
         $this->is_booking_require_card = isset($data['is_booking_require_card']) ? (bool)$data['is_booking_require_card'] : null;
         $this->is_client_remove_method = isset($data['is_client_remove_method']) ? (bool)$data['is_client_remove_method'] : null;
         $this->is_commission = isset($data['is_commission']) ? (bool)$data['is_commission'] : null;
+        $this->is_custom_receipt_note = isset($data['is_custom_receipt_note']) ? (bool)$data['is_custom_receipt_note'] : null;
         $this->is_discount_code_mode_select = isset($data['is_discount_code_mode_select']) ? (bool)$data['is_discount_code_mode_select'] : null;
         $this->is_guest_purchase = isset($data['is_guest_purchase']) ? (bool)$data['is_guest_purchase'] : null;
         $this->is_location_client_select = isset($data['is_location_client_select']) ? (bool)$data['is_location_client_select'] : null;
@@ -553,6 +664,7 @@ class StoreSettingGetResponse
         $this->is_register_require_card = isset($data['is_register_require_card']) ? (bool)$data['is_register_require_card'] : null;
         $this->is_save = isset($data['is_save']) ? (bool)$data['is_save'] : null;
         $this->is_save_optional = isset($data['is_save_optional']) ? (bool)$data['is_save_optional'] : null;
+        $this->is_sync_batch_number = isset($data['is_sync_batch_number']) ? (bool)$data['is_sync_batch_number'] : null;
         $this->is_tax_product = isset($data['is_tax_product']) ? (bool)$data['is_tax_product'] : null;
         $this->is_tax_promotion = isset($data['is_tax_promotion']) ? (bool)$data['is_tax_promotion'] : null;
         $this->is_tax_visit = isset($data['is_tax_visit']) ? (bool)$data['is_tax_visit'] : null;
@@ -560,10 +672,13 @@ class StoreSettingGetResponse
         $this->is_tip_no = isset($data['is_tip_no']) ? (bool)$data['is_tip_no'] : null;
         $this->is_tip_predefine = isset($data['is_tip_predefine']) ? (bool)$data['is_tip_predefine'] : null;
         $this->is_tip_sign = isset($data['is_tip_sign']) ? (bool)$data['is_tip_sign'] : null;
+        $this->k_timezone_batch_report = isset($data['k_timezone_batch_report']) ? (string)$data['k_timezone_batch_report'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_surcharge_ach = isset($data['m_surcharge_ach']) ? (string)$data['m_surcharge_ach'] : null;
+        $this->s_receipt = isset($data['s_receipt']) ? (string)$data['s_receipt'] : null;
         $this->text_currency = isset($data['text_currency']) ? (string)$data['text_currency'] : null;
         $this->text_currency_sign = isset($data['text_currency_sign']) ? (string)$data['text_currency_sign'] : null;
+        $this->text_date_current = isset($data['text_date_current']) ? (string)$data['text_date_current'] : null;
         $this->url_discount_code = isset($data['url_discount_code']) ? (string)$data['url_discount_code'] : null;
         $this->url_field = isset($data['url_field']) ? (string)$data['url_field'] : null;
         $this->url_product = isset($data['url_product']) ? (string)$data['url_product'] : null;

@@ -40,10 +40,11 @@ class ListGetRequest
     /**
      * The keys of the store categories to show. `null` to show every store category.
      *
-     * Each item is the key of a store category of the business. A key of a category that is not active, or that
-     * belongs to
-     * another business, is ignored. The Purchase Options that are in no store category are added by
-     * {@link \WlSdk\Wl\Promotion\Editor\List\ListEndpoint}.
+     * Each item is the key of a store category of the business. A key of a category that is not active is ignored,
+     * a key
+     * of a category of another business is refused with the error `category-business-invalid`. The Purchase
+     * Options that
+     * are in no store category are added by {@link \WlSdk\Wl\Promotion\Editor\List\ListEndpoint}.
      *
      * @var string[]|null
      */

@@ -26,7 +26,7 @@ class ListGetResponsePromotion
      * With the column {@link \WlSdk\Wl\Promotion\Editor\List\ListColumnEnum}. The titles of the locations where
      * the Purchase Option is
      * sold, in alphabetical order. Empty if it is sold in every location. A package is sold where its components
-     * are.
+     * and the product options in it are.
      *
      * @var string[]|null
      */

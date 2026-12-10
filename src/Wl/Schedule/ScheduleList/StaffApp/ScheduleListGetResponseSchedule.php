@@ -300,6 +300,13 @@ class ScheduleListGetResponseSchedule
     public ?string $k_service = null;
 
     /**
+     * The series of a recurring appointment. Present only when `is_repeat` is `true`:
+     *
+     * @var ScheduleListGetResponseScheduleSeries|null
+     */
+    public ?ScheduleListGetResponseScheduleSeries $o_series = null;
+
+    /**
      * The name of the session.
      *
      * @var string|null
@@ -408,6 +415,7 @@ class ScheduleListGetResponseSchedule
         $this->k_class_period = isset($data['k_class_period']) ? (string)$data['k_class_period'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_service = isset($data['k_service']) ? (string)$data['k_service'] : null;
+        $this->o_series = isset($data['o_series']) ? new ScheduleListGetResponseScheduleSeries((array)$data['o_series']) : null;
         $this->s_title = isset($data['s_title']) ? (string)$data['s_title'] : null;
         $this->show_quiz_icon = isset($data['show_quiz_icon']) ? (bool)$data['show_quiz_icon'] : null;
         $this->t_business_start = isset($data['t_business_start']) ? (int)$data['t_business_start'] : null;

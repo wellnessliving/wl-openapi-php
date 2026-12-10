@@ -237,6 +237,13 @@ class ScheduleListByTokenGetResponseSchedule
     public ?string $k_service = null;
 
     /**
+     * The series of a recurring appointment. Present only when `is_repeat` is `true`:
+     *
+     * @var ScheduleListByTokenGetResponseScheduleSeries|null
+     */
+    public ?ScheduleListByTokenGetResponseScheduleSeries $o_series = null;
+
+    /**
      * The name of the session.
      *
      * @var string|null
@@ -310,6 +317,7 @@ class ScheduleListByTokenGetResponseSchedule
         $this->k_class_period = isset($data['k_class_period']) ? (string)$data['k_class_period'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_service = isset($data['k_service']) ? (string)$data['k_service'] : null;
+        $this->o_series = isset($data['o_series']) ? new ScheduleListByTokenGetResponseScheduleSeries((array)$data['o_series']) : null;
         $this->s_title = isset($data['s_title']) ? (string)$data['s_title'] : null;
         $this->text_alert = isset($data['text_alert']) ? (string)$data['text_alert'] : null;
         $this->text_color_background = isset($data['text_color_background']) ? (string)$data['text_color_background'] : null;
