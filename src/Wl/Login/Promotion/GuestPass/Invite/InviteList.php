@@ -21,7 +21,7 @@ class InviteList
      * Returns a list of guest pass invitations for the given membership or user.
      *
      * Supports filtering by host membership, guest user, host user, date range, and whether expired
-     *  or revoked invitations are included.
+     * or revoked invitations are included.
      *
      * @return InviteListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

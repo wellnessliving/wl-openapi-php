@@ -22,9 +22,9 @@ class FinishMultiple
      *
      * Accepts booking details for one or more providers in {@link
      * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple},
-     *  processes payment using the selected Purchase Option, creates appointment records, and sends
-     *  booking confirmation notifications. A new client account can be created by supplying user
-     *  details in {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} when no UID is provided.
+     * processes payment using the selected Purchase Option, creates appointment records, and sends
+     * booking confirmation notifications. A new client account can be created by supplying user
+     * details in {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} when no UID is provided.
      *
      * @return FinishMultiplePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
