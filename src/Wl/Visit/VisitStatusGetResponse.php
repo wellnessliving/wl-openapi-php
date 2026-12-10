@@ -180,6 +180,20 @@ class VisitStatusGetResponse
     public ?string $text_location = null;
 
     /**
+     * The main phone number of a Phone Call appointment, in the international E.164 format. It is the same value
+     * that
+     * {@link \WlSdk\Wl\Appointment\Phone\PhoneGetResponse::$text_phone} returns for the visit.
+     *
+     * Example: `+12025550123`.
+     *
+     * `null` if the visit has no number: a visit of a class, of an event or of a gym, an appointment that is not a
+     * Phone Call, or a Phone Call with no saved number.
+     *
+     * @var string|null
+     */
+    public ?string $text_phone = null;
+
+    /**
      * The full name of the staff member who conducts this visit.
      * If there are several staff members conducting the visit, their names will all be listed and separated by
      * commas.
@@ -259,6 +273,7 @@ class VisitStatusGetResponse
         $this->s_calendar_file_content = isset($data['s_calendar_file_content']) ? (string)$data['s_calendar_file_content'] : null;
         $this->text_abbr_timezone = isset($data['text_abbr_timezone']) ? (string)$data['text_abbr_timezone'] : null;
         $this->text_location = isset($data['text_location']) ? (string)$data['text_location'] : null;
+        $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_staff = isset($data['text_staff']) ? (string)$data['text_staff'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;

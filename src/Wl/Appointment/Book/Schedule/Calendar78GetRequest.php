@@ -78,6 +78,26 @@ class Calendar78GetRequest
     public ?bool $is_month_view = true;
 
     /**
+     * `true` to mark a day as available when at least one asset of the location that clients can book is free on
+     * it,
+     * without naming the asset. It works whatever the business setting "Allow clients to select a date and time,
+     * then
+     * the available asset" is.
+     * `false` to mark the days of the service or of the asset of the request.
+     *
+     * It cannot be combined with {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78},
+     * {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}.
+     * With {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, only the assets that offer that duration count.
+     * Without it, the first
+     * duration of each asset is used.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_resource_any = null;
+
+    /**
      * `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
      * `false` if the request is made by client; booking policy restrictions are applied.
      *
@@ -152,6 +172,16 @@ class Calendar78GetRequest
     public ?string $k_resource = null;
 
     /**
+     * Key of the asset category that limits {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} to the assets
+     * of that category.
+     * `'0'` for the assets of all the categories.
+     * It may be set only together with {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}.
+     *
+     * @var string|null
+     */
+    public ?string $k_resource_category = null;
+
+    /**
      * The service key used for showing the available appointment booking schedule.
      * In case of back-to-back booking - service key of first appointment.
      *
@@ -222,6 +252,7 @@ class Calendar78GetRequest
             'id_gender_staff' => $this->id_gender_staff,
             'is_back_to_back' => $this->is_back_to_back,
             'is_month_view' => $this->is_month_view,
+            'is_resource_any' => $this->is_resource_any,
             'is_staff' => $this->is_staff,
             'is_tab_all' => $this->is_tab_all,
             'is_unavailable' => $this->is_unavailable,
@@ -230,6 +261,7 @@ class Calendar78GetRequest
             'k_class_tab' => $this->k_class_tab,
             'k_location' => $this->k_location,
             'k_resource' => $this->k_resource,
+            'k_resource_category' => $this->k_resource_category,
             'k_service' => $this->k_service,
             'k_timezone' => $this->k_timezone,
             's_appointment' => $this->s_appointment,
