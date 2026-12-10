@@ -8,21 +8,22 @@ namespace WlSdk\Wl\Appointment\Book\Finish;
 class ClientChangePostResponse
 {
     /**
-     * The booked appointments. Every element has the key:
+     * The booked appointments of the new client. Every element is described by
+     * {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$a_appointment}.
      *
      * @var ClientChangePostResponseAppointment[]|null
      */
     public ?array $a_appointment = null;
 
     /**
-     * The activity IDs of bookings that have been made.
+     * The activity keys of bookings that have been made.
      *
      * @var string[]|null
      */
     public ?array $a_login_activity_visit = null;
 
     /**
-     * The visit IDs of the newly booked appointments.
+     * The visit keys of the newly booked appointments.
      *
      * @var string[]|null
      */
