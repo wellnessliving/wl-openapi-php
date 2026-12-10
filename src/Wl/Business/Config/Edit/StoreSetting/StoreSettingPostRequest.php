@@ -259,6 +259,19 @@ class StoreSettingPostRequest
     public ?bool $is_location_select = null;
 
     /**
+     * Whether the products of the business can be set to track their usage: the products that clients buy are kept
+     * in
+     * their profiles and counted down at every use, such as prepaid add-ons of a service.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_product_track = null;
+
+    /**
      * Whether clients must add a credit card to their profile to register.
      *
      * In a POST request: the new value. While it is on, clients must add a credit card to book services too
@@ -277,7 +290,7 @@ class StoreSettingPostRequest
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
      *
-     * In the result: the saved value, `true` if the business has never saved it.
+     * In the result: the saved value, `false` if the business has never saved it.
      *
      * @var bool|null
      */
@@ -474,6 +487,7 @@ class StoreSettingPostRequest
             'is_location_client_select' => $this->is_location_client_select,
             'is_location_regardless' => $this->is_location_regardless,
             'is_location_select' => $this->is_location_select,
+            'is_product_track' => $this->is_product_track,
             'is_register_require_card' => $this->is_register_require_card,
             'is_save' => $this->is_save,
             'is_save_optional' => $this->is_save_optional,

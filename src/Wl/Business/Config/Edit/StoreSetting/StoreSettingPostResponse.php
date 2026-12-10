@@ -293,6 +293,19 @@ class StoreSettingPostResponse
     public ?bool $is_location_select = null;
 
     /**
+     * Whether the products of the business can be set to track their usage: the products that clients buy are kept
+     * in
+     * their profiles and counted down at every use, such as prepaid add-ons of a service.
+     *
+     * In a POST request: the new value. `null` if it is not sent: the value is kept.
+     *
+     * In the result: the saved value, `false` if the business has never saved it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_product_track = null;
+
+    /**
      * Whether clients must add a credit card to their profile to register.
      *
      * In a POST request: the new value. While it is on, clients must add a credit card to book services too
@@ -311,7 +324,7 @@ class StoreSettingPostResponse
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
      *
-     * In the result: the saved value, `true` if the business has never saved it.
+     * In the result: the saved value, `false` if the business has never saved it.
      *
      * @var bool|null
      */
@@ -495,6 +508,15 @@ class StoreSettingPostResponse
     public ?string $url_field = null;
 
     /**
+     * The URL of the list of the products of the business, where the tracking of the usage of a product is set.
+     *
+     * Empty if the current user may not open the list of the products, or the business is in the bank mode.
+     *
+     * @var string|null
+     */
+    public ?string $url_product = null;
+
+    /**
      * The URL of the list of the staff members of the business, where the commission rates of a staff member are
      * set.
      *
@@ -527,6 +549,7 @@ class StoreSettingPostResponse
         $this->is_location_client_select = isset($data['is_location_client_select']) ? (bool)$data['is_location_client_select'] : null;
         $this->is_location_regardless = isset($data['is_location_regardless']) ? (bool)$data['is_location_regardless'] : null;
         $this->is_location_select = isset($data['is_location_select']) ? (bool)$data['is_location_select'] : null;
+        $this->is_product_track = isset($data['is_product_track']) ? (bool)$data['is_product_track'] : null;
         $this->is_register_require_card = isset($data['is_register_require_card']) ? (bool)$data['is_register_require_card'] : null;
         $this->is_save = isset($data['is_save']) ? (bool)$data['is_save'] : null;
         $this->is_save_optional = isset($data['is_save_optional']) ? (bool)$data['is_save_optional'] : null;
@@ -543,6 +566,7 @@ class StoreSettingPostResponse
         $this->text_currency_sign = isset($data['text_currency_sign']) ? (string)$data['text_currency_sign'] : null;
         $this->url_discount_code = isset($data['url_discount_code']) ? (string)$data['url_discount_code'] : null;
         $this->url_field = isset($data['url_field']) ? (string)$data['url_field'] : null;
+        $this->url_product = isset($data['url_product']) ? (string)$data['url_product'] : null;
         $this->url_staff = isset($data['url_staff']) ? (string)$data['url_staff'] : null;
     }
 }
