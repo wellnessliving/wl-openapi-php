@@ -97,6 +97,22 @@ class ClassList68PostRequest
     public ?string $dt_end = null;
 
     /**
+     * If `true`, the sessions that have ended are not returned in {@link
+     * \WlSdk\Wl\Schedule\ClassList\ClassList68PostResponse::$a_session} and are not
+     * counted in {@link \WlSdk\Wl\Schedule\ClassList\ClassList68PostResponse::$a_quick}, while {@link
+     * \WlSdk\Wl\Schedule\ClassList\ClassList68PostResponse::$a_calendar} still lists their days.
+     * A session has ended when its end, the start `dt_date` in UTC plus `i_duration` minutes, is before the
+     * current
+     * time. A session that has started and has not ended yet is returned.
+     * This holds for the canceled sessions of {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} as well.
+     *
+     * If `false`, the sessions that have ended are returned and counted as all the other sessions.
+     *
+     * @var bool|null
+     */
+    public ?bool $hide_past = null;
+
+    /**
      * ID of tab. One of {@link \WlSdk\Wl\Classes\Tab\TabSid} constants.
      * This will be ignored if {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is `true`.
      *
@@ -255,6 +271,7 @@ class ClassList68PostRequest
             'a_time' => $this->a_time,
             'dt_date' => $this->dt_date,
             'dt_end' => $this->dt_end,
+            'hide_past' => $this->hide_past,
             'id_class_tab' => $this->id_class_tab,
             'is_response_short' => $this->is_response_short,
             'is_tab_all' => $this->is_tab_all,

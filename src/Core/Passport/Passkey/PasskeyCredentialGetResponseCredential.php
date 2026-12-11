@@ -73,6 +73,31 @@ class PasskeyCredentialGetResponseCredential
      */
     public ?string $text_device = null;
 
+    /**
+     * Name of the provider of the authenticator (for example the password manager) in the current language, or an
+     *  empty string if the provider is not known, which includes the passkeys registered before the provider was
+     *  recorded. Unlike `text_device` it is not changed by the user.
+     *
+     * @var string|null
+     */
+    public ?string $text_provider = null;
+
+    /**
+     * URL of the icon of the provider for a dark theme, or an empty string if the provider is not known or has no
+     *  such icon.
+     *
+     * @var string|null
+     */
+    public ?string $url_icon_dark = null;
+
+    /**
+     * URL of the icon of the provider for a light theme, or an empty string if the provider is not known or has no
+     *  such icon.
+     *
+     * @var string|null
+     */
+    public ?string $url_icon_light = null;
+
     public function __construct(array $data)
     {
         $this->dtu_create = isset($data['dtu_create']) ? (string)$data['dtu_create'] : null;
@@ -84,5 +109,8 @@ class PasskeyCredentialGetResponseCredential
         $this->s_credential_id = isset($data['s_credential_id']) ? (string)$data['s_credential_id'] : null;
         $this->s_user_handle = isset($data['s_user_handle']) ? (string)$data['s_user_handle'] : null;
         $this->text_device = isset($data['text_device']) ? (string)$data['text_device'] : null;
+        $this->text_provider = isset($data['text_provider']) ? (string)$data['text_provider'] : null;
+        $this->url_icon_dark = isset($data['url_icon_dark']) ? (string)$data['url_icon_dark'] : null;
+        $this->url_icon_light = isset($data['url_icon_light']) ? (string)$data['url_icon_light'] : null;
     }
 }

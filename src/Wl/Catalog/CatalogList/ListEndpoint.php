@@ -30,6 +30,8 @@ class ListEndpoint
      * 10 minutes, filtered and sorted by `a_filter`, and one page of them is returned with the categories of the
      * sidebar; or the items of `a_item` are looked up.
      *
+     * POST does the same with `a_filter_post` and `a_item_post`, sent in the body of the request.
+     *
      * @return ListEndpointGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.
@@ -37,5 +39,25 @@ class ListEndpoint
     public function get(ListEndpointGetRequest $request): ListEndpointGetResponse
     {
         return new ListEndpointGetResponse($this->client->request('/Wl/Catalog/CatalogList/List.json', $request->params(), 'GET'));
+    }
+
+    /**
+     * Retrieves a list of all sale items, with the filter and the items to look up sent in the body of the request.
+     *
+     * Works exactly as `get()` method. This method exists so that the filter and the sort of the
+     * paged mode ({@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}) and the items to look up ({@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}) can be
+     * sent in the body of the request instead of the URL, which avoids the limit of the length of the URL. They
+     * replace {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, which are not read from a POST request; the
+     * other inputs stay in the URL.
+     *
+     * @return ListEndpointPostResponse
+     * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
+     * @throws \RuntimeException On network or cURL error.
+     */
+    public function post(ListEndpointPostRequest $request): ListEndpointPostResponse
+    {
+        return new ListEndpointPostResponse($this->client->request('/Wl/Catalog/CatalogList/List.json', $request->params(), 'POST'));
     }
 }

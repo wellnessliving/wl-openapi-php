@@ -21,9 +21,9 @@ class Conflict
      * Gets booking conflicts.
      *
      * Validates the requested date, duration, location, staff member, and either the selected
-     *  asset or service, then checks for scheduling conflicts (staff working hours, holidays,
-     *  asset availability) and, for services with an age restriction, for client age conflicts.
-     *  The result is written to {@link \WlSdk\Wl\Appointment\Book\Conflict\Conflict56GetResponse::$a_conflict}.
+     * asset or service, then checks for scheduling conflicts (staff working hours, holidays,
+     * asset availability) and, for services with an age restriction, for client age conflicts.
+     * The result is written to {@link \WlSdk\Wl\Appointment\Book\Conflict\Conflict56GetResponse::$a_conflict}.
      *
      * @deprecated New version {@link \Wl\Appointment\Book\Conflict\Conflict56Api} should be used instead.
      *

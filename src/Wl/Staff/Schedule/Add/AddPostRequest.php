@@ -96,6 +96,16 @@ class AddPostRequest
     public ?bool $is_eternal = null;
 
     /**
+     * Whether to save the working time also when it overlaps the unavailable time of the staff member.
+     *
+     * `false` to refuse such working time with the error `intersection-time-conflict-message`. Not used for
+     * unavailable time, and not used when the smart availability is on in the business.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_intersection_ignore = null;
+
+    /**
      * Whether all services selected on form.
      *
      * @var bool|null
@@ -145,6 +155,7 @@ class AddPostRequest
             'id_repeat' => $this->id_repeat,
             'is_break' => $this->is_break,
             'is_eternal' => $this->is_eternal,
+            'is_intersection_ignore' => $this->is_intersection_ignore,
             'is_service_all' => $this->is_service_all,
             'k_location' => $this->k_location,
             'k_staff' => $this->k_staff,
