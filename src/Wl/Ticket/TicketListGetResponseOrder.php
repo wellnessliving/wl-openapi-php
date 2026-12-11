@@ -151,6 +151,18 @@ class TicketListGetResponseOrder
     public ?string $text_contract_skip_staff = null;
 
     /**
+     * Email that the confirmation of the order goes to when it is sent again without an address, the one
+     * {@link \WlSdk\Wl\Ticket\Purchase\TicketPurchaseMail} sends to when it gets no `text_mail`. That is the email
+     * of
+     * the account of the client who placed the order, or for a guest the email given with the order. `null` when
+     * there is nowhere to send to (a walk-in, a guest who gave no email, a client whose account has no email), and
+     * for every order when {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$is_sales_report} is `false`.
+     *
+     * @var string|null
+     */
+    public ?string $text_mail = null;
+
+    /**
      * Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave
      * none.
      *
@@ -208,6 +220,7 @@ class TicketListGetResponseOrder
         $this->m_tax = isset($data['m_tax']) ? (string)$data['m_tax'] : null;
         $this->m_total = isset($data['m_total']) ? (string)$data['m_total'] : null;
         $this->text_contract_skip_staff = isset($data['text_contract_skip_staff']) ? (string)$data['text_contract_skip_staff'] : null;
+        $this->text_mail = isset($data['text_mail']) ? (string)$data['text_mail'] : null;
         $this->text_name = isset($data['text_name']) ? (string)$data['text_name'] : null;
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;
         $this->uid_contract_skip = isset($data['uid_contract_skip']) ? (string)$data['uid_contract_skip'] : null;
