@@ -106,19 +106,19 @@ class PrizeWriteGetResponsePrize
     public ?string $k_shop_product = null;
 
     /**
-     * The text of a custom prize. An empty string if it is not set.
-     *
-     * @var string|null
-     */
-    public ?string $s_prize = null;
-
-    /**
      * The description of the prize as plain text, the one that the clients see. An empty string for a membership
      * without a duration.
      *
      * @var string|null
      */
     public ?string $text_description = null;
+
+    /**
+     * The text of a custom prize. An empty string if it is not set.
+     *
+     * @var string|null
+     */
+    public ?string $text_prize = null;
 
     public function __construct(array $data)
     {
@@ -135,7 +135,7 @@ class PrizeWriteGetResponsePrize
         $this->k_reward_prize = isset($data['k_reward_prize']) ? (string)$data['k_reward_prize'] : null;
         $this->k_service = isset($data['k_service']) ? (string)$data['k_service'] : null;
         $this->k_shop_product = isset($data['k_shop_product']) ? (string)$data['k_shop_product'] : null;
-        $this->s_prize = isset($data['s_prize']) ? (string)$data['s_prize'] : null;
         $this->text_description = isset($data['text_description']) ? (string)$data['text_description'] : null;
+        $this->text_prize = isset($data['text_prize']) ? (string)$data['text_prize'] : null;
     }
 }

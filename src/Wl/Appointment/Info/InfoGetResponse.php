@@ -82,6 +82,16 @@ class InfoGetResponse
     public ?string $dt_date_local = null;
 
     /**
+     * Date and time when the booking was made, in UTC, in MySQL format.
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user, or when the date of the booking is not known.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_book = null;
+
+    /**
      * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06
      * 09:00:00`.
      *
@@ -243,6 +253,20 @@ class InfoGetResponse
     public ?string $k_staff = null;
 
     /**
+     * Who made the booking, as plain text, the same as the class roster shows it.
+     *
+     * The full name of the staff member, the client or the relative who booked, or a label such as `AI`,
+     * `GymPass`,
+     * `System` or `Admin`. The labels are translated into the language of the user.
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user.
+     *
+     * @var string|null
+     */
+    public ?string $text_book_by = null;
+
+    /**
      * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
      *
      * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff
@@ -297,6 +321,17 @@ class InfoGetResponse
     public ?string $uid_appointment = null;
 
     /**
+     * User who made the booking.
+     *
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user, or when the booking has no author (a booking of the system or an import).
+     *
+     * @var string|null
+     */
+    public ?string $uid_book = null;
+
+    /**
      * Staff member who conducts this appointment.
      *
      * @var string|null
@@ -326,6 +361,7 @@ class InfoGetResponse
         $this->a_shop_product_option = isset($data['a_shop_product_option']) ? array_map(static fn ($item) => new InfoGetResponseShopProductOption((array)$item), (array)$data['a_shop_product_option']) : null;
         $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
+        $this->dtu_book = isset($data['dtu_book']) ? (string)$data['dtu_book'] : null;
         $this->dtu_cancel = isset($data['dtu_cancel']) ? (string)$data['dtu_cancel'] : null;
         $this->i_color_background = isset($data['i_color_background']) ? (int)$data['i_color_background'] : null;
         $this->i_color_border = isset($data['i_color_border']) ? (int)$data['i_color_border'] : null;
@@ -344,11 +380,13 @@ class InfoGetResponse
         $this->k_service_category = isset($data['k_service_category']) ? (string)$data['k_service_category'] : null;
         $this->k_session_pass = isset($data['k_session_pass']) ? (string)$data['k_session_pass'] : null;
         $this->k_staff = isset($data['k_staff']) ? (string)$data['k_staff'] : null;
+        $this->text_book_by = isset($data['text_book_by']) ? (string)$data['text_book_by'] : null;
         $this->text_cancel_name = isset($data['text_cancel_name']) ? (string)$data['text_cancel_name'] : null;
         $this->text_cancel_reason = isset($data['text_cancel_reason']) ? (string)$data['text_cancel_reason'] : null;
         $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
         $this->uid_appointment = isset($data['uid_appointment']) ? (string)$data['uid_appointment'] : null;
+        $this->uid_book = isset($data['uid_book']) ? (string)$data['uid_book'] : null;
         $this->uid_staff = isset($data['uid_staff']) ? (string)$data['uid_staff'] : null;
         $this->url_cancel_staff = isset($data['url_cancel_staff']) ? (string)$data['url_cancel_staff'] : null;
     }

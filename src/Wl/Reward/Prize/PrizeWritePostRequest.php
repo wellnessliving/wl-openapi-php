@@ -186,7 +186,7 @@ class PrizeWritePostRequest
      *
      * @var string|null
      */
-    public ?string $s_prize = null;
+    public ?string $text_prize = null;
 
     public function params(): array
     {
@@ -206,7 +206,7 @@ class PrizeWritePostRequest
             'k_promotion' => $this->k_promotion,
             'k_service' => $this->k_service,
             'k_shop_product' => $this->k_shop_product,
-            's_prize' => $this->s_prize,
+            'text_prize' => $this->text_prize,
             ],
             static fn ($v) => $v !== null
         );

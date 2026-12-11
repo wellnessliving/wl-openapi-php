@@ -112,6 +112,23 @@ class AttendanceListByTokenGetResponseListConfirm
     public ?string $dt_register = null;
 
     /**
+     * The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent
+     * for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait
+     * list and a session that becomes full clear it.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_wait_confirm = null;
+
+    /**
+     * The date and time in UTC when the visit moved from the wait list to the active list, for example
+     * `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_wait_promote = null;
+
+    /**
      * The client age.
      *
      * @var string|null
@@ -340,6 +357,14 @@ class AttendanceListByTokenGetResponseListConfirm
      * @var bool|null
      */
     public ?bool $is_wait_confirm = null;
+
+    /**
+     * `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false`
+     * otherwise.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_wait_confirm_expire = null;
 
     /**
      * This will be `true` if the visit has priority on the wait list.
@@ -609,6 +634,8 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->dt_date = isset($data['dt_date']) ? (string)$data['dt_date'] : null;
         $this->dt_expire = isset($data['dt_expire']) ? (string)$data['dt_expire'] : null;
         $this->dt_register = isset($data['dt_register']) ? (string)$data['dt_register'] : null;
+        $this->dtu_wait_confirm = isset($data['dtu_wait_confirm']) ? (string)$data['dtu_wait_confirm'] : null;
+        $this->dtu_wait_promote = isset($data['dtu_wait_promote']) ? (string)$data['dtu_wait_promote'] : null;
         $this->html_age = isset($data['html_age']) ? (string)$data['html_age'] : null;
         $this->html_book_by = isset($data['html_book_by']) ? (string)$data['html_book_by'] : null;
         $this->html_gender_class = isset($data['html_gender_class']) ? (string)$data['html_gender_class'] : null;
@@ -640,6 +667,7 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->is_visit = isset($data['is_visit']) ? (bool)$data['is_visit'] : null;
         $this->is_wait = isset($data['is_wait']) ? (bool)$data['is_wait'] : null;
         $this->is_wait_confirm = isset($data['is_wait_confirm']) ? (bool)$data['is_wait_confirm'] : null;
+        $this->is_wait_confirm_expire = isset($data['is_wait_confirm_expire']) ? (bool)$data['is_wait_confirm_expire'] : null;
         $this->is_wait_priority = isset($data['is_wait_priority']) ? (bool)$data['is_wait_priority'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;

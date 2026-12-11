@@ -34,6 +34,27 @@ class PurchaseListElementGetResponse
     public ?array $a_restrict = null;
 
     /**
+     * The detailed calculation log of the visit limits of the purchase option: the same numbers as the "Detailed
+     * calculation log" of the passes and memberships of the client profile. The log is computed as of today's date
+     * in
+     * the time zone of the purchase option. There is one element for every visit limit of the purchase option, and
+     * every element has the following keys:
+     *
+     * This is an empty array if the item is not a purchase option, if the purchase option has no visit limit, or
+     * if
+     * the current user is not a staff member of {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with
+     * the privilege to view
+     * the purchases of the clients ({@link \WlSdk\Wl\Privilege\PrivilegeSid}) and access to the profile of the
+     * client there.
+     * So it is empty as well if {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} is not given or is not
+     * the business of the
+     * purchase.
+     *
+     * @var PurchaseListElementGetResponseRestrictLog[]|null
+     */
+    public ?array $a_restrict_log = null;
+
+    /**
      * The list of taxes paid for the purchased item. Every element has the following fields:
      *
      * @var PurchaseListElementGetResponseTax[]|null
@@ -800,6 +821,7 @@ class PurchaseListElementGetResponse
         $this->a_component = $data['a_component'] ?? null;
         $this->a_logo = isset($data['a_logo']) ? new PurchaseListElementGetResponseLogo((array)$data['a_logo']) : null;
         $this->a_restrict = isset($data['a_restrict']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseRestrict((array)$item), (array)$data['a_restrict']) : null;
+        $this->a_restrict_log = isset($data['a_restrict_log']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseRestrictLog((array)$item), (array)$data['a_restrict_log']) : null;
         $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseTax((array)$item), (array)$data['a_tax']) : null;
         $this->can_renew = isset($data['can_renew']) ? (bool)$data['can_renew'] : null;
         $this->dl_cancel = isset($data['dl_cancel']) ? (string)$data['dl_cancel'] : null;

@@ -29,6 +29,11 @@ class PurchaseListElementGetRequest
      * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited} and the fields
      * it names) are given only when this is the business of the purchase.
      *
+     * It is also required to get {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$a_restrict_log}: the log is given only if
+     * this is the
+     * business of the purchase.
+     *
      * @var string|null
      */
     public ?string $k_business = null;

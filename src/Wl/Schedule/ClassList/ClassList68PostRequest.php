@@ -81,6 +81,11 @@ class ClassList68PostRequest
      * these events is used, or today if none of them has a start date.
      * Otherwise, it is required.
      *
+     * If {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is `true`, the dates of an event are the dates of all
+     * its sessions that
+     * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not
+     * canceled.
+     *
      * @var string|null
      */
     public ?string $dt_date = null;
@@ -91,6 +96,10 @@ class ClassList68PostRequest
      * If left empty and {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is not empty, the day after the latest
      * end date of these
      * events is used.
+     * If {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is `true`, the dates of an event are the dates of all
+     * its sessions that
+     * are not removed, the canceled ones included. Otherwise, they are the dates of its sessions that are not
+     * canceled.
      *
      * @var string|null
      */

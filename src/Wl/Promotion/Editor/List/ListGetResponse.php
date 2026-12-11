@@ -63,6 +63,17 @@ class ListGetResponse
     public ?int $i_total = null;
 
     /**
+     * Whether the user may change the status of the Purchase Options (Make active, Make inactive): the privilege
+     * of the
+     * admin of WellnessLiving, and the setting of the business that may not let its staff do it. The page hides
+     * the
+     * actions of the status when it is `false`, `post()` refuses them.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_status_edit = null;
+
+    /**
      * The link to the page that imports Purchase Options from a CSV file. An empty string if the user may not
      * import:
      * only an admin of WellnessLiving may.
@@ -79,6 +90,7 @@ class ListGetResponse
         $this->a_filter_shop_category = isset($data['a_filter_shop_category']) ? array_map(static fn ($item) => new ListGetResponseFilterShopCategory((array)$item), (array)$data['a_filter_shop_category']) : null;
         $this->a_promotion = isset($data['a_promotion']) ? array_map(static fn ($item) => new ListGetResponsePromotion((array)$item), (array)$data['a_promotion']) : null;
         $this->i_total = isset($data['i_total']) ? (int)$data['i_total'] : null;
+        $this->is_status_edit = isset($data['is_status_edit']) ? (bool)$data['is_status_edit'] : null;
         $this->url_import = isset($data['url_import']) ? (string)$data['url_import'] : null;
     }
 }
