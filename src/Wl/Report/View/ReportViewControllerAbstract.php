@@ -118,6 +118,8 @@ namespace WlSdk\Wl\Report\View;
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1745 (`Wl\Staff\Pay\Report\StaffPayDetailReportController`): Controller for "Payroll Details".
  * - 1752 (`Wl\Staff\Pay\Report\StaffPaySummaryReportController`): Controller for "Payroll Summary".
+ * - 2646 (`Wl\Appointment\Repeat\Report\RepeatReportController`): Page of the report "Recurring Appointments". The
+ * table of the series of the business.
  * - 2194 (`Wl\Sms\History\Report\SmsHistoryReportController`): "SMS History" report controller.
  * - 1629 (`Wl\Visit\Remain\Report\VisitRemainReportController`): "Visits Remaining" report page controller. Table
  * representation.
@@ -401,6 +403,9 @@ class ReportViewControllerAbstract
 
     /** Controller for "Payroll Summary". */
     public const StaffPaySummaryReportController = 1752;
+
+    /** Page of the report "Recurring Appointments". The table of the series of the business. */
+    public const RepeatReportController = 2646;
 
     /** "SMS History" report controller. */
     public const SmsHistoryReportController = 2194;

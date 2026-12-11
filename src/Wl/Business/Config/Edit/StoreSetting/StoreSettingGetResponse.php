@@ -100,8 +100,7 @@ class StoreSettingGetResponse
     /**
      * The time zones that the batch report may be set to: the zones of the locale of the business, with the saved
      * zone
-     * of the batch report, as the Store Settings page lists them (`\AGeoTimezoneView`). All the zones where the
-     * locale
+     * of the batch report, as the Store Settings page lists them (). All the zones where the locale
      * has none. Empty while the batch report is not available ({@link
      * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_batch_available}).
      *
@@ -589,7 +588,8 @@ class StoreSettingGetResponse
     /**
      * The current date and time in the timezone of the batch report, in the format of the locale of the business,
      * with
-     * the abbreviation of the timezone. Empty if the business has no such timezone.
+     * the abbreviation of the timezone, for example `12/10/2026 1:30 PM EST`. Empty if the business has no such
+     * timezone.
      *
      * @var string|null
      */

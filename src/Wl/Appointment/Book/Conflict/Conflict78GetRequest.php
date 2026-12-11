@@ -139,6 +139,24 @@ class Conflict78GetRequest
     public ?string $k_appointment = null;
 
     /**
+     * A session of a recurring series to extend. Empty for a booking that does not extend a series.
+     *
+     * Given, the request checks the new sessions of the series as {@link
+     * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} books them
+     * (key `k_appointment_extend` of a provider): `dt_date` is the first new session, `a_repeat` has only the new
+     * end
+     * of the series (`id_end` with `i_occurrence`, the new total of the sessions, or with `dl_end`, the new last
+     * day),
+     * and the pattern, the staff member and the time of the sessions are the ones of the series. The conflicts are
+     * the ones of the new sessions alone. Requires exactly one client, who is the client of the series, a staff
+     * member with access to the back office, no `k_appointment` and no `id_edit_range` other than
+     * {@link \WlSdk\Wl\Appointment\Edit\EditRangeSid}.
+     *
+     * @var string|null
+     */
+    public ?string $k_appointment_extend = null;
+
+    /**
      * Location to show available appointment booking schedule.
      *
      * @var string|null
@@ -205,6 +223,7 @@ class Conflict78GetRequest
             'is_walk_in' => $this->is_walk_in,
             'json_service_addon' => $this->json_service_addon,
             'k_appointment' => $this->k_appointment,
+            'k_appointment_extend' => $this->k_appointment_extend,
             'k_location' => $this->k_location,
             'k_resource' => $this->k_resource,
             'k_service' => $this->k_service,

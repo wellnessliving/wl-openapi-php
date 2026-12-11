@@ -93,6 +93,16 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1751 (`Wl\Staff\Pay\Report\StaffPaySummaryReport`): "Payroll Summary" report.
  * - 1971 (`Wl\Staff\Pay\Report\StaffPayDetailWithUpcomingReport`): Special version of the report to calculate upcoming
  * visits revenue.
+ * - 2645 (`Wl\Appointment\Repeat\Report\RepeatReport`): The report "Recurring Appointments": every recurring series of
+ * the business with its next session and its end.
+ *
+ *   The rows are built by SeriesList: the series that are not cancelled and have a session in the range of the
+ *   report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series,
+ * is
+ *   decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`.
+ *
+ *   The page of the report is {@link \WlSdk\Wl\Report\View\ReportViewControllerSingleAbstract}, its SPA is
+ * `RepeatReportSpa.js`.
  * - 2193 (`Wl\Sms\History\Report\SmsHistoryReport`): "SMS History" report.
  * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
  * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.
@@ -355,6 +365,9 @@ class ReportGeneratorReportAbstract
 
     /** Special version of the report to calculate upcoming visits revenue. */
     public const StaffPayDetailWithUpcomingReport = 1971;
+
+    /** The report "Recurring Appointments": every recurring series of the business with its next session and its end. */
+    public const RepeatReport = 2645;
 
     /** "SMS History" report. */
     public const SmsHistoryReport = 2193;
