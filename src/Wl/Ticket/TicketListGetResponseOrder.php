@@ -133,7 +133,9 @@ class TicketListGetResponseOrder
 
     /**
      * Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
-     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. Decimal string.
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. The surcharge of the purchase is not included,
+     * see `m_surcharge`.
+     * Decimal string.
      *
      * @var string|null
      */
