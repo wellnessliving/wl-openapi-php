@@ -14,7 +14,8 @@ class StoreSettingPostResponseTax
     public ?array $a_location = null;
 
     /**
-     * The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax.
+     * The value of the tax. Its meaning depends on `id_tax`: a percent of the price for a percent tax. In a POST
+     * request a value sent as a string is 20 characters at most.
      *
      * @var float|null
      */
