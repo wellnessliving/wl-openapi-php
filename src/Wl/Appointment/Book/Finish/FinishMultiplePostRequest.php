@@ -191,6 +191,22 @@ class FinishMultiplePostRequest
     public ?bool $is_try = null;
 
     /**
+     * The date that was not booked, which this booking books again: a key of the list "Dates not booked".
+     *
+     * When the booking is made, the row is resolved with the new appointment, whatever its date, time or staff
+     * member.
+     * A row that is not waiting for action, or is not a row of the business, stays as it is, and the booking is
+     * made
+     * all the same.
+     * Works only in the staff modes: in another mode the request is refused with the error `skip-access`.
+     * Not used for a test booking (`is_try`).
+     * Omitted or empty if the booking does not book a date again.
+     *
+     * @var string|null
+     */
+    public ?string $k_skip = null;
+
+    /**
      * Unique identifier of the wizard.
      *
      * @var string|null
@@ -220,6 +236,7 @@ class FinishMultiplePostRequest
             'id_mode' => $this->id_mode,
             'is_back_to_back' => $this->is_back_to_back,
             'is_try' => $this->is_try,
+            'k_skip' => $this->k_skip,
             's_id' => $this->s_id,
             ],
             static fn ($v) => $v !== null
