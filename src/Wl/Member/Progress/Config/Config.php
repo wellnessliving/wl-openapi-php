@@ -20,8 +20,9 @@ class Config
     /**
      * Returns the Progress Log settings of a business.
      *
-     * The caller must be a staff member of the business with the privilege to manage the Progress Log settings.
-     * A business that has never saved its settings gets the defaults: an update every day, nothing required.
+     * The caller must be a staff member of the business with the privilege to manage the Progress Log settings
+     * there, or an administrator of the system. A business that has never saved its settings gets the defaults: an
+     * update every day, nothing required.
      *
      * @return ConfigGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -42,8 +43,8 @@ class Config
      * {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_staff} when {@link
      * \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_client} becomes `false`, and the day of the week and
      * of the month when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_duration} changes. Such a
-     * setting is not saved either when it is sent
-     * while the other one is off.
+     * setting sent while the other one is off, or
+     * is switched off in the same call, is refused.
      *
      * The settings are checked together after the change, and nothing is saved when any of them is wrong. The
      * result

@@ -40,7 +40,25 @@ class NotificationSend
      *   </li>
      *   <li>`recipient-syntax`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not a key;</li>
      *   <li>`recipient-many`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} has more than 1000 UIDs
-     *     (`RECIPIENT_MAX`).</li>
+     *     (`RECIPIENT_MAX`);</li>
+     *   <li>`staff-uid-syntax`, `staff-key-syntax`, `staff-uid-nx`, `staff-key-nx`, `staff-key-mismatch`: a key of
+     * the
+     *     staff member in {@link \WlSdk\Wl\Notification\Send\NotificationSend} of a notification to a staff member
+     * is not a key, no
+     *     staff member has it, or `k_staff` and `uid_staff` (`k_staff_old` and `uid_staff_old`) name different
+     * staff
+     *     members. </li>
+     *   <li>`appointment-syntax`, `class-syntax`, `enrollment-syntax`, `location-syntax`, `resource-syntax`,
+     *     `service-syntax`, `task-syntax`, `visit-syntax`: a key of a record in {@link
+     * \WlSdk\Wl\Notification\Send\NotificationSend}
+     *     of a notification to a staff member is not a key.
+     *   </li>
+     *   <li>`appointment-business`, `class-business`, `enrollment-business`, `location-business`,
+     *     `resource-business`, `service-business`, `staff-business`, `task-business`, `visit-business`: the
+     * business
+     *     has no record of a key in {@link \WlSdk\Wl\Notification\Send\NotificationSend} of a notification to a
+     * staff member.
+     *     </li>
      * </ul>
      *
      * @return NotificationSendPostResponse

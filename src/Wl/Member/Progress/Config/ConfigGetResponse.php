@@ -14,7 +14,7 @@ class ConfigGetResponse
      * \WlSdk\ADurationSid} and
      * {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_date_month} is {@link
      * \WlSdk\Wl\Member\Progress\Config\MonthDateSid}. In the result it is `null` in the other
-     * cases.
+     * cases, and sent in them it is refused.
      *
      * `null` on `post()` means that the stored value is kept.
      *
@@ -27,7 +27,9 @@ class ConfigGetResponse
      *
      * `0` means that an update counts only from the due date. It is used only when {@link
      * \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_require}
-     * is `true`, and the result is `0` when it is `false`.
+     * is `true`, and the result is `0` when it is `false`; a number other than `0` sent then is refused. A
+     * negative
+     * number and a number greater than `2147483647` are refused.
      *
      * `null` on `post()` means that the stored value is kept. Not `null` in the result.
      *
@@ -50,7 +52,7 @@ class ConfigGetResponse
      *
      * It is used only when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_duration} is {@link
      * \WlSdk\ADurationSid}. In the result it is `null`
-     * in the other cases, and when it is not set.
+     * in the other cases, and when it is not set; sent with another period it is refused.
      *
      * `null` on `post()` means that the stored value is kept.
      *
@@ -64,7 +66,8 @@ class ConfigGetResponse
      *
      * It is used only when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$id_duration} is {@link
      * \WlSdk\ADurationSid}, and is required then: a
-     * weekly period without it is refused. In the result it is `null` in the other cases.
+     * weekly period without it is refused. In the result it is `null` in the other cases, and sent with another
+     * period it is refused.
      *
      * `null` on `post()` means that the stored value is kept.
      *
@@ -106,7 +109,7 @@ class ConfigGetResponse
      *
      * It works only when {@link \WlSdk\Wl\Member\Progress\Config\ConfigGetResponse::$is_client} is `true`: the
      * result is `false` when clients cannot add
-     * measurements, also when `true` was sent.
+     * measurements, and `true` sent then is refused.
      *
      * `null` on `post()` means that the stored value is kept. Not `null` in the result.
      *
