@@ -23,7 +23,8 @@ class Coupon
      * Validates the gift card code against the specified business, enforces a per-IP rate limit, and checks that
      * the
      * card is active, not already redeemed, not expired, and in the correct currency before returning its key and
-     * remaining balance.
+     * remaining balance. Product and Quick Gift Cards are refused because they hold items, not money, and must be
+     * redeemed from the client profile.
      *
      * @return CouponGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

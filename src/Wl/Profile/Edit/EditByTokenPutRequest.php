@@ -30,6 +30,7 @@ class EditByTokenPutRequest
     /**
      * Indicates whether to display the form as a user or as a staff member.
      * Staff members may have access to different fields than the user.
+     * Creating a user as a staff member needs the privilege to manage client profiles.
      *
      * @var bool|null
      */
