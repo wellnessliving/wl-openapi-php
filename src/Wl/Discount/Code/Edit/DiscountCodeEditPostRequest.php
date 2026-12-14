@@ -62,6 +62,34 @@ class DiscountCodeEditPostRequest
     public ?string $dl_start = null;
 
     /**
+     * The first date of the service that the code applies to. Empty if it is not set.
+     *
+     * It limits the code only while {@link
+     * \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_take_place_limit} is `true`, and is required
+     * then.
+     * The date stays stored when the limit is turned off. `null` on an edit keeps the stored date. `null` on a
+     * create
+     * leaves the date empty.
+     *
+     * @var string|null
+     */
+    public ?string $dl_take_place_from = null;
+
+    /**
+     * The last date of the service that the code applies to. Empty if it is not set.
+     *
+     * It limits the code only while {@link
+     * \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_take_place_limit} is `true`, and is required
+     * then,
+     * not before {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$dl_take_place_from}. The date
+     * stays stored when the limit is turned off.
+     * `null` on an edit keeps the stored date. `null` on a create leaves the date empty.
+     *
+     * @var string|null
+     */
+    public ?string $dl_take_place_to = null;
+
+    /**
      * Value of the percentage or fixed discount.
      *
      * `null` on an edit keeps the stored value, and is refused when {@link
@@ -211,6 +239,19 @@ class DiscountCodeEditPostRequest
     public ?bool $is_purchase_all = null;
 
     /**
+     * `true` means the code applies only to a class, an event, an appointment or an asset booking whose date is
+     * from
+     * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$dl_take_place_from} to {@link
+     * \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$dl_take_place_to}.
+     * `false` means the date of the service does not matter.
+     *
+     * `null` on an edit keeps the stored value. `null` on a create is `false`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_take_place_limit = null;
+
+    /**
      * List of product and purchase options that are effected with this discount code.
      * Each element has the next format: `id_purchase_item`:`k_id`, where `id_purchase_item` -
      * one of {@link \WlSdk\RsPurchaseItemSid}, `k_id` is key of certain purchase item.
@@ -262,6 +303,8 @@ class DiscountCodeEditPostRequest
             'a_member_group' => $this->a_member_group,
             'dl_end' => $this->dl_end,
             'dl_start' => $this->dl_start,
+            'dl_take_place_from' => $this->dl_take_place_from,
+            'dl_take_place_to' => $this->dl_take_place_to,
             'f_value' => $this->f_value,
             'i_duration' => $this->i_duration,
             'i_limit' => $this->i_limit,
@@ -275,6 +318,7 @@ class DiscountCodeEditPostRequest
             'is_online' => $this->is_online,
             'is_percent' => $this->is_percent,
             'is_purchase_all' => $this->is_purchase_all,
+            'is_take_place_limit' => $this->is_take_place_limit,
             's_component' => $this->s_component,
             'text_code' => $this->text_code,
             'text_description' => $this->text_description,

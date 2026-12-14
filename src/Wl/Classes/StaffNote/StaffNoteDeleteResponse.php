@@ -15,11 +15,7 @@ class StaffNoteDeleteResponse
     public ?bool $can_edit = null;
 
     /**
-     * HTML of the note the session shows.
-     *
-     * On POST it is the note to save, as the editor produced it. On return it is the clean saved note.
-     *
-     * A note of more than 600 visible characters is refused.
+     * HTML of the note the session shows, cleaned. On POST it is the note that was saved.
      *
      * @var string|null
      */

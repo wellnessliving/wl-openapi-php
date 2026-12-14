@@ -119,19 +119,6 @@ class PeriodEditPostRequest
     public ?bool $has_virtual_location = null;
 
     /**
-     * The staff note of the schedules, which the staff sees on the attendance list. 600 visible characters at
-     * most.
-     * An event has no staff note, and this field is ignored for it.
-     *
-     * A longer HTML is refused before the sanitizer reads it, because the limit of the visible text is checked
-     * only
-     * after the cleaning. 16383 characters of 4 bytes of UTF-8 each fill the `blob` column of the note.
-     *
-     * @var string|null
-     */
-    public ?string $html_staff_note = null;
-
-    /**
      * The number of the spots of the sessions that are offered through `WellnessLiving` Promote, with
      * {@link \WlSdk\Wl\Classes\Period\Edit\PeriodEdit} set. It is not more than the capacity.
      *
@@ -276,6 +263,21 @@ class PeriodEditPostRequest
      */
     public ?string $url_join = null;
 
+    /**
+     * The staff note of the schedules, which the staff sees on the attendance list. 600 visible characters at
+     * most.
+     * An event has no staff note, and this field is ignored for it.
+     *
+     * It is the XML of the visual editor; the server cleans it before it is saved. A longer XML is refused before
+     * the
+     * sanitizer reads it, because the limit of the visible text is checked only after the cleaning. 16383
+     * characters
+     * of 4 bytes of UTF-8 each fill the `blob` column of the note.
+     *
+     * @var string|null
+     */
+    public ?string $xml_staff_note = null;
+
     public function params(): array
     {
         return array_filter(
@@ -292,7 +294,6 @@ class PeriodEditPostRequest
             'dtl_publish' => $this->dtl_publish,
             'dtl_unpublish' => $this->dtl_unpublish,
             'has_virtual_location' => $this->has_virtual_location,
-            'html_staff_note' => $this->html_staff_note,
             'i_available' => $this->i_available,
             'i_capacity' => $this->i_capacity,
             'i_repeat' => $this->i_repeat,
@@ -311,6 +312,7 @@ class PeriodEditPostRequest
             's_special' => $this->s_special,
             'text_tuition_id' => $this->text_tuition_id,
             'url_join' => $this->url_join,
+            'xml_staff_note' => $this->xml_staff_note,
             ],
             static fn ($v) => $v !== null
         );

@@ -48,17 +48,24 @@ class NotificationSend
      *     staff member has it, or `k_staff` and `uid_staff` (`k_staff_old` and `uid_staff_old`) name different
      * staff
      *     members. </li>
-     *   <li>`appointment-syntax`, `class-syntax`, `enrollment-syntax`, `location-syntax`, `resource-syntax`,
-     *     `service-syntax`, `task-syntax`, `visit-syntax`: a key of a record in {@link
-     * \WlSdk\Wl\Notification\Send\NotificationSend}
-     *     of a notification to a staff member is not a key.
-     *   </li>
+     *   <li>`appointment-syntax`, `class-syntax`, `enrollment-syntax`, `location-syntax`, `pattern-syntax`,
+     *     `pattern-live-syntax`, `resource-syntax`, `service-syntax`, `task-syntax`, `visit-syntax`: a key of a
+     * record
+     *     in {@link \WlSdk\Wl\Notification\Send\NotificationSend} of a notification to a staff member is not a
+     * key.
+     *     </li>
      *   <li>`appointment-business`, `class-business`, `enrollment-business`, `location-business`,
-     *     `resource-business`, `service-business`, `staff-business`, `task-business`, `visit-business`: the
-     * business
+     * `pattern-business`,
+     *     `pattern-live-business`, `resource-business`, `service-business`, `staff-business`, `task-business`,
+     *     `visit-business`: the business
      *     has no record of a key in {@link \WlSdk\Wl\Notification\Send\NotificationSend} of a notification to a
      * staff member.
      *     </li>
+     *   <li>`location-syntax`, `location-business`, `pattern-syntax`, `pattern-live-syntax`, `pattern-business`,
+     *     `pattern-live-business`: the same for `k_location` and the keys of the pattern, `k_mail_pattern` and
+     *     `k_mail_pattern_live`, in {@link \WlSdk\Wl\Notification\Send\NotificationSend} of every notification; a
+     * pattern of the system
+     *     passes. </li>
      * </ul>
      *
      * @return NotificationSendPostResponse

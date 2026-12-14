@@ -42,6 +42,7 @@ namespace WlSdk\Wl\Report\View;
  * report page controller.
  * - 1044 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPageController`): "Sales Summary By
  * Location" report page controller. Table representation.
+ * - 2655 (`Wl\Appointment\Repeat\Skip\Report\SkipReportPageController`): Controller of the page "Dates not booked".
  * - 1563 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\SummaryReportPageController`): "Batch Reconciliation
  * Summary" report page controller. Table representation.
  * - 1036 (`Thoth\Report\SalesReport\Franchise\Location\Detail\PurchaseFranchiseLocationReportPageController`): "Sales
@@ -173,6 +174,10 @@ namespace WlSdk\Wl\Report\View;
  * controller. Table representation.
  * - 1728 (`Wl\Shop\Product\Inventory\Report\InventoryReportController`): "Inventory On Hand" report page controller.
  * Table representation.
+ * - 2658 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReportController`): Controller of the report "Dates not booked"
+ * of the page "Dates not booked".
+ * - 2660 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReportController`): Controller of the report "Series that stopped
+ * booking" of the page "Dates not booked".
  * - 1457 (`Wl\Visit\Location\Cross\Detail\VisitLocationCrossDetailReportController`): "Cross-Location Visit Details"
  * report controller. Table representation.
  * - 1482 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReportController`): "Cross-Location Visit
@@ -280,6 +285,9 @@ class ReportViewControllerAbstract
 
     /** "Sales Summary By Location" report page controller. Table representation. */
     public const PurchaseLocationSummaryReportPageController = 1044;
+
+    /** Controller of the page "Dates not booked". */
+    public const SkipReportPageController = 2655;
 
     /** "Batch Reconciliation Summary" report page controller. Table representation. */
     public const SummaryReportPageController = 1563;
@@ -490,6 +498,12 @@ class ReportViewControllerAbstract
 
     /** "Inventory On Hand" report page controller. Table representation. */
     public const InventoryReportController = 1728;
+
+    /** Controller of the report "Dates not booked" of the page "Dates not booked". */
+    public const SkipDateReportController = 2658;
+
+    /** Controller of the report "Series that stopped booking" of the page "Dates not booked". */
+    public const SkipStopReportController = 2660;
 
     /** "Cross-Location Visit Details" report controller. Table representation. */
     public const VisitLocationCrossDetailReportController = 1457;

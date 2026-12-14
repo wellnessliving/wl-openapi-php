@@ -199,6 +199,10 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1748 (`Wl\Staff\Pay\Report\StaffMemberLimiter\FilterLimiterReport`): Supporting report which used for payroll
  * details filter limiter.
  * - 1727 (`Wl\Shop\Product\Inventory\Report\InventoryReport`): "Inventory On Hand" report.
+ * - 2657 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReport`): Report of the page "Dates not booked": the dates that
+ * were not booked.
+ * - 2659 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReport`): Report of the page "Dates not booked": the series that
+ * stopped booking.
  * - 1456 (`Wl\Visit\Location\Cross\Detail\VisitLocationCrossDetailReport`): "Cross-Location Visit Details" report.
  * - 1480 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReport`): "Cross-Location Visit Summary"
  * report.
@@ -467,6 +471,12 @@ class ReportGeneratorReportAbstract
 
     /** "Inventory On Hand" report. */
     public const InventoryReport = 1727;
+
+    /** Report of the page "Dates not booked": the dates that were not booked. */
+    public const SkipDateReport = 2657;
+
+    /** Report of the page "Dates not booked": the series that stopped booking. */
+    public const SkipStopReport = 2659;
 
     /** "Cross-Location Visit Details" report. */
     public const VisitLocationCrossDetailReport = 1456;

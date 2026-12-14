@@ -26,15 +26,14 @@ class StaffNotePostRequest
     public ?string $k_class_period = null;
 
     /**
-     * HTML of the note the session shows.
-     *
-     * On POST it is the note to save, as the editor produced it. On return it is the clean saved note.
+     * XML of the note to save, as the visual editor produced it. The server cleans it and returns the result in
+     * {@link \WlSdk\Wl\Classes\StaffNote\StaffNoteGetResponse::$html_note}.
      *
      * A note of more than 600 visible characters is refused.
      *
      * @var string|null
      */
-    public ?string $html_note = null;
+    public ?string $xml_note = null;
 
     public function params(): array
     {
@@ -43,7 +42,7 @@ class StaffNotePostRequest
             'dtu_date' => $this->dtu_date,
             'k_business' => $this->k_business,
             'k_class_period' => $this->k_class_period,
-            'html_note' => $this->html_note,
+            'xml_note' => $this->xml_note,
             ],
             static fn ($v) => $v !== null
         );
