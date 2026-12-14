@@ -72,6 +72,16 @@ class TicketListGetResponseTicket
     public ?string $k_purchase = null;
 
     /**
+     * Purchase item the ticket was sold as: the line of the purchase that a refund shows for the ticket.
+     * Tickets bought in one line of the cart with a quantity above 1 share one purchase item: they return the same
+     * key, a refund of that line covers all of them, and "Cancel Event Purchase" on that item cancels all of them.
+     * `null` if the ticket was reserved to be paid at the door, see `is_paid`.
+     *
+     * @var string|null
+     */
+    public ?string $k_purchase_item = null;
+
+    /**
      * Key of the ticket, the one {@link \WlSdk\Wl\Ticket\TicketScan} takes.
      *
      * @var string|null
@@ -152,6 +162,7 @@ class TicketListGetResponseTicket
         $this->is_paid = isset($data['is_paid']) ? (bool)$data['is_paid'] : null;
         $this->is_refund = isset($data['is_refund']) ? (bool)$data['is_refund'] : null;
         $this->k_purchase = isset($data['k_purchase']) ? (string)$data['k_purchase'] : null;
+        $this->k_purchase_item = isset($data['k_purchase_item']) ? (string)$data['k_purchase_item'] : null;
         $this->k_ticket_item = isset($data['k_ticket_item']) ? (string)$data['k_ticket_item'] : null;
         $this->k_ticket_option = isset($data['k_ticket_option']) ? (string)$data['k_ticket_option'] : null;
         $this->m_refund = isset($data['m_refund']) ? (string)$data['m_refund'] : null;
