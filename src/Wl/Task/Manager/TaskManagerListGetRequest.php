@@ -94,6 +94,17 @@ class TaskManagerListGetRequest
     public ?int $id_view = null;
 
     /**
+     * Whether to show the tasks that do not repeat now: the box "One-time tasks" of the group "Repeats". It
+     * narrows the
+     * list only while the box "Repeating tasks" {@link \WlSdk\Wl\Task\Manager\TaskManagerList} is not checked:
+     * both boxes
+     * checked or none give the tasks of any repeat. `null` or `false` when the box is not checked.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_one_time = null;
+
+    /**
      * Whether to show only the overdue tasks: the tab Overdue. They are the tasks that are not completed and whose
      * due
      * date and time have passed, and the other filters narrow them. `null` or `false` for the tasks of any due
@@ -102,6 +113,17 @@ class TaskManagerListGetRequest
      * @var bool|null
      */
     public ?bool $is_overdue = null;
+
+    /**
+     * Whether to show the tasks that repeat now: the box "Repeating tasks" of the group "Repeats". It narrows the
+     * list
+     * only while the box "One-time tasks" {@link \WlSdk\Wl\Task\Manager\TaskManagerList} is not checked. `null` or
+     * `false` when
+     * the box is not checked.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_repeat = null;
 
     /**
      * Whether the list is sorted in the reverse order: Z to A, newest first.
@@ -150,7 +172,9 @@ class TaskManagerListGetRequest
             'id_column_sort' => $this->id_column_sort,
             'id_privilege_role' => $this->id_privilege_role,
             'id_view' => $this->id_view,
+            'is_one_time' => $this->is_one_time,
             'is_overdue' => $this->is_overdue,
+            'is_repeat' => $this->is_repeat,
             'is_sort_desc' => $this->is_sort_desc,
             'k_business' => $this->k_business,
             'k_business_role' => $this->k_business_role,

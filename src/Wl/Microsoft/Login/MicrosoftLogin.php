@@ -36,8 +36,9 @@ class MicrosoftLogin
     /**
      * Authenticates a user via Microsoft OAuth for the specified business.
      *
-     * Validates the business key, sets it as the current frontend business context, and then delegates to the
-     * parent Microsoft OAuth flow to complete sign-in.
+     * Validates the business key, sets it as the current frontend business context, takes the mode of the page
+     * where
+     * the client signs in, and then delegates to the parent Microsoft OAuth flow to complete sign-in.
      *
      * @return MicrosoftLoginPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -96,7 +96,8 @@ class TicketListGetResponseOrder
     /**
      * Amount refunded for the tickets of the order, with the currency {@link
      * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}.
-     * Decimal string.
+     * The refunds include their taxes, see `m_tax_refund`. A refunded surcharge and a refunded tip are not
+     * included. Decimal string.
      *
      * @var string|null
      */
@@ -130,6 +131,16 @@ class TicketListGetResponseOrder
      * @var string|null
      */
     public ?string $m_tax = null;
+
+    /**
+     * Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the currency
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. It covers the same refunds as `m_refund`, so
+     * `m_refund - m_tax_refund` is
+     * the amount refunded before tax. `0` if nothing was refunded or no tax was refunded. Decimal string.
+     *
+     * @var string|null
+     */
+    public ?string $m_tax_refund = null;
 
     /**
      * Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
@@ -218,6 +229,7 @@ class TicketListGetResponseOrder
         $this->m_subtotal = isset($data['m_subtotal']) ? (string)$data['m_subtotal'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_tax = isset($data['m_tax']) ? (string)$data['m_tax'] : null;
+        $this->m_tax_refund = isset($data['m_tax_refund']) ? (string)$data['m_tax_refund'] : null;
         $this->m_total = isset($data['m_total']) ? (string)$data['m_total'] : null;
         $this->text_contract_skip_staff = isset($data['text_contract_skip_staff']) ? (string)$data['text_contract_skip_staff'] : null;
         $this->text_mail = isset($data['text_mail']) ? (string)$data['text_mail'] : null;

@@ -127,12 +127,20 @@ class TaskManagerListGetResponseRow
     public ?string $text_overdue = null;
 
     /**
-     * Text that tells how the task repeats, such as "Repeats every week on Friday". An empty string if the task
-     * does not repeat.
+     * Text that tells how the task repeats, for the column "Repeats", such as "Every week on Friday". An empty
+     * string if the task does not repeat.
      *
      * @var string|null
      */
     public ?string $text_repeat = null;
+
+    /**
+     * Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 tasks". An
+     * empty string if the task does not repeat or its series never ends.
+     *
+     * @var string|null
+     */
+    public ?string $text_repeat_end = null;
 
     /**
      * The full name of the staff member the task is assigned to. An empty string when that user is no staff member
@@ -223,6 +231,7 @@ class TaskManagerListGetResponseRow
         $this->text_due = isset($data['text_due']) ? (string)$data['text_due'] : null;
         $this->text_overdue = isset($data['text_overdue']) ? (string)$data['text_overdue'] : null;
         $this->text_repeat = isset($data['text_repeat']) ? (string)$data['text_repeat'] : null;
+        $this->text_repeat_end = isset($data['text_repeat_end']) ? (string)$data['text_repeat_end'] : null;
         $this->text_staff = isset($data['text_staff']) ? (string)$data['text_staff'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;

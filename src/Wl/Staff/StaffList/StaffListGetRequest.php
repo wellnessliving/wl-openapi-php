@@ -19,8 +19,8 @@ class StaffListGetRequest
     /**
      * Determines that only staff members which the current user has access to should be retrieved.
      *
-     *  `true` if only staff members which the current user has access to should be retrieved.
-     *  `false` otherwise.
+     * `true` if only staff members which the current user has access to should be retrieved.
+     * `false` otherwise.
      *
      * @var bool|null
      */

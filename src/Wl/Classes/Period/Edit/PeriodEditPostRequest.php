@@ -268,11 +268,7 @@ class PeriodEditPostRequest
      * most.
      * An event has no staff note, and this field is ignored for it.
      *
-     * It is the XML of the visual editor; the server cleans it before it is saved. A longer XML is refused before
-     * the
-     * sanitizer reads it, because the limit of the visible text is checked only after the cleaning. 16383
-     * characters
-     * of 4 bytes of UTF-8 each fill the `blob` column of the note.
+     * It is the XML of the visual editor; the server cleans it before it is saved.
      *
      * @var string|null
      */

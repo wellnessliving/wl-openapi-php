@@ -28,6 +28,22 @@ class MicrosoftLoginPostRequest
     public ?string $url_redirect = null;
 
     /**
+     * The mode of the page where the client signs in: a client made by the sign-in gets the lead source and the
+     * way of
+     * the arrival of that page.
+     *
+     * One of {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid},
+     * {@link \WlSdk\Wl\Mode\ModeSid} and {@link \WlSdk\Wl\Mode\ModeSid}. `null` keeps the mode that the request
+     * has by itself.
+     * Any other value is ignored, and the sign-in goes on. The application of Explorer gets
+     * {@link \WlSdk\Wl\Mode\ModeSid} whatever it sends.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
      * Business in which authorization is performed.
      *
      * @var string|null
@@ -55,6 +71,7 @@ class MicrosoftLoginPostRequest
             [
             'is_external' => $this->is_external,
             'url_redirect' => $this->url_redirect,
+            'id_mode' => $this->id_mode,
             'k_business' => $this->k_business,
             's_code' => $this->s_code,
             's_state' => $this->s_state,

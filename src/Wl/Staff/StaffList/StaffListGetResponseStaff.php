@@ -27,7 +27,8 @@ class StaffListGetResponseStaff
     public ?string $html_name = null;
 
     /**
-     * Order for sorting.
+     * Custom order of the staff member. It is used only when the custom sort is set in Setup.
+     * To order the list use {@link \WlSdk\Wl\Staff\StaffList\StaffListGetResponse::$a_staff_order}.
      *
      * @var int|null
      */
