@@ -13,7 +13,12 @@ class PaymentMultipleGetResponseClient
     public ?PaymentMultipleGetResponseClientRelation $a_relation = null;
 
     /**
-     * Unpaid appointments data.
+     * Appointments data: the unpaid appointments, or all the appointments when
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} is `false`. With {@link
+     * \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} and
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} set to `true`, also the early-cancelled
+     * appointments, which owe
+     * nothing.
      *
      * @var PaymentMultipleGetResponseClientService|null
      */
