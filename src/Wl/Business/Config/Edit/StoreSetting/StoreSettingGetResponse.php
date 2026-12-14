@@ -89,6 +89,11 @@ class StoreSettingGetResponse
      * so
      * all the taxes are removed by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
      *
+     * Together with {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting} the list holds only the taxes
+     * to create or to change, and
+     * the saved taxes that are not in it are kept; the taxes to remove are in {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
+     *
      * In the result: the saved taxes.
      *
      * Each element:

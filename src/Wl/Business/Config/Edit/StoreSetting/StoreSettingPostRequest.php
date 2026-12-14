@@ -55,6 +55,11 @@ class StoreSettingPostRequest
      * so
      * all the taxes are removed by {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
      *
+     * Together with {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting} the list holds only the taxes
+     * to create or to change, and
+     * the saved taxes that are not in it are kept; the taxes to remove are in {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
+     *
      * In the result: the saved taxes.
      *
      * Each element:
@@ -62,6 +67,22 @@ class StoreSettingPostRequest
      * @var array[]|null
      */
     public ?array $a_tax = null;
+
+    /**
+     * The keys of the sales taxes to remove, when the taxes are sent as changes.
+     *
+     * In a POST request: the saved taxes to remove, the other saved taxes are kept. It is sent only together with
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}. A tax of this list must be a saved tax of
+     * the business, and may not be
+     * in {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax} too. An empty list
+     * can not be sent by a form, and `null` removes nothing.
+     *
+     * Not in the result: the saved taxes are in {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax}.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_tax_remove = null;
 
     /**
      * The preset tip percentages that are offered at checkout, for example `15.00`.
@@ -368,6 +389,22 @@ class StoreSettingPostRequest
     public ?bool $is_sync_batch_number = null;
 
     /**
+     * `true` if the sales taxes are sent as changes and not as the whole list.
+     *
+     * In a POST request: {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax} holds
+     * only the taxes to create or to change, and
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting} the taxes to remove; every other saved tax
+     * is kept, so a tax that another
+     * user has added since the page was loaded is not removed. It can not be sent together with
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}. `false` or `null` if it is not sent:
+     * {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$a_tax} is the
+     * whole list.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_change = null;
+
+    /**
      * `true` to remove all the sales taxes of the business.
      *
      * The same as an empty list of {@link
@@ -560,6 +597,7 @@ class StoreSettingPostRequest
             'a_card_system' => $this->a_card_system,
             'a_pay_method' => $this->a_pay_method,
             'a_tax' => $this->a_tax,
+            'a_tax_remove' => $this->a_tax_remove,
             'a_tip_percent' => $this->a_tip_percent,
             'i_time_batch_report' => $this->i_time_batch_report,
             'id_commission_type' => $this->id_commission_type,
@@ -583,6 +621,7 @@ class StoreSettingPostRequest
             'is_save' => $this->is_save,
             'is_save_optional' => $this->is_save_optional,
             'is_sync_batch_number' => $this->is_sync_batch_number,
+            'is_tax_change' => $this->is_tax_change,
             'is_tax_clear' => $this->is_tax_clear,
             'is_tax_product' => $this->is_tax_product,
             'is_tax_promotion' => $this->is_tax_promotion,
