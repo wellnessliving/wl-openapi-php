@@ -88,7 +88,7 @@ class ConflictGetRequest
      * @var int|null
      * @see \WlSdk\Wl\Appointment\Edit\EditRangeSid
      */
-    public ?int $id_edit_range = 1;
+    public ?int $id_edit_range = null;
 
     /**
      * If `true`, the client is a walk-in. Otherwise, this will be `false`.

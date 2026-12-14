@@ -21,9 +21,9 @@ class Confirm
      * Returns data for appointment cancellation confirm.
      *
      * Validates access to the appointment and business, then loads the notification pattern,
-     *  cancellation status, and blame or fee information for the appointment being cancelled. For
-     *  recurring appointments, also loads the date range and the list of individual appointments
-     *  available for cancellation.
+     * cancellation status, and blame or fee information for the appointment being cancelled. For
+     * recurring appointments, also loads the date range and the list of individual appointments
+     * available for cancellation.
      *
      * @return ConfirmGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -38,10 +38,10 @@ class Confirm
      * Cancels appointment.
      *
      * Validates access to the appointment and business, then saves the notification pattern for the
-     *  cancellation. For recurring appointments, cancels every appointment in the selected date
-     *  range through an asynchronous visit change, optionally records the cancellation reason, and
-     *  removes the repeat-generation task when an entire endless series is cancelled. For a single
-     *  appointment, delegates the cancellation to `post()`.
+     * cancellation. For recurring appointments, cancels every appointment in the selected date
+     * range through an asynchronous visit change, optionally records the cancellation reason, and
+     * removes the repeat-generation task when an entire endless series is cancelled. For a single
+     * appointment, delegates the cancellation to `post()`.
      *
      * @return ConfirmPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

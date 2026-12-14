@@ -205,6 +205,16 @@ class TicketListGetResponseOrder
     public ?string $url_pdf = null;
 
     /**
+     * Full link to the page for staff with the details of the transaction of the sale of the order: the first
+     * payment of the purchase of the order, where failed attempts of the sale and top-ups of an account are not
+     * counted. The page lists the other transactions of the purchase too. Empty when the order has no payment
+     * transaction, or when the current user may not open the page.
+     *
+     * @var string|null
+     */
+    public ?string $url_transaction = null;
+
+    /**
      * Link to the page with the tickets of the order for the event of the list, not for its other instances, to
      * view and print them. .
      *
@@ -237,6 +247,7 @@ class TicketListGetResponseOrder
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;
         $this->uid_contract_skip = isset($data['uid_contract_skip']) ? (string)$data['uid_contract_skip'] : null;
         $this->url_pdf = isset($data['url_pdf']) ? (string)$data['url_pdf'] : null;
+        $this->url_transaction = isset($data['url_transaction']) ? (string)$data['url_transaction'] : null;
         $this->url_viewer = isset($data['url_viewer']) ? (string)$data['url_viewer'] : null;
     }
 }

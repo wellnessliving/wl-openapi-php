@@ -11,7 +11,7 @@ class ConfirmGetResponse
      * Information about the appointment.
      *
      * `null` in case of cancellation of single appointment. Otherwise a list of the recurring
-     *  appointments within the selected date range:
+     * appointments within the selected date range:
      *
      * @var ConfirmGetResponseAppointmentList|null
      */
