@@ -78,6 +78,18 @@ class TicketListGetResponseOrder
     public ?bool $is_guest = null;
 
     /**
+     * `true` while the refund panel of the purchase lists a line with an amount left to refund: the items with
+     * their taxes, the tip, the penalty fee for a late payment, the card and the ACH surcharge. `false` when
+     * everything is refunded, for a free order, and for an order with no purchase. Returned to every staff member
+     * whatever {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$is_sales_report} is; whether the current user may
+     * refund is
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$can_refund}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_refundable = null;
+
+    /**
      * Number of the order: key of the purchase the tickets were bought with. Key of the purchase.
      *
      * @var string|null
@@ -96,7 +108,8 @@ class TicketListGetResponseOrder
     /**
      * Amount refunded for the tickets of the order, with the currency {@link
      * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}.
-     * Decimal string.
+     * The refunds include their taxes, see `m_tax_refund`. A refunded surcharge and a refunded tip are not
+     * included. Decimal string.
      *
      * @var string|null
      */
@@ -117,7 +130,9 @@ class TicketListGetResponseOrder
     public ?string $m_subtotal = null;
 
     /**
-     * Surcharge taken for the purchase of the order. `0` if there is none. Decimal string.
+     * Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the surcharge
+     * taken at the sale, and a refund of the surcharge does not change it: whether it is left to refund is told by
+     * `is_refundable`.
      *
      * @var string|null
      */
@@ -130,6 +145,16 @@ class TicketListGetResponseOrder
      * @var string|null
      */
     public ?string $m_tax = null;
+
+    /**
+     * Tax part of the refunds of the tickets of the order: the refund tax of every refund, with the currency
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. It covers the same refunds as `m_refund`, so
+     * `m_refund - m_tax_refund` is
+     * the amount refunded before tax. `0` if nothing was refunded or no tax was refunded. Decimal string.
+     *
+     * @var string|null
+     */
+    public ?string $m_tax_refund = null;
 
     /**
      * Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
@@ -212,12 +237,14 @@ class TicketListGetResponseOrder
         $this->id_contract_status = isset($data['id_contract_status']) ? (int)$data['id_contract_status'] : null;
         $this->is_email = isset($data['is_email']) ? (bool)$data['is_email'] : null;
         $this->is_guest = isset($data['is_guest']) ? (bool)$data['is_guest'] : null;
+        $this->is_refundable = isset($data['is_refundable']) ? (bool)$data['is_refundable'] : null;
         $this->k_purchase = isset($data['k_purchase']) ? (string)$data['k_purchase'] : null;
         $this->m_discount = isset($data['m_discount']) ? (string)$data['m_discount'] : null;
         $this->m_refund = isset($data['m_refund']) ? (string)$data['m_refund'] : null;
         $this->m_subtotal = isset($data['m_subtotal']) ? (string)$data['m_subtotal'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_tax = isset($data['m_tax']) ? (string)$data['m_tax'] : null;
+        $this->m_tax_refund = isset($data['m_tax_refund']) ? (string)$data['m_tax_refund'] : null;
         $this->m_total = isset($data['m_total']) ? (string)$data['m_total'] : null;
         $this->text_contract_skip_staff = isset($data['text_contract_skip_staff']) ? (string)$data['text_contract_skip_staff'] : null;
         $this->text_mail = isset($data['text_mail']) ? (string)$data['text_mail'] : null;
