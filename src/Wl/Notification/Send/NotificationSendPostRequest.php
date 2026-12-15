@@ -9,6 +9,9 @@ class NotificationSendPostRequest
      *
      * Use {@link \WlSdk\Wl\Notification\Send\NotificationInfo} for more information about available fields.
      *
+     * The field `uid` must be empty when {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty: recipients
+     * are set by {@link \WlSdk\Wl\Notification\Send\NotificationSend}.
+     *
      * @var array|null
      */
     public ?array $a_data = null;
@@ -30,7 +33,7 @@ class NotificationSendPostRequest
      * @var int|null
      * @see \WlSdk\RsMailSid
      */
-    public ?int $id_notification = null;
+    public ?int $id_notification = 22;
 
     /**
      * Key of the business where notification should be sent.
@@ -51,6 +54,9 @@ class NotificationSendPostRequest
     /**
      * List of UIDs joined with comma, if notification should be sent to certain recipients.
      * Empty string means to send to all clients of the business or location with proper subscription level.
+     *
+     * Every UID must be an active client of the business, otherwise API returns an error.
+     * No more than 1000 UIDs are allowed (`RECIPIENT_MAX`).
      *
      * @var string|null
      */

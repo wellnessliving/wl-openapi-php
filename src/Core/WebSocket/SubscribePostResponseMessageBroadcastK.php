@@ -5,26 +5,14 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastK
 {
     /**
-     * Status of mail verification.
-     * One of the {@link \WlSdk\Wl\Mail\Verify\MailVerifyStatusSid} constants.
-     * Or {@link \WlSdk\Wl\Business\Config\Option\OptionSidAbstract} if option "Enable Custom Reply To Emails" in
-     * Business -> Feature is disabled.
+     * New data of changes schedule item:
      *
-     * @var int|null
-     * @see \WlSdk\Wl\Mail\Verify\MailVerifyStatusSid
+     * @var SubscribePostResponseMessageBroadcastKVisit|null
      */
-    public ?int $id_mail_verify_status = null;
-
-    /**
-     * Email address to check.
-     *
-     * @var string|null
-     */
-    public ?string $text_email = null;
+    public ?SubscribePostResponseMessageBroadcastKVisit $a_visit = null;
 
     public function __construct(array $data)
     {
-        $this->id_mail_verify_status = isset($data['id_mail_verify_status']) ? (int)$data['id_mail_verify_status'] : null;
-        $this->text_email = isset($data['text_email']) ? (string)$data['text_email'] : null;
+        $this->a_visit = isset($data['a_visit']) ? new SubscribePostResponseMessageBroadcastKVisit((array)$data['a_visit']) : null;
     }
 }

@@ -5,91 +5,44 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastV
 {
     /**
-     * Card type ID.
+     * End of change interval.
      *
-     * Not `null` when {@link \WlSdk\Core\WebSocket\ChannelBroadcast}
-     * is equal {@link \WlSdk\Thoth\PayProcessor\DirectConnect\Ticket\DirectConnectTicketStatusSid}.
-     *
-     * @var int|null
-     * @see \WlSdk\ACardSystemSid
-     */
-    public ?int $id_card_system = null;
-
-    /**
-     * Transaction exception ID.
-     *
-     * `null` if no errors occurred.
-     *
-     * @var int|null
-     * @see \WlSdk\RsPayException
-     */
-    public ?int $id_pay_exception = null;
-
-    /**
-     * Ticket status.
-     *
-     * `null` if not set yet.
-     *
-     * @var int|null
-     * @see \WlSdk\Thoth\PayProcessor\DirectConnect\Ticket\DirectConnectTicketStatusSid
-     */
-    public ?int $id_ticket_status = null;
-
-    /**
-     * Amount of tips entered by customer on terminal.
+     * Empty string if change interval has no end.
      *
      * @var string|null
      */
-    public ?string $m_tip = null;
+    public ?string $dt_end_local = null;
 
     /**
-     * Cardholder name.
-     *
-     * Not `null` when {@link \WlSdk\Core\WebSocket\ChannelBroadcast}
-     * is equal {@link \WlSdk\Thoth\PayProcessor\DirectConnect\Ticket\DirectConnectTicketStatusSid}.
+     * Start of change interval.
      *
      * @var string|null
      */
-    public ?string $s_card_holder = null;
+    public ?string $dt_start_local = null;
 
     /**
-     * Card expiration date.
+     * New "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
      *
-     * Not `null` when {@link \WlSdk\Core\WebSocket\ChannelBroadcast}
-     * is equal {@link \WlSdk\Thoth\PayProcessor\DirectConnect\Ticket\DirectConnectTicketStatusSid}.
+     * `null` means system default tab.
      *
      * @var string|null
      */
-    public ?string $s_expire = null;
+    public ?string $k_class_tab_new = null;
 
     /**
-     * Last four digits of the card number.
+     * Old "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
      *
-     * Not `null` when {@link \WlSdk\Core\WebSocket\ChannelBroadcast}
-     * is equal {@link \WlSdk\Thoth\PayProcessor\DirectConnect\Ticket\DirectConnectTicketStatusSid}.
+     * `null` means system default tab.
      *
      * @var string|null
      */
-    public ?string $s_last4 = null;
-
-    /**
-     * Text message to notify the client.
-     *
-     * `null` until initialized.
-     *
-     * @var string|null
-     */
-    public ?string $text_message = null;
+    public ?string $k_class_tab_old = null;
 
     public function __construct(array $data)
     {
-        $this->id_card_system = isset($data['id_card_system']) ? (int)$data['id_card_system'] : null;
-        $this->id_pay_exception = isset($data['id_pay_exception']) ? (int)$data['id_pay_exception'] : null;
-        $this->id_ticket_status = isset($data['id_ticket_status']) ? (int)$data['id_ticket_status'] : null;
-        $this->m_tip = isset($data['m_tip']) ? (string)$data['m_tip'] : null;
-        $this->s_card_holder = isset($data['s_card_holder']) ? (string)$data['s_card_holder'] : null;
-        $this->s_expire = isset($data['s_expire']) ? (string)$data['s_expire'] : null;
-        $this->s_last4 = isset($data['s_last4']) ? (string)$data['s_last4'] : null;
-        $this->text_message = isset($data['text_message']) ? (string)$data['text_message'] : null;
+        $this->dt_end_local = isset($data['dt_end_local']) ? (string)$data['dt_end_local'] : null;
+        $this->dt_start_local = isset($data['dt_start_local']) ? (string)$data['dt_start_local'] : null;
+        $this->k_class_tab_new = isset($data['k_class_tab_new']) ? (string)$data['k_class_tab_new'] : null;
+        $this->k_class_tab_old = isset($data['k_class_tab_old']) ? (string)$data['k_class_tab_old'] : null;
     }
 }

@@ -12,6 +12,16 @@ class TicketListGetResponseOrder
     public ?TicketListGetResponseOrderType $a_type = null;
 
     /**
+     * Time of the decision on the contract, in the local time of the location like `dtl_purchase`, MySQL
+     * format. For an agreed contract, the time when the buyer agreed. For a skipped contract, the time when the
+     * order was bought: the contract is skipped at the sale, and the time of the skip is not kept. `null` if the
+     * contract is not required.
+     *
+     * @var string|null
+     */
+    public ?string $dtl_contract = null;
+
+    /**
      * Time when the order was bought, in the local time of the location, MySQL format.
      *
      * @var string|null
@@ -41,6 +51,18 @@ class TicketListGetResponseOrder
     public ?int $i_ticket = null;
 
     /**
+     * Status of the contract of the order: the terms and conditions of the event that the order was sold with.
+     * One of {@link \WlSdk\Wl\Ticket\TicketContractStatusEnum} cases: `1` the buyer agreed, `2` the staff member
+     * who made the sale
+     * skipped the contract, `3` the event had no terms when the order was sold, so the contract is not required.
+     * A contract skipped at the sale and agreed later is agreed. A refund does not change the status.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Ticket\TicketContractStatusEnum
+     */
+    public ?int $id_contract_status = null;
+
+    /**
      * `true` if the buyer has an email address on file. `false` for a guest.
      *
      * @var bool|null
@@ -48,7 +70,8 @@ class TicketListGetResponseOrder
     public ?bool $is_email = null;
 
     /**
-     * `true` if the order was bought by a guest, who has no profile. In this case `text_name` is empty.
+     * `true` if the order was bought by a guest, who has no profile. In this case `text_name` is the name the
+     * guest gave with the order.
      *
      * @var bool|null
      */
@@ -62,6 +85,15 @@ class TicketListGetResponseOrder
     public ?string $k_purchase = null;
 
     /**
+     * Discounts applied to the tickets of the order, with the currency {@link
+     * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}.
+     * `0` if there are none. Decimal string.
+     *
+     * @var string|null
+     */
+    public ?string $m_discount = null;
+
+    /**
      * Amount refunded for the tickets of the order, with the currency {@link
      * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}.
      * Decimal string.
@@ -71,8 +103,14 @@ class TicketListGetResponseOrder
     public ?string $m_refund = null;
 
     /**
-     * Amount of the tickets of the order after discounts and before taxes, with the currency
-     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. Decimal string.
+     * Amount of the tickets of the order before discounts, with the currency
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. It is counted the same way as the subtotal of
+     * the cart
+     * ({@link \WlSdk\Wl\Catalog\Cart\CartGetResponse::$m_subtotal}): it does not include the taxes in a locale
+     * where taxes are
+     * added to the prices, and includes them in a locale where taxes are included in the prices. Not net of
+     * refunds. Decimal string. Always `m_subtotal - m_discount + m_tax = m_total + m_refund` where taxes are added
+     * to the prices, and `m_subtotal - m_discount = m_total + m_refund` where taxes are included in the prices.
      *
      * @var string|null
      */
@@ -94,7 +132,7 @@ class TicketListGetResponseOrder
     public ?string $m_tax = null;
 
     /**
-     * Total paid for the tickets of the order, net of refunds, with the currency
+     * Total paid for the tickets of the order after discounts and with taxes, net of refunds, with the currency
      * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. Decimal string.
      *
      * @var string|null
@@ -102,7 +140,17 @@ class TicketListGetResponseOrder
     public ?string $m_total = null;
 
     /**
-     * Full name of the buyer. Empty for a guest.
+     * Full name of the staff member who skipped the contract, see `uid_contract_skip`. The name is read from the
+     * account of the staff member when the list is loaded, so it follows a later change of the name. `null` if the
+     * contract is not skipped, or if the account of the staff member is deleted.
+     *
+     * @var string|null
+     */
+    public ?string $text_contract_skip_staff = null;
+
+    /**
+     * Full name of the buyer. For a guest, the name given at the time of the order. Empty if a guest gave
+     * none.
      *
      * @var string|null
      */
@@ -116,7 +164,24 @@ class TicketListGetResponseOrder
     public ?string $uid = null;
 
     /**
-     * Link to the page with all tickets of the order, to view and print them. .
+     * Key of the staff member who skipped the contract: the user who was signed in at the sale. `null` if the
+     * contract is not skipped, or if the account of the staff member is deleted.
+     *
+     * @var string|null
+     */
+    public ?string $uid_contract_skip = null;
+
+    /**
+     * Link to the PDF file with the tickets of the order for the event of the list, not for its other instances.
+     * The browser opens the file, it does not save it. .
+     *
+     * @var string|null
+     */
+    public ?string $url_pdf = null;
+
+    /**
+     * Link to the page with the tickets of the order for the event of the list, not for its other instances, to
+     * view and print them. .
      *
      * @var string|null
      */
@@ -125,20 +190,26 @@ class TicketListGetResponseOrder
     public function __construct(array $data)
     {
         $this->a_type = isset($data['a_type']) ? new TicketListGetResponseOrderType((array)$data['a_type']) : null;
+        $this->dtl_contract = isset($data['dtl_contract']) ? (string)$data['dtl_contract'] : null;
         $this->dtl_purchase = isset($data['dtl_purchase']) ? (string)$data['dtl_purchase'] : null;
         $this->has_terms_agree = isset($data['has_terms_agree']) ? (bool)$data['has_terms_agree'] : null;
         $this->i_attend = isset($data['i_attend']) ? (int)$data['i_attend'] : null;
         $this->i_ticket = isset($data['i_ticket']) ? (int)$data['i_ticket'] : null;
+        $this->id_contract_status = isset($data['id_contract_status']) ? (int)$data['id_contract_status'] : null;
         $this->is_email = isset($data['is_email']) ? (bool)$data['is_email'] : null;
         $this->is_guest = isset($data['is_guest']) ? (bool)$data['is_guest'] : null;
         $this->k_purchase = isset($data['k_purchase']) ? (string)$data['k_purchase'] : null;
+        $this->m_discount = isset($data['m_discount']) ? (string)$data['m_discount'] : null;
         $this->m_refund = isset($data['m_refund']) ? (string)$data['m_refund'] : null;
         $this->m_subtotal = isset($data['m_subtotal']) ? (string)$data['m_subtotal'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
         $this->m_tax = isset($data['m_tax']) ? (string)$data['m_tax'] : null;
         $this->m_total = isset($data['m_total']) ? (string)$data['m_total'] : null;
+        $this->text_contract_skip_staff = isset($data['text_contract_skip_staff']) ? (string)$data['text_contract_skip_staff'] : null;
         $this->text_name = isset($data['text_name']) ? (string)$data['text_name'] : null;
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;
+        $this->uid_contract_skip = isset($data['uid_contract_skip']) ? (string)$data['uid_contract_skip'] : null;
+        $this->url_pdf = isset($data['url_pdf']) ? (string)$data['url_pdf'] : null;
         $this->url_viewer = isset($data['url_viewer']) ? (string)$data['url_viewer'] : null;
     }
 }

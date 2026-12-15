@@ -318,6 +318,19 @@ class AttendanceListGetResponseListConfirm
     public ?string $k_login_promotion = null;
 
     /**
+     * The key of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass
+     * was issued. Such a visit is returned with `id_visit` {@link \WlSdk\Wl\Visit\VisitSid} and has no
+     * `k_login_promotion`. The Purchase Option may belong to another client (a shared pass).
+     * An empty string for any other visit, including an early cancel that issued no make-up pass (the client holds
+     * the maximum of the make-up passes or reached their purchase limit) and a visit whose status was changed
+     * after
+     * such a cancel.
+     *
+     * @var string|null
+     */
+    public ?string $k_login_promotion_spend = null;
+
+    /**
      * The key of the visit.
      *
      * @var string|null
@@ -370,6 +383,14 @@ class AttendanceListGetResponseListConfirm
     public ?string $s_promotion = null;
 
     /**
+     * The status of background booking for a multi-session block event.
+     * One of the following values:
+     *
+     * @var AttendanceListGetResponseListConfirmSidBookBackground|null
+     */
+    public ?AttendanceListGetResponseListConfirmSidBookBackground $sid_book_background = null;
+
+    /**
      * The expiry information for the Purchase Option.
      *
      * @var string|null
@@ -398,6 +419,19 @@ class AttendanceListGetResponseListConfirm
     public ?string $text_note = null;
 
     /**
+     * The phone number the staff calls for a Phone Call booking, in the international E.164 format,
+     * for example `+15550101001`.
+     * `null` if the visit is not a Phone Call or has no number.
+     * The number is returned wherever the visit is returned, like the meeting link of a virtual appointment,
+     * also to a caller with a token or a guest application and without the {@link
+     * \WlSdk\Wl\Privilege\PrivilegeSid}
+     * privilege.
+     *
+     * @var string|null
+     */
+    public ?string $text_phone = null;
+
+    /**
      * Title of purchase option usages of that was returned to user.
      *
      * @var string|null
@@ -412,6 +446,15 @@ class AttendanceListGetResponseListConfirm
      * @var string|null
      */
     public ?string $text_promotion = null;
+
+    /**
+     * The title of the Purchase Option whose visit was spent when the visit was cancelled early and a make-up pass
+     * was issued, see `k_login_promotion_spend`. The plain title, without the guest label of `text_promotion`.
+     * An empty string when `k_login_promotion_spend` is empty.
+     *
+     * @var string|null
+     */
+    public ?string $text_promotion_spend = null;
 
     /**
      * The Purchase Option restriction description. It can be empty string when the Purchase Option has no
@@ -537,6 +580,7 @@ class AttendanceListGetResponseListConfirm
         $this->is_wait_priority = isset($data['is_wait_priority']) ? (bool)$data['is_wait_priority'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
+        $this->k_login_promotion_spend = isset($data['k_login_promotion_spend']) ? (string)$data['k_login_promotion_spend'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
         $this->o_purchase_item = isset($data['o_purchase_item']) ? (string)$data['o_purchase_item'] : null;
         $this->s_expire = isset($data['s_expire']) ? (string)$data['s_expire'] : null;
@@ -544,12 +588,15 @@ class AttendanceListGetResponseListConfirm
         $this->s_lastname = isset($data['s_lastname']) ? (string)$data['s_lastname'] : null;
         $this->s_note = isset($data['s_note']) ? (string)$data['s_note'] : null;
         $this->s_promotion = isset($data['s_promotion']) ? (string)$data['s_promotion'] : null;
+        $this->sid_book_background = isset($data['sid_book_background']) ? new AttendanceListGetResponseListConfirmSidBookBackground((array)$data['sid_book_background']) : null;
         $this->text_expire = isset($data['text_expire']) ? (string)$data['text_expire'] : null;
         $this->text_firstname = isset($data['text_firstname']) ? (string)$data['text_firstname'] : null;
         $this->text_lastname = isset($data['text_lastname']) ? (string)$data['text_lastname'] : null;
         $this->text_note = isset($data['text_note']) ? (string)$data['text_note'] : null;
+        $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_promotion_return = isset($data['text_promotion_return']) ? (string)$data['text_promotion_return'] : null;
         $this->text_promotion = isset($data['text_promotion']) ? (string)$data['text_promotion'] : null;
+        $this->text_promotion_spend = isset($data['text_promotion_spend']) ? (string)$data['text_promotion_spend'] : null;
         $this->text_restrict_title = isset($data['text_restrict_title']) ? (string)$data['text_restrict_title'] : null;
         $this->text_visit_status_class = isset($data['text_visit_status_class']) ? (string)$data['text_visit_status_class'] : null;
         $this->text_visit_status_icon = isset($data['text_visit_status_icon']) ? (string)$data['text_visit_status_icon'] : null;

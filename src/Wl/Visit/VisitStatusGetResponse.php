@@ -11,6 +11,9 @@ class VisitStatusGetResponse
      * Information about whether the given user can cancel an online booking and what
      * consequences the cancellation would have:
      *
+     * A client that has come only by {@link \WlSdk\Wl\Visit\VisitStatus}, with no login or with no access of its
+     * own to the visit, cannot cancel the visit: it gets `can_cancel` as `false` and the other values as empty.
+     *
      * @var VisitStatusGetResponseCancel|null
      */
     public ?VisitStatusGetResponseCancel $a_cancel = null;
@@ -225,7 +228,9 @@ class VisitStatusGetResponse
     public ?string $url_book_referral_short = null;
 
     /**
-     * URL of virtual service. Empty if the visit is not virtual.
+     * URL of virtual service. Empty if the visit is not virtual. Also empty for a virtual visit that is opened
+     * only by
+     * {@link \WlSdk\Wl\Visit\VisitStatus}: the link holds the permanent secret of the visit.
      *
      * @var string|null
      */

@@ -71,6 +71,19 @@ class PurchaseListElementGetResponse
     public ?string $dl_purchase = null;
 
     /**
+     * The local date in MySQL format when the promotion will be renewed automatically next time.
+     * It is the day after {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$dl_end}, the same
+     * date as "Next Auto-Renewal" of the
+     * staff back office.
+     * Only available if the item is a promotion that renews automatically.
+     *
+     * `null` if the item is not a promotion, does not renew automatically or has no end date.
+     *
+     * @var string|null
+     */
+    public ?string $dl_renew_next = null;
+
+    /**
      * The local date in MySQL format when mail about purchasing was sent (or will be sent) to the user.
      * This won't be empty only for gift cards.
      *
@@ -663,12 +676,30 @@ class PurchaseListElementGetResponse
     public ?string $text_guest_pass = null;
 
     /**
+     * The full name of the user who pays for this purchase option instead of the default payer of its holder.
+     * `null` if the item is not a purchase option, the purchase option is billed to the default payer,
+     * or the payer cannot be resolved.
+     *
+     * @var string|null
+     */
+    public ?string $text_promotion_payer = null;
+
+    /**
      * The key of the user who paid for this purchase.
      * `null` in a case when there was no money transaction.
      *
      * @var string|null
      */
     public ?string $uid_payer = null;
+
+    /**
+     * The key of the user who pays for this purchase option instead of the default payer of its holder.
+     * `null` under the same conditions as {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$text_promotion_payer}.
+     *
+     * @var string|null
+     */
+    public ?string $uid_promotion_payer = null;
 
     /**
      * The key of the user who paid for this purchase.
@@ -687,6 +718,7 @@ class PurchaseListElementGetResponse
         $this->dl_cancel = isset($data['dl_cancel']) ? (string)$data['dl_cancel'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_purchase = isset($data['dl_purchase']) ? (string)$data['dl_purchase'] : null;
+        $this->dl_renew_next = isset($data['dl_renew_next']) ? (string)$data['dl_renew_next'] : null;
         $this->dl_send = isset($data['dl_send']) ? (string)$data['dl_send'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;
         $this->dl_start_first = isset($data['dl_start_first']) ? (string)$data['dl_start_first'] : null;
@@ -762,7 +794,9 @@ class PurchaseListElementGetResponse
         $this->sid_value = isset($data['sid_value']) ? (string)$data['sid_value'] : null;
         $this->text_expire = isset($data['text_expire']) ? (string)$data['text_expire'] : null;
         $this->text_guest_pass = isset($data['text_guest_pass']) ? (string)$data['text_guest_pass'] : null;
+        $this->text_promotion_payer = isset($data['text_promotion_payer']) ? (string)$data['text_promotion_payer'] : null;
         $this->uid_payer = isset($data['uid_payer']) ? (string)$data['uid_payer'] : null;
+        $this->uid_promotion_payer = isset($data['uid_promotion_payer']) ? (string)$data['uid_promotion_payer'] : null;
         $this->uid_recipient = isset($data['uid_recipient']) ? (string)$data['uid_recipient'] : null;
     }
 }

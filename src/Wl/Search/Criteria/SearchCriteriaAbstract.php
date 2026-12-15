@@ -17,10 +17,34 @@ namespace WlSdk\Wl\Search\Criteria;
  *   Determined as disabled.
  * - 62 (`Wl\Search\SearchTestNoInterfaceCriteria`): Test criteria C.
  * - 1491 (`Wl\Review\Search\ReviewSearchCriteria`): "Client reviews" search criteria.
- * - 1173 (`Wl\Login\Promotion\Search\PromotionRemainSearchCriteria`): Client`s "Visits remaining" search criteria.
- * - 1177 (`Wl\Login\Promotion\Search\PromotionExpireSearchCriteria`): Client`s "Purchase Option expiring" search
- * criteria.
- * - 1150 (`Wl\Login\Attendance\Search\AttendanceCriteria`): Client`s "Service Visits" search criteria.
+ * - 1146 (`Wl\Login\Search\SearchCriteria\VisitMilestoneCriteria`): Client`s "Milestones visit" search criteria.
+ * - 2594 (`Wl\Login\Search\SearchCriteria\AchieveAgeCriteria`): Client's "Achieve eligibility age" search criteria,
+ * for selecting an Achieve health-offer audience (WL-95593, the
+ *   bulk path).
+ *
+ *   It filters by the effective (youngest) age across the client's global Achieve date of birth and every business
+ *   profile ({@link \WlSdk\Wl\Login\Search\SearchIndexWord\LoginBusinessWordDataRange}), so it matches the real-time
+ * age rule's cross-business backstop
+ *   (variant 2). The only operation is "at least": a client is kept when their effective age is at least the given
+ *   minimum, which is the eligibility question. A client with no usable Achieve date of birth has no indexed birth
+ *   date and so is never kept, as the age rule treats them as age-unknown.
+ * - 2593 (`Wl\Login\Search\SearchCriteria\AchievePromoConsentCriteria`): Client's "granted promotional-push consent"
+ * search criteria, for selecting an Achieve health-offer audience
+ *   for a promotional send (WL-95593, the bulk path).
+ * - 2595 (`Wl\Login\Search\SearchCriteria\AchieveStateCriteria`): Client's "Achieve eligibility state" search
+ * criteria, for selecting an Achieve health-offer audience (WL-95593, the
+ *   bulk path).
+ *
+ *   It applies the state rule's strict form (variant 2): a client is kept only when they are recorded in at least one
+ *   of the operating states, in no US state outside them, and at no address outside the United States. The operating
+ *   states are the value, two-letter codes separated by commas (for example `KS,TX`), because the Power Search data
+ *   types are single-valued and there is no list type. The set of US states to exclude the non-operating ones from is
+ *   read from the geo tree (the regions under the United States).  The
+ *   words are {@link \WlSdk\Wl\Login\Search\SearchIndexWord\LoginWordDataTerm} and {@link
+ * \WlSdk\Wl\Login\Search\SearchIndexWord\LoginWordDataTerm}.
+ * - 2592 (`Wl\Login\Search\SearchCriteria\AchieveTermsCriteria`): Client's "accepted the Achieve terms of use" search
+ * criteria, for selecting an Achieve health-offer audience
+ *   (WL-95593, the bulk path).
  * - 294 (`Wl\Login\Search\SearchCriteria\ProgressBloodPressureCriteria`): Client`s progress (transformation) log
  * search criteria for "Blood Pressure" field.
  *
@@ -98,9 +122,12 @@ namespace WlSdk\Wl\Search\Criteria;
  * search criteria.
  * - 175 (`Wl\Login\Search\SearchCriteria\SubscriptionStatusCriteria`): Client`s "Subscription Status" search criteria.
  * - 1143 (`Wl\Login\Search\SearchCriteria\VisitLastCriteria`): Last visit search criteria.
- * - 1146 (`Wl\Login\Search\SearchCriteria\VisitMilestoneCriteria`): Client`s "Milestones visit" search criteria.
  * - 76 (`Wl\Login\Search\SearchCriteria\WorkPhoneCriteria`): Client`s "Work Phone" search criteria.
  * - 80 (`Wl\Login\Search\SearchCriteria\ZipCriteria`): Client`s "Zip" search criteria.
+ * - 1150 (`Wl\Login\Attendance\Search\AttendanceCriteria`): Client`s "Service Visits" search criteria.
+ * - 1173 (`Wl\Login\Promotion\Search\PromotionRemainSearchCriteria`): Client`s "Visits remaining" search criteria.
+ * - 1177 (`Wl\Login\Promotion\Search\PromotionExpireSearchCriteria`): Client`s "Purchase Option expiring" search
+ * criteria.
  */
 class SearchCriteriaAbstract
 {
@@ -119,14 +146,20 @@ class SearchCriteriaAbstract
     /** "Client reviews" search criteria. */
     public const ReviewSearchCriteria = 1491;
 
-    /** Client`s "Visits remaining" search criteria. */
-    public const PromotionRemainSearchCriteria = 1173;
+    /** Client`s "Milestones visit" search criteria. */
+    public const VisitMilestoneCriteria = 1146;
 
-    /** Client`s "Purchase Option expiring" search criteria. */
-    public const PromotionExpireSearchCriteria = 1177;
+    /** Client's "Achieve eligibility age" search criteria, for selecting an Achieve health-offer audience (WL-95593, the */
+    public const AchieveAgeCriteria = 2594;
 
-    /** Client`s "Service Visits" search criteria. */
-    public const AttendanceCriteria = 1150;
+    /** Client's "granted promotional-push consent" search criteria, for selecting an Achieve health-offer audience */
+    public const AchievePromoConsentCriteria = 2593;
+
+    /** Client's "Achieve eligibility state" search criteria, for selecting an Achieve health-offer audience (WL-95593, the */
+    public const AchieveStateCriteria = 2595;
+
+    /** Client's "accepted the Achieve terms of use" search criteria, for selecting an Achieve health-offer audience */
+    public const AchieveTermsCriteria = 2592;
 
     /** Client`s progress (transformation) log search criteria for "Blood Pressure" field. */
     public const ProgressBloodPressureCriteria = 294;
@@ -287,12 +320,18 @@ class SearchCriteriaAbstract
     /** Last visit search criteria. */
     public const VisitLastCriteria = 1143;
 
-    /** Client`s "Milestones visit" search criteria. */
-    public const VisitMilestoneCriteria = 1146;
-
     /** Client`s "Work Phone" search criteria. */
     public const WorkPhoneCriteria = 76;
 
     /** Client`s "Zip" search criteria. */
     public const ZipCriteria = 80;
+
+    /** Client`s "Service Visits" search criteria. */
+    public const AttendanceCriteria = 1150;
+
+    /** Client`s "Visits remaining" search criteria. */
+    public const PromotionRemainSearchCriteria = 1173;
+
+    /** Client`s "Purchase Option expiring" search criteria. */
+    public const PromotionExpireSearchCriteria = 1177;
 }
