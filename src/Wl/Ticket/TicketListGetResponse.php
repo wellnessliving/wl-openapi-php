@@ -54,6 +54,24 @@ class TicketListGetResponse
     public ?array $a_ticket_option = null;
 
     /**
+     * Whether the current user may cancel this session, by the same check as the form that modifies the schedule:
+     * the
+     * form lets the user in, and accepts a change of this single session on save. A WL admin needs the
+     * `rs.class.period.edit` privilege. A staff member needs a privilege to edit the schedule of events (of
+     * classes for
+     * a class), access to the class, and the privilege to edit the events (classes) of others or to own the class.
+     * A
+     * session that starts in the past also needs the privilege to edit the past schedule, and a session that
+     * starts in
+     * the future the privilege to edit the future schedule.
+     *
+     * Always the same as {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$can_substitute}.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_cancel = null;
+
+    /**
      * Whether the current user may refund a purchase in the business, by the same check as the refund panel. A
      * staff
      * member needs access to the business and the privilege to refund transactions. A WL admin needs the
@@ -73,6 +91,23 @@ class TicketListGetResponse
      * @var bool|null
      */
     public ?bool $can_sell = null;
+
+    /**
+     * Whether the current user may substitute the instructor of this session, by the same check as the form that
+     * modifies the schedule: the form lets the user in, and accepts a change of this single session on save. A WL
+     * admin needs the `rs.class.period.edit` privilege. A staff member needs a privilege to edit the schedule of
+     * events
+     * (of classes for a class), access to the class, and the privilege to edit the events (classes) of others or
+     * to own
+     * the class. A session that starts in the past also needs the privilege to edit the past schedule, and a
+     * session
+     * that starts in the future the privilege to edit the future schedule.
+     *
+     * Always the same as {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$can_cancel}.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_substitute = null;
 
     /**
      * End of the session, in the local time of the location, MySQL format.
@@ -180,8 +215,10 @@ class TicketListGetResponse
         $this->a_staff = isset($data['a_staff']) ? array_map(static fn ($item) => new TicketListGetResponseStaff((array)$item), (array)$data['a_staff']) : null;
         $this->a_ticket = isset($data['a_ticket']) ? array_map(static fn ($item) => new TicketListGetResponseTicket((array)$item), (array)$data['a_ticket']) : null;
         $this->a_ticket_option = isset($data['a_ticket_option']) ? array_map(static fn ($item) => new TicketListGetResponseTicketOption((array)$item), (array)$data['a_ticket_option']) : null;
+        $this->can_cancel = isset($data['can_cancel']) ? (bool)$data['can_cancel'] : null;
         $this->can_refund = isset($data['can_refund']) ? (bool)$data['can_refund'] : null;
         $this->can_sell = isset($data['can_sell']) ? (bool)$data['can_sell'] : null;
+        $this->can_substitute = isset($data['can_substitute']) ? (bool)$data['can_substitute'] : null;
         $this->dtl_end = isset($data['dtl_end']) ? (string)$data['dtl_end'] : null;
         $this->dtl_start = isset($data['dtl_start']) ? (string)$data['dtl_start'] : null;
         $this->i_attend = isset($data['i_attend']) ? (int)$data['i_attend'] : null;
