@@ -92,7 +92,12 @@ class StoreSettingGetResponse
      * Together with {@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting} the list holds only the taxes
      * to create or to change, and
      * the saved taxes that are not in it are kept; the taxes to remove are in {@link
-     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}.
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}. A
+     * saved tax of such a list may be sent as its key and the fields that have changed: the fields that are not
+     * sent keep
+     * their saved values. The names of the taxes of the list are compared with the names of the saved taxes that
+     * stay,
+     * and those taxes are not validated otherwise.
      *
      * In the result: the saved taxes.
      *

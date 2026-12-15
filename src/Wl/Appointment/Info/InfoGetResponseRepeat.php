@@ -36,6 +36,17 @@ class InfoGetResponseRepeat
     public ?string $dl_end = null;
 
     /**
+     * Planned end date of the series, in location timezone.
+     * For a series that stops at a certain date, this is that date.
+     * For a series that stops after a number of occurrences, this is the date of the last occurrence, computed
+     * from the repeat settings of the series, not from the booked appointments.
+     * Empty for a series that does not stop, or when the date can not be computed.
+     *
+     * @var string|null
+     */
+    public ?string $dl_end_plan = null;
+
+    /**
      * Number of occurrences after that the repeat cycle stops.
      * `0` if the repeat cycle does not stop after a certain number of occurrences.
      *
@@ -75,6 +86,16 @@ class InfoGetResponseRepeat
     public ?bool $is_month = null;
 
     /**
+     * `true` if the series does not stop, is not cancelled by staff, and no longer books new occurrences because
+     * its service is deleted or its staff member is removed.
+     * Always `false` for a series that stops at a certain date or after a number of occurrences, and for a
+     * cancelled series.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_stopped = null;
+
+    /**
      * Current appointment local start time in MySQL time format (`HH:MM:SS`).
      *  <p><b>WARNING!</b></p>
      *  <p>If the session you are starting the reschedule with was previously changed, its time may NOT match
@@ -90,11 +111,13 @@ class InfoGetResponseRepeat
         $this->dl_edit_from = isset($data['dl_edit_from']) ? (string)$data['dl_edit_from'] : null;
         $this->dl_edit_to = isset($data['dl_edit_to']) ? (string)$data['dl_edit_to'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
+        $this->dl_end_plan = isset($data['dl_end_plan']) ? (string)$data['dl_end_plan'] : null;
         $this->i_occurrence = isset($data['i_occurrence']) ? (int)$data['i_occurrence'] : null;
         $this->i_period = isset($data['i_period']) ? (int)$data['i_period'] : null;
         $this->id_end = isset($data['id_end']) ? (int)$data['id_end'] : null;
         $this->id_period = isset($data['id_period']) ? (int)$data['id_period'] : null;
         $this->is_month = isset($data['is_month']) ? (bool)$data['is_month'] : null;
+        $this->is_stopped = isset($data['is_stopped']) ? (bool)$data['is_stopped'] : null;
         $this->s_time = isset($data['s_time']) ? (string)$data['s_time'] : null;
     }
 }

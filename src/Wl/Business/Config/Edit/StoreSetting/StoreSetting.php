@@ -51,9 +51,15 @@ class StoreSetting
      *
      * Saves only the fields that are sent: a field that is not sent keeps the value of the row that is locked for
      * the
-     * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one. The
-     * change is
-     * written to the log of the store settings. Returns the saved settings, as the GET request does.
+     * saving. Nothing is saved if any of the sent fields is invalid. A sent list replaces the saved one, except
+     * the list
+     * of the taxes that is sent as changes ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}): it
+     * holds only the taxes to create
+     * or to change, the keys of the taxes to remove are in {@link
+     * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}, and every other saved
+     * tax is kept. The change is written to the log of the store settings. Returns the saved settings, as the GET
+     * request
+     * does.
      *
      * @return StoreSettingPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
