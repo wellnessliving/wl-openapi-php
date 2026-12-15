@@ -135,8 +135,8 @@ class TaskManagerListGetResponseRow
     public ?string $text_repeat = null;
 
     /**
-     * Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 10 tasks". An
-     * empty string if the task does not repeat or its series never ends.
+     * Text that tells how the series of the task ends, such as "Ends Jun 11, 2027" or "Ends after 4 more tasks"
+     * (the number of the tasks left). An empty string if the task does not repeat or its series never ends.
      *
      * @var string|null
      */

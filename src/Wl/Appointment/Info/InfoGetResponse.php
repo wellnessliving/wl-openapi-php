@@ -75,6 +75,18 @@ class InfoGetResponse
     public ?array $a_uid_staff_list = null;
 
     /**
+     * Preview of the note of the visit of this appointment, as the staff see it when they hover over the
+     * appointment
+     * on the schedule.
+     *
+     * `null` if the visit has no note, and if the current user may not view the appointment as staff (a client who
+     * reads their own appointment). Otherwise:
+     *
+     * @var InfoGetResponseVisitNote|null
+     */
+    public ?InfoGetResponseVisitNote $a_visit_note = null;
+
+    /**
      * Date/time of appointment in location timezone.
      *
      * @var string|null
@@ -361,6 +373,7 @@ class InfoGetResponse
         $this->a_resource = isset($data['a_resource']) ? array_map(static fn ($item) => new InfoGetResponseResource((array)$item), (array)$data['a_resource']) : null;
         $this->a_shop_product_option = isset($data['a_shop_product_option']) ? array_map(static fn ($item) => new InfoGetResponseShopProductOption((array)$item), (array)$data['a_shop_product_option']) : null;
         $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
+        $this->a_visit_note = isset($data['a_visit_note']) ? new InfoGetResponseVisitNote((array)$data['a_visit_note']) : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
         $this->dtu_book = isset($data['dtu_book']) ? (string)$data['dtu_book'] : null;
         $this->dtu_cancel = isset($data['dtu_cancel']) ? (string)$data['dtu_cancel'] : null;

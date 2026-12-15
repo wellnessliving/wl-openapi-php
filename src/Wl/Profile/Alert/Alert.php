@@ -21,7 +21,11 @@ class Alert
      * Retrieves a list of notices to show in user's profile.
      *
      * Returns `a_alert` (system alerts including unconfirmed contracts) and `a_warning` (login notes
-     *  and flags with author and editor information) for the specified user in the given business.
+     * and flags with author and editor information) for the specified user in the given business.
+     *
+     * A staff member of the business who has no access to the profile of the user gets no error: `a_warning` holds
+     * the notes that the privileges of the staff member allow to see, the same notes that the appointment panel of
+     * the backend shows, and `a_alert` is empty. Any other user without access to the profile gets an error.
      *
      * @return AlertGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

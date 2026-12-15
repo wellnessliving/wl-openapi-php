@@ -26,6 +26,22 @@ class PaymentMultipleGetRequest
     public ?string $dtl_date = null;
 
     /**
+     * `true` to also list the early-cancelled appointments, `false` to leave them out.
+     *
+     * An early-cancelled appointment is one whose visit has the status {@link \WlSdk\Wl\Visit\VisitSid} or
+     * {@link \WlSdk\Wl\Visit\VisitSid}. It owes nothing: its `is_pay_need` and `has_unpaid_addon` are `false`, its
+     * `a_addon` has no unpaid add-ons, and it has no purchase options. The flag works only together with
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} set to `true`, and is ignored when it is
+     * `false`. When
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} is `true`, early-cancelled appointments are
+     * not listed, since they owe
+     * nothing.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_cancel = null;
+
+    /**
      * `true` to all appointments are related to the same user, `false` if appointments can be related to different
      * users.
      *
@@ -89,6 +105,7 @@ class PaymentMultipleGetRequest
             [
             'a_appointment' => $this->a_appointment,
             'dtl_date' => $this->dtl_date,
+            'is_cancel' => $this->is_cancel,
             'is_relationship' => $this->is_relationship,
             'is_simple' => $this->is_simple,
             'is_unpaid' => $this->is_unpaid,

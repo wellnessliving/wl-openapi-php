@@ -221,9 +221,32 @@ class ClassList68PostRequest
     /**
      * If `true`, canceled sessions will be returned. If `false`, canceled sessions won't be returned.
      *
+     * Only the canceled sessions that are shown on the schedule are returned, unless
+     * {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is `true`.
+     *
      * @var bool|null
      */
     public ?bool $show_cancel = null;
+
+    /**
+     * If `true` together with {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} and a non-empty {@link
+     * \WlSdk\Wl\Schedule\ClassList\ClassList68},
+     * canceled sessions are returned whether they are shown on the schedule or not: also the sessions canceled
+     * with
+     * the option "Display as canceled on schedule" turned off.
+     * If {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is empty, or {@link
+     * \WlSdk\Wl\Schedule\ClassList\ClassList68} is `false`, this flag has
+     * no effect on the list.
+     *
+     * If `true`, the current user must be signed in and have access to the backend of the business of
+     * {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}, otherwise the request fails with the error
+     * `access-backend`.
+     *
+     * If `false`, the canceled sessions are returned as {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} says.
+     *
+     * @var bool|null
+     */
+    public ?bool $show_cancel_all = null;
 
     /**
      * If `true`, classes will be included in the response. `false` - otherwise.
@@ -292,6 +315,7 @@ class ClassList68PostRequest
             's_staff_uid' => $this->s_staff_uid,
             'show_book_status' => $this->show_book_status,
             'show_cancel' => $this->show_cancel,
+            'show_cancel_all' => $this->show_cancel_all,
             'show_class' => $this->show_class,
             'show_event' => $this->show_event,
             'show_quick_filter' => $this->show_quick_filter,

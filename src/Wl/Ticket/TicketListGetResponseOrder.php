@@ -78,6 +78,18 @@ class TicketListGetResponseOrder
     public ?bool $is_guest = null;
 
     /**
+     * `true` while the refund panel of the purchase lists a line with an amount left to refund: the items with
+     * their taxes, the tip, the penalty fee for a late payment, the card and the ACH surcharge. `false` when
+     * everything is refunded, for a free order, and for an order with no purchase. Returned to every staff member
+     * whatever {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$is_sales_report} is; whether the current user may
+     * refund is
+     * {@link \WlSdk\Wl\Ticket\TicketListGetResponse::$can_refund}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_refundable = null;
+
+    /**
      * Number of the order: key of the purchase the tickets were bought with. Key of the purchase.
      *
      * @var string|null
@@ -118,7 +130,9 @@ class TicketListGetResponseOrder
     public ?string $m_subtotal = null;
 
     /**
-     * Surcharge taken for the purchase of the order. `0` if there is none. Decimal string.
+     * Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the surcharge
+     * taken at the sale, and a refund of the surcharge does not change it: whether it is left to refund is told by
+     * `is_refundable`.
      *
      * @var string|null
      */
@@ -233,6 +247,7 @@ class TicketListGetResponseOrder
         $this->id_contract_status = isset($data['id_contract_status']) ? (int)$data['id_contract_status'] : null;
         $this->is_email = isset($data['is_email']) ? (bool)$data['is_email'] : null;
         $this->is_guest = isset($data['is_guest']) ? (bool)$data['is_guest'] : null;
+        $this->is_refundable = isset($data['is_refundable']) ? (bool)$data['is_refundable'] : null;
         $this->k_purchase = isset($data['k_purchase']) ? (string)$data['k_purchase'] : null;
         $this->m_discount = isset($data['m_discount']) ? (string)$data['m_discount'] : null;
         $this->m_refund = isset($data['m_refund']) ? (string)$data['m_refund'] : null;

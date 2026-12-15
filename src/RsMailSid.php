@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 236.
+ * Last used ID: 238.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -265,6 +265,10 @@ namespace WlSdk;
  *   It is sent only when this staff is a substitution.
  * - 161 (`CLASSES_VIDEO_PUBLISH`): Sent to the client after a video uploaded to an attendance list is published.
  * - 221 (`CLIENT_BIRTHDAY`): Automated marketing email sent on the client's birthday.
+ * - 238 (`CLIENT_MADE_REFERRAL`): Sent to a client who referred another client (used in automations: the trigger
+ * "Client made a referral").
+ * - 237 (`CLIENT_REFERRED`): Sent to a client who was referred by another client (used in automations: the trigger
+ * "Client was referred").
  * - 98 (`CONTRACT_COPY`): Send a copy of contract.
  * - 84 (`COUPON_PURCHASE`): Sent after purchase of coupon.
  * - 129 (`EVENT_BOOK_SESSION_CLIENT`): Enrollment Session(s) Booking Confirmation.
@@ -480,7 +484,7 @@ namespace WlSdk;
  *   Sent to the client after they purchase an introductory offer.
  *
  *   Whether delay sending email after purchasing is set to 0 the introductory email will be delayed 5 - 10 minutes
- *    to allow for client group recalculation to occur .
+ *   to allow for client group recalculation to occur .
  * - 108 (`PURCHASE_REFUND`): Send refund receipt.
  * - 172 (`QUIZ_FORM_SUBMITTION`): Quiz form submission - Client.
  *
@@ -839,6 +843,12 @@ class RsMailSid
 
     /** Automated marketing email sent on the client's birthday. */
     public const CLIENT_BIRTHDAY = 221;
+
+    /** Sent to a client who referred another client (used in automations: the trigger "Client made a referral"). */
+    public const CLIENT_MADE_REFERRAL = 238;
+
+    /** Sent to a client who was referred by another client (used in automations: the trigger "Client was referred"). */
+    public const CLIENT_REFERRED = 237;
 
     /** Send a copy of contract. */
     public const CONTRACT_COPY = 98;

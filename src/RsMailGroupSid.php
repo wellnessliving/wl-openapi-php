@@ -5,7 +5,7 @@ namespace WlSdk;
 /**
  * Manages mails groups.
  *
- * Last used ID: 48.
+ * Last used ID: 49.
  *
  * Values:
  * - 45 (`ABANDONED_CHECKOUT`): Abandoned checkout automation mails.
@@ -49,6 +49,9 @@ namespace WlSdk;
  * - 15 (`PROFILE_NOTIFICATION`): Other notifications for client
  * - 19 (`PURCHASE_CAMPAIGN`): Purchase campaign group.
  * - 29 (`PURCHASES_STAFF`): Purchases for staff.
+ * - 49 (`REFERRAL`): The mails of the automations started by the triggers "Client was referred" and "Client made a
+ * referral"
+ *   ({@link \WlSdk\Wl\Marketing\Automation\TriggerSid}, {@link \WlSdk\Wl\Marketing\Automation\TriggerSid}).
  * - 16 (`REGISTRATION`): Group of mails that been used in registration
  * - 17 (`RETENTION`): Retention mails.
  * - 43 (`REVIEW_CLIENT`): Client review group.
@@ -174,6 +177,9 @@ class RsMailGroupSid
 
     /** Purchases for staff. */
     public const PURCHASES_STAFF = 29;
+
+    /** The mails of the automations started by the triggers "Client was referred" and "Client made a referral" */
+    public const REFERRAL = 49;
 
     /** Group of mails that been used in registration */
     public const REGISTRATION = 16;

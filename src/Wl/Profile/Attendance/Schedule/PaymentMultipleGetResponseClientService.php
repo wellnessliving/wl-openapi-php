@@ -35,14 +35,16 @@ class PaymentMultipleGetResponseClientService
     public ?array $a_uid_staff_list = null;
 
     /**
-     * `true` if appointment has unpaid add-ons, otherwise `false`.
+     * `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled
+     * appointment.
      *
      * @var bool|null
      */
     public ?bool $has_unpaid_addon = null;
 
     /**
-     * `true` if the appointment is not free and not paid, otherwise `false`.
+     * `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an
+     * early-cancelled appointment.
      *
      * @var bool|null
      */

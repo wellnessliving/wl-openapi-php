@@ -42,7 +42,9 @@ class BusinessPolicyGetResponse
      * The keys of the purchase options as the business policy stores them, so a purchase option removed since may
      * be
      * listed. A purchase of a client that is based on another purchase option is matched by the key of that base
-     * purchase option.
+     * purchase option. A late cancellation that is waived because the client was promoted from the wait list
+     * always
+     * returns the visit, whatever this list holds.
      *
      * @var string[]|null
      */
@@ -79,7 +81,9 @@ class BusinessPolicyGetResponse
      * Whether a visit is returned to the purchase option of the client on a late cancellation, the setting "Return
      * visit on late cancel". `false` if the visit stays used.
      *
-     * The visit is returned only for the purchase options of `a_return_penalty`.
+     * The visit is returned only for the purchase options of `a_return_penalty`, except a late cancellation that
+     * is
+     * waived because the client was promoted from the wait list: it always returns the visit.
      *
      * @var bool|null
      */
