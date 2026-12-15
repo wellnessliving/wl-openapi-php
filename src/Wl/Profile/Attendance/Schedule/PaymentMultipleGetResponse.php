@@ -25,7 +25,15 @@ class PaymentMultipleGetResponse
     public ?PaymentMultipleGetResponseStaffList $a_staff_list = null;
 
     /**
-     * Total number of unpaid appointments.
+     * Total number of the listed appointments.
+     *
+     * It is the number of the rows of `a_service` of all the clients. With {@link
+     * \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} set
+     * to `true` they are the unpaid appointments only. With {@link
+     * \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} and
+     * {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} set to `true` and {@link
+     * \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple} set to `false`
+     * the early-cancelled appointments are counted too, although they owe nothing.
      *
      * @var int|null
      */

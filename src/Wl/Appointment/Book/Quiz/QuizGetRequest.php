@@ -57,6 +57,10 @@ class QuizGetRequest
     /**
      * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
      *
+     * A bundle that asks its own forms (Bundle::formBundleIs()) gives them in place of the forms of the
+     * service, and marks them as a repeat for every service of the bundle but the first (`is_repeat` of
+     * {@link \WlSdk\Wl\Appointment\Book\Quiz\QuizGetResponse::$a_quiz}).
+     *
      * @var string|null
      */
     public ?string $k_service_bundle = null;
