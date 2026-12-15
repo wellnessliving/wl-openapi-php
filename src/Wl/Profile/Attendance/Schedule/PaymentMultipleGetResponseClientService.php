@@ -42,7 +42,8 @@ class PaymentMultipleGetResponseClientService
     public ?bool $is_pay_need = null;
 
     /**
-     * `true` if the payment is required, otherwise `false`.
+     * `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appointment,
+     * even when it is the one passed in {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
      *
      * @var bool|null
      */
