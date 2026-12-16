@@ -230,6 +230,11 @@ namespace WlSdk\Thoth\WlPay;
  * - 43 (`CARD_NX`): Chosen payment card does not exist.
  * - 44 (`CARD_SELECT`): User has chosen payment card but he had no such rights.
  * - 190 (`CARD_UNSUPPORTED`): Card unsupported.
+ * - 10 (`CHALLENGE_REQUIRED`): The bank has declined the payment and asks for a challenge of 3-D Secure.
+ *
+ *   The payment was started by the payer, and the issuer of the card wants the payer to confirm it (a soft decline of
+ *   Strong Customer Authentication). No money was taken. The payment may be made once again, and the payer
+ *   authentication of that attempt has to request a challenge.
  * - 99 (`COMMENT_LONG`): Comment for payment method too long.
  *
  *   The maximum length of comment string is `1024` characters.
@@ -354,6 +359,12 @@ namespace WlSdk\Thoth\WlPay;
  *
  *   Payer authentication is performed, for example, as a part of 3D Secure protocol.
  *   This error may mean, for example, that SMS code that user has entered is invalid.
+ * - 11 (`PAYMENT_NOT_STOPPED`): The payment of a pre-authorized debit that waits for the bank was not stopped.
+ *
+ *   Staff voided or refunded a pending Stripe EFT payment and Stripe refused both the cancel of the payment and the
+ *   refund, so the debit may still go through. The transaction stays in its waiting status. The text of the code for
+ *   staff and for a client is a translatable message of this code, entered in the translation admin. Both texts were
+ *   approved by Product on 2026-12-08 (SAL-1434).
  * - 174 (`PAYMENT_UPDATE_LOCK`): There is other process currently running to update payment. Failed to wait until it
  * ends.
  * - 107 (`PHONE_EMPTY`): Phone number is not specified on user account.
@@ -885,6 +896,9 @@ class PayExceptionSid
     /** Card unsupported. */
     public const CARD_UNSUPPORTED = 190;
 
+    /** The bank has declined the payment and asks for a challenge of 3-D Secure. */
+    public const CHALLENGE_REQUIRED = 10;
+
     /** Comment for payment method too long. */
     public const COMMENT_LONG = 99;
 
@@ -1106,6 +1120,9 @@ class PayExceptionSid
 
     /** Error during authentication of the payer. */
     public const PAYER_AUTHENTICATION = 167;
+
+    /** The payment of a pre-authorized debit that waits for the bank was not stopped. */
+    public const PAYMENT_NOT_STOPPED = 11;
 
     /** There is other process currently running to update payment. Failed to wait until it ends. */
     public const PAYMENT_UPDATE_LOCK = 174;

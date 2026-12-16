@@ -47,9 +47,15 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
  * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
  * report (item view).
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 799 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReport`): "All Transactions" report.
  *
  *   This is a placeholder for now.
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
  * - 900 (`Thoth\Report\SalesReport\Product\ProductCostItemReport`): "Cost of Goods Sold" report.
  * - 1450 (`Wl\Login\Franchise\Status\StatusListReport`): Franchise client status report.
@@ -117,7 +123,8 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * `\Wl\Purchase\PurchaseItemInfo::$a_tax` for a
  *   billed client (same mechanism as
  *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own per-tax
- *   columns), or from `_clientExpectedGet()`'s own re-priced `a_tax_by_name` for a `PENDING`/`FAIL` client - see
+ *   columns), or from {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own re-priced
+ * `a_tax_by_name` for a `PENDING`/`FAIL` client - see
  *   SAL-1195.
  * - 2316 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReport`): "Bulk Charges" report. Summary of
  * Bulk Billing batches created from the Clients tab.

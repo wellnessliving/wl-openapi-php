@@ -21,7 +21,7 @@ class StripeComPayInit
      * Initializes a `Stripe` payment.
      *
      * Starts a payment transaction and creates a not-captured Payment Intent at `stripe.com`, returning
-     *  its status and client secret to continue the payment flow on the frontend.
+     * its status and client secret to continue the payment flow on the frontend.
      *
      * @return StripeComPayInitPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
