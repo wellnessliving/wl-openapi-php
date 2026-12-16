@@ -21,7 +21,7 @@ class PaymentIntentUpdate
      * Updates a `Stripe` Payment Intent.
      *
      * Adjusts the amount and surcharge of the Payment Intent created for the Stripe Payment Element
-     *  form when the cart contents change, keeping the underlying payment transaction in sync.
+     * form when the cart contents change, keeping the underlying payment transaction in sync.
      *
      * @return PaymentIntentUpdatePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

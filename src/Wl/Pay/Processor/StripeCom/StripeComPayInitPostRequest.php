@@ -19,7 +19,7 @@ class StripeComPayInitPostRequest
     /**
      * Items of the sale for the Checkout Session. Every element:
      *
-     * The total of the items must equal {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}.
+     * The total of the items must equal the payment amount, `m_amount`.
      * Empty to send one item for the whole amount. Used only if the payment runs on a Checkout Session.
      *
      * @var array[]|null
@@ -83,7 +83,7 @@ class StripeComPayInitPostRequest
      * Element is used ({@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}) and the environment allows
      * it. The answer
      * tells which one was created:
-     * {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}.
+     * `$s_checkout_session`.
      *
      * @var bool|null
      */
@@ -121,6 +121,16 @@ class StripeComPayInitPostRequest
      * @var string|null
      */
     public ?string $k_business_merchant = null;
+
+    /**
+     * Key of the saved bank account of the payer to pay with a pre-authorized debit.
+     *
+     * `null` if the payer enters a new bank account in the modal of Stripe. Used only if the payment method is
+     * {@link \WlSdk\RsPayMethodSid}. The payer confirms the mandate in the modal of Stripe for every payment.
+     *
+     * @var string|null
+     */
+    public ?string $k_pay_bank = null;
 
     /**
      * Key of a custom payment method.
@@ -183,6 +193,7 @@ class StripeComPayInitPostRequest
             'is_stripe_elements' => $this->is_stripe_elements,
             'k_business' => $this->k_business,
             'k_business_merchant' => $this->k_business_merchant,
+            'k_pay_bank' => $this->k_pay_bank,
             'k_pay_method' => $this->k_pay_method,
             'm_amount' => $this->m_amount,
             'm_surcharge' => $this->m_surcharge,

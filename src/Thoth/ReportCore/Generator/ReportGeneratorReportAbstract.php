@@ -36,8 +36,14 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 799 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReport`): "All Transactions" report.
  *
  *   This is a placeholder for now.
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
  * report (item view).
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
  * - 1255 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReport`): Report about user's transactions.
  * - 1321 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReport`): Report about client's
@@ -127,7 +133,8 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * `\Wl\Purchase\PurchaseItemInfo::$a_tax` for a
  *   billed client (same mechanism as
  *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own per-tax
- *   columns), or from `_clientExpectedGet()`'s own re-priced `a_tax_by_name` for a `PENDING`/`FAIL` client - see
+ *   columns), or from {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own re-priced
+ * `a_tax_by_name` for a `PENDING`/`FAIL` client - see
  *   SAL-1195.
  * - 1572 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReport`): "Cash Reconciliation Summary" report.
  *   This report is only accessible as a part of "Sales and Attendance Summary" report.
