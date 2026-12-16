@@ -96,13 +96,14 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 2645 (`Wl\Appointment\Repeat\Report\RepeatReport`): The report "Recurring Appointments": every recurring series of
  * the business with its next session and its end.
  *
- *   The rows are built by the class `SeriesList`: the series that are not cancelled and have a session in the range of
+ *   The rows are built by the class SeriesList: the series that are not cancelled and have a session in the range of
  * the
  *   report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series,
  * is
  *   decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`.
  *
- *   The page of the report is the class `RepeatReportController`, its SPA is `RepeatReportSpa.js`.
+ *   The page of the report is the class {@link \WlSdk\Wl\Report\View\ReportViewControllerSingleAbstract}, its SPA is
+ * `RepeatReportSpa.js`.
  * - 2193 (`Wl\Sms\History\Report\SmsHistoryReport`): "SMS History" report.
  * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
  * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.

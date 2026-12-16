@@ -27,6 +27,21 @@ class StripeComPayInitPostRequest
     public ?array $a_line_item = null;
 
     /**
+     * Version of the text of the mandate that the client accepted on the payment form, for a bank payment in US
+     * dollars.
+     *
+     * The form shows the mandate of the US bank debit with a checkbox and posts the version of the text that it
+     * showed,
+     * only when the client checked it. A bank payment in US dollars is started only with the current version,
+     * which is
+     * saved in the metadata of the Payment Intent (`i_mandate_version`), and so in the log of the transaction too.
+     * `null` for every other payment.
+     *
+     * @var int|null
+     */
+    public ?int $i_mandate_version = null;
+
+    /**
      * ID of the currency.
      *
      * One of {@link \WlSdk\Core\Locale\CurrencySid} constants.
@@ -127,6 +142,7 @@ class StripeComPayInitPostRequest
      *
      * `null` if the payer enters a new bank account in the modal of Stripe. Used only if the payment method is
      * {@link \WlSdk\RsPayMethodSid}. The payer confirms the mandate in the modal of Stripe for every payment.
+     * A bank payment in US dollars refuses it: a bank account in the United States is never saved.
      *
      * @var string|null
      */
@@ -184,6 +200,7 @@ class StripeComPayInitPostRequest
             [
             'a_card' => $this->a_card,
             'a_line_item' => $this->a_line_item,
+            'i_mandate_version' => $this->i_mandate_version,
             'id_currency' => $this->id_currency,
             'id_pay_actor' => $this->id_pay_actor,
             'id_pay_method' => $this->id_pay_method,

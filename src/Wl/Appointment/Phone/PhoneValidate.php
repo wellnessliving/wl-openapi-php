@@ -24,7 +24,10 @@ class PhoneValidate
      * `a_provider` of {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple}: the code `phone-invalid`, the
      * field `text_phone` and the
      * same message. `put()` accepts a number by the same rule as well, and refuses it with another
-     * message. An empty number is refused too. Nothing is saved.
+     * message. An empty number is refused too.
+     * The number is also checked by Twilio Lookup, exactly as the booking checks it, and is refused with the
+     * message of
+     * the reason that Twilio gives; it is accepted when Twilio does not answer. Nothing is saved.
      * The number may be checked by a user with the {@link \WlSdk\Wl\Privilege\PrivilegeSid} privilege for the
      * client, as
      * the default number of a future booking is read by `get()`: the client, a relative who manages

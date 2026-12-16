@@ -44,10 +44,12 @@ class PhoneGetResponse
     public ?int $i_forward_different = null;
 
     /**
-     * `true` if the visit is in a recurring series that has no end.
+     * `true` if the visit is in a recurring series that has no end and still adds sessions.
      *
      * Then the change of the number for this and all following sessions also reaches the sessions that the series
-     * adds later. `false` for a walk-in visit, or if the current user may not change the number now.
+     * adds later. `false` for a walk-in visit, for a series that has no end but is cancelled (it adds no
+     * sessions),
+     * or if the current user may not change the number now.
      *
      * @var bool|null
      */

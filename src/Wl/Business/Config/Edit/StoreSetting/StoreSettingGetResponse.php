@@ -95,9 +95,11 @@ class StoreSettingGetResponse
      * \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSetting}. A
      * saved tax of such a list may be sent as its key and the fields that have changed: the fields that are not
      * sent keep
-     * their saved values. The names of the taxes of the list are compared with the names of the saved taxes that
-     * stay,
-     * and those taxes are not validated otherwise.
+     * their saved values, with the groups `f_value` with `id_tax` and `a_location` with `is_location_all` taken as
+     * one
+     * field (a group of which one field is sent has the other as sent, empty if not). The names of the taxes of
+     * the list
+     * are compared with the names of the saved taxes that stay, and those taxes are not validated otherwise.
      *
      * In the result: the saved taxes.
      *
