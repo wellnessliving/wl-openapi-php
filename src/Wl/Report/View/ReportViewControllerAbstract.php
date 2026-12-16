@@ -176,8 +176,6 @@ namespace WlSdk\Wl\Report\View;
  * Table representation.
  * - 2658 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReportController`): Controller of the report "Dates not booked"
  * of the page "Dates not booked".
- * - 2660 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReportController`): Controller of the report "Series that stopped
- * booking" of the page "Dates not booked".
  * - 1457 (`Wl\Visit\Location\Cross\Detail\VisitLocationCrossDetailReportController`): "Cross-Location Visit Details"
  * report controller. Table representation.
  * - 1482 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReportController`): "Cross-Location Visit
@@ -501,9 +499,6 @@ class ReportViewControllerAbstract
 
     /** Controller of the report "Dates not booked" of the page "Dates not booked". */
     public const SkipDateReportController = 2658;
-
-    /** Controller of the report "Series that stopped booking" of the page "Dates not booked". */
-    public const SkipStopReportController = 2660;
 
     /** "Cross-Location Visit Details" report controller. Table representation. */
     public const VisitLocationCrossDetailReportController = 1457;

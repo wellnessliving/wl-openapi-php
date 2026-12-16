@@ -96,14 +96,14 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 2645 (`Wl\Appointment\Repeat\Report\RepeatReport`): The report "Recurring Appointments": every recurring series of
  * the business with its next session and its end.
  *
- *   The rows are built by the class SeriesList: the series that are not cancelled and have a session in the range of
+ *   The rows are built by the class `SeriesList`: the series that are not cancelled and have a session in the range of
  * the
  *   report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series,
  * is
- *   decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`.
+ *   decision 7 of `namespace.Wl/Appointment/Repeat/doc/recurring-report-design.md`; the overview of the report is
+ *   `namespace.Wl/Appointment/Repeat/doc/recurring-report-intro.md`.
  *
- *   The page of the report is the class {@link \WlSdk\Wl\Report\View\ReportViewControllerSingleAbstract}, its SPA is
- * `RepeatReportSpa.js`.
+ *   The page of the report is the class `RepeatReportController`, its SPA is `RepeatReportSpa.js`.
  * - 2193 (`Wl\Sms\History\Report\SmsHistoryReport`): "SMS History" report.
  * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
  * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.
@@ -201,9 +201,7 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * details filter limiter.
  * - 1727 (`Wl\Shop\Product\Inventory\Report\InventoryReport`): "Inventory On Hand" report.
  * - 2657 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReport`): Report of the page "Dates not booked": the dates that
- * were not booked.
- * - 2659 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReport`): Report of the page "Dates not booked": the series that
- * stopped booking.
+ * were not booked and the series that stopped booking, in one list.
  * - 1456 (`Wl\Visit\Location\Cross\Detail\VisitLocationCrossDetailReport`): "Cross-Location Visit Details" report.
  * - 1480 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReport`): "Cross-Location Visit Summary"
  * report.
@@ -473,11 +471,8 @@ class ReportGeneratorReportAbstract
     /** "Inventory On Hand" report. */
     public const InventoryReport = 1727;
 
-    /** Report of the page "Dates not booked": the dates that were not booked. */
+    /** Report of the page "Dates not booked": the dates that were not booked and the series that stopped booking, in one list. */
     public const SkipDateReport = 2657;
-
-    /** Report of the page "Dates not booked": the series that stopped booking. */
-    public const SkipStopReport = 2659;
 
     /** "Cross-Location Visit Details" report. */
     public const VisitLocationCrossDetailReport = 1456;

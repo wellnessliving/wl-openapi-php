@@ -26,7 +26,7 @@ class Delete
      * and the reasons for every user in
      * {@link \WlSdk\Wl\Profile\Setting\Delete\DeleteGetResponse::$a_error_info}. When a client checks their own
      * account and it cannot be deleted, the request
-     * fails with the reason in {@link \WlSdk\Wl\Profile\Setting\Delete\Delete}.
+     * fails with the reason in {@link \WlSdk\Wl\Profile\Setting\Delete\DeleteGetResponse::$text_reason}.
      *
      * @return DeleteGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

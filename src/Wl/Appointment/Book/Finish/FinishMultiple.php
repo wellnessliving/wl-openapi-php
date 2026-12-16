@@ -27,8 +27,9 @@ class FinishMultiple
      * details in {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} when no UID is provided.
      * When the phone number of an entry is refused with the `phone-invalid` error, by the check of its format or
      * by
-     * the check of Twilio Lookup, {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} gives the position of
-     * that entry with
+     * the check of Twilio Lookup, {@link
+     * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$i_provider_error} gives the position of that
+     * entry with
      * the error.
      *
      * @return FinishMultiplePostResponse
