@@ -26,7 +26,8 @@ class FinishMultiple
      * booking confirmation notifications. A new client account can be created by supplying user
      * details in {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} when no UID is provided.
      * When the phone number of an entry is refused with the `phone-invalid` error,
-     * {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} gives the position of that entry with the error.
+     * {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$i_provider_error} gives the position
+     * of that entry with the error.
      *
      * @return FinishMultiplePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

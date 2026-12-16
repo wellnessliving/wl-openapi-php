@@ -66,9 +66,17 @@ class TicketScanPostResponse
     public ?bool $is_paid = null;
 
     /**
+     * Key of the class period the session being checked in belongs to.
+     *
+     * @var string|null
+     */
+    public ?string $k_class_period = null;
+
+    /**
      * Key of the class period the session of the ticket belongs to.
      *
-     * Differs from {@link \WlSdk\Wl\Ticket\TicketScan} only when the ticket is for another session.
+     * Differs from {@link \WlSdk\Wl\Ticket\TicketScanPostResponse::$k_class_period} only when the ticket is for
+     * another session.
      *
      * @var string|null
      */
@@ -113,6 +121,7 @@ class TicketScanPostResponse
         $this->i_attend = isset($data['i_attend']) ? (int)$data['i_attend'] : null;
         $this->i_sold = isset($data['i_sold']) ? (int)$data['i_sold'] : null;
         $this->is_paid = isset($data['is_paid']) ? (bool)$data['is_paid'] : null;
+        $this->k_class_period = isset($data['k_class_period']) ? (string)$data['k_class_period'] : null;
         $this->k_class_period_ticket = isset($data['k_class_period_ticket']) ? (string)$data['k_class_period_ticket'] : null;
         $this->k_ticket_item = isset($data['k_ticket_item']) ? (string)$data['k_ticket_item'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
