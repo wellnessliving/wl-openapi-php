@@ -21,8 +21,8 @@ class ZoomMeetingEnd
      * Ends a virtual meeting.
      *
      * Validates the business and, for requests made over http, checks that the current user has
-     *  access to it. Requires a meeting id, then delegates to the provider-specific `meetingEnd()`
-     *  implementation for the cleanup that actually ends the meeting.
+     * access to it. Requires a meeting id, then delegates to the provider-specific `meetingEnd()`
+     * implementation for the cleanup that actually ends the meeting.
      *
      * @return ZoomMeetingEndPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

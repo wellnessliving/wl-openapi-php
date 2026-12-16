@@ -110,6 +110,8 @@ namespace WlSdk\Wl\Report\View;
  * the Next-Gen Dashboard.
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1698 (`Wl\Mail\History\Report\MailHistoryReportController`): "Email History" report controller.
+ * - 2668 (`Wl\Business\Account\History\BillingHistoryReportController`): Controller of the page "Billing History"
+ * (WL-97155): the list of the bills of WellnessLiving of the business.
  * - 1665 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReportController`): Controller for "Tips Earned Summary".
  * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Membership Details by Location" report
  * of a franchisor on the Next-Gen Dashboard.
@@ -396,6 +398,9 @@ class ReportViewControllerAbstract
 
     /** "Email History" report controller. */
     public const MailHistoryReportController = 1698;
+
+    /** Controller of the page "Billing History" (WL-97155): the list of the bills of WellnessLiving of the business. */
+    public const BillingHistoryReportController = 2668;
 
     /** Controller for "Tips Earned Summary". */
     public const PurchaseTipSumReportController = 1665;

@@ -21,9 +21,9 @@ class MeetingList
      * Returns the list of currently active virtual meetings.
      *
      * Loads the Zoom users configured for the business and matches them against in-progress
-     *  appointment or class virtual sessions, returning staff, client, and timing details for
-     *  each active meeting. Also reports the business's FitLIVE subscription status, licensed
-     *  seat count, and whether additional licenses can be purchased.
+     * appointment or class virtual sessions, returning staff, client, and timing details for
+     * each active meeting. Also reports the business's FitLIVE subscription status, licensed
+     * seat count, and whether additional licenses can be purchased.
      *
      * @return MeetingListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

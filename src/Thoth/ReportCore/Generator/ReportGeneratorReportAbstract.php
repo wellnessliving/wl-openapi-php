@@ -71,6 +71,14 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * is not changed and stays in the list of
  *   reports beside this one, and the access to each of them is set by the role separately.
  * - 1697 (`Wl\Mail\History\Report\MailHistoryReport`): "Email History" report.
+ * - 2667 (`Wl\Business\Account\History\BillingHistoryReport`): Report of Billing History: the bills of WellnessLiving
+ * that a business was charged (WL-97155).
+ *
+ *   It replaces the Payment History report. A row is one bill, read with InvoiceBill::load() as the invoice of the
+ *   bill reads it, so the list and the invoice never disagree. The report works in the backend of the business alone:
+ * the
+ *   bills are the business's own (decision 9 of
+ * `namespace.Wl/Business/Account/doc/billing-invoice-and-history-design.md`).
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
  * limiter.
  * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
@@ -348,6 +356,9 @@ class ReportGeneratorReportAbstract
 
     /** "Email History" report. */
     public const MailHistoryReport = 1697;
+
+    /** Report of Billing History: the bills of WellnessLiving that a business was charged (WL-97155). */
+    public const BillingHistoryReport = 2667;
 
     /** Supporting report which used for purchase tip filter limiter. */
     public const Tip_FilterLimiter_FilterLimiterReport = 1684;
