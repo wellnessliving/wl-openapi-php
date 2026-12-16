@@ -28,10 +28,9 @@ class PhoneValidate
      * The number is also checked by Twilio Lookup, exactly as the booking checks it, and is refused with the
      * message of
      * the reason that Twilio gives; it is accepted when Twilio does not answer. Nothing is saved.
-     * The number may be checked by a user with the {@link \WlSdk\Wl\Privilege\PrivilegeSid} privilege for the
-     * client, as
-     * the default number of a future booking is read by `get()`: the client, a relative who manages
-     * the client, and staff of the business.
+     * The number is checked for the current user, who must have the {@link \WlSdk\Wl\Privilege\PrivilegeSid}
+     * privilege
+     * for themselves in the business.
      *
      * @return PhoneValidateGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
