@@ -24,20 +24,12 @@ class PhoneValidateGetRequest
      */
     public ?string $text_phone = null;
 
-    /**
-     * Key of the client of the future booking.
-     *
-     * @var string|null
-     */
-    public ?string $uid = null;
-
     public function params(): array
     {
         return array_filter(
             [
             'k_business' => $this->k_business,
             'text_phone' => $this->text_phone,
-            'uid' => $this->uid,
             ],
             static fn ($v) => $v !== null
         );

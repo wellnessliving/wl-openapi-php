@@ -25,10 +25,9 @@ class PhoneValidate
      * field `text_phone` and the
      * same message. `put()` accepts a number by the same rule as well, and refuses it with another
      * message. An empty number is refused too. Nothing is saved.
-     * The number may be checked by a user with the {@link \WlSdk\Wl\Privilege\PrivilegeSid} privilege for the
-     * client, as
-     * the default number of a future booking is read by `get()`: the client, a relative who manages
-     * the client, and staff of the business.
+     * The number is checked for the current user, who must have the {@link \WlSdk\Wl\Privilege\PrivilegeSid}
+     * privilege
+     * for themselves in the business.
      *
      * @return PhoneValidateGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
