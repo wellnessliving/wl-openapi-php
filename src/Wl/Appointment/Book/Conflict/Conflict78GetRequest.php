@@ -141,8 +141,7 @@ class Conflict78GetRequest
     /**
      * A session of a recurring series to extend. Empty for a booking that does not extend a series.
      *
-     * Given, the request checks the new sessions of the series as the booking with ExtendModel::create() makes
-     * them.
+     * Given, the request checks the new sessions of the series as the booking with  makes them.
      *
      * @var string|null
      */

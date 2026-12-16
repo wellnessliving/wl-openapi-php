@@ -53,6 +53,24 @@ class HolidayEditGetResponse
     public ?array $a_inform_client = null;
 
     /**
+     * The locations that the closed day closes, a list of keys. Taken into account only when
+     * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$is_business_scale} is `false`. Each location is
+     * closed on the dates of the closed day in
+     * its own time zone.
+     *
+     * `get()` returns the stored list, and an empty list for a closed day of the whole business
+     * and for a new closed day. For `post()` a list that is not empty replaces the stored
+     * locations and makes the closed day one of the listed locations; `null` or an empty list means that the
+     * locations
+     * are not sent, see {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$is_business_scale}. Must not be
+     * sent together with
+     * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$k_location}.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_location = null;
+
+    /**
      * The services that the closed day cancels, a list of keys. Taken into account only when
      * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$is_all_service} is `false`.
      *
@@ -66,9 +84,9 @@ class HolidayEditGetResponse
     public ?array $a_service = null;
 
     /**
-     * The last date of the closed day, in the time zone of its location or, for the whole business, of the
-     * business.
-     * For example `2026-12-31`.
+     * The last date of the closed day, in the time zone of each of its locations or, for the whole business, of
+     * the
+     * business. For example `2026-12-31`.
      *
      * `get()` returns today for a new closed day. Required to create a closed day. `null` keeps
      * the stored date of an edited closed day.
@@ -78,7 +96,8 @@ class HolidayEditGetResponse
     public ?string $dl_end = null;
 
     /**
-     * The first date of the closed day, in the time zone of its location or, for the whole business, of the
+     * The first date of the closed day, in the time zone of each of its locations or, for the whole business, of
+     * the
      * business. For example `2026-12-24`.
      *
      * `get()` returns today for a new closed day. Required to create a closed day. `null` keeps
@@ -156,17 +175,17 @@ class HolidayEditGetResponse
     public ?bool $is_all_service = null;
 
     /**
-     * Whether the closed day closes the whole business, all of its locations.
+     * Whether the closed day closes the whole business: all of its locations, the ones added later included.
      *
-     * `true` closes the whole business: {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$k_location} must
-     * not be sent then. `false` closes one
-     * location: the sent {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$k_location}, or the stored
-     * location of an edited closed day.
+     * `true` closes the whole business: {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$a_location} and
+     * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$k_location}
+     * must not be sent then. `false` closes the selected locations: the sent ones, or the stored locations of an
+     * edited closed day.
      *
      * For `post()`, `null` keeps the scale of an edited closed day, and closes the whole
-     * business by a new closed day unless {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$k_location} is
-     * sent. Only the staff that may manage
-     * all the locations may close a whole business that has several locations.
+     * business by a new closed day unless locations are sent. Only the staff that may manage all the locations may
+     * close a whole business that has several locations, and only the staff with the access to every selected
+     * location may close the selected locations.
      *
      * @var bool|null
      */
@@ -203,11 +222,15 @@ class HolidayEditGetResponse
     public ?bool $is_inform_sms = null;
 
     /**
-     * The key of the location that the closed day closes.
+     * The key of the one location that the closed day closes.
      *
-     * `get()` returns `null` for a closed day of the whole business. For
-     * `post()`, `null` or an empty string means that the location is not sent; see
-     * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$is_business_scale}.
+     * `get()` returns the location of a closed day of exactly one location, and `null` for a
+     * closed day of the whole business or of several locations. For `post()` a sent location is
+     * the same as {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$a_location} of that one location; `null`
+     * or an empty string means that the
+     * location is not sent, see {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$is_business_scale}. Must
+     * not be sent together with
+     * {@link \WlSdk\Wl\Holiday\Edit\HolidayEditGetResponse::$a_location}.
      *
      * @var string|null
      */
@@ -309,6 +332,7 @@ class HolidayEditGetResponse
         $this->a_class = isset($data['a_class']) ? (array)$data['a_class'] : null;
         $this->a_event = isset($data['a_event']) ? (array)$data['a_event'] : null;
         $this->a_inform_client = isset($data['a_inform_client']) ? (array)$data['a_inform_client'] : null;
+        $this->a_location = isset($data['a_location']) ? (array)$data['a_location'] : null;
         $this->a_service = isset($data['a_service']) ? (array)$data['a_service'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;

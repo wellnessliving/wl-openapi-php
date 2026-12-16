@@ -15,10 +15,10 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1043 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPage`): "Sales Summary By Location"
  * franchisee report page.
  * - 2656 (`Wl\Appointment\Repeat\Skip\Report\SkipReportPage`): The page "Dates not booked": the dates of recurring
- * series that were not booked and the series that stopped booking, in
- *   one report.
+ * series that were not booked and the series that stopped booking.
  *
- *   The page stands inside the report "Recurring Appointments" (`Wl\Appointment\Repeat\Report\RepeatReport`).
+ *   The page stands inside the report "Recurring Appointments" ({@link
+ * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}).
  * - 1562 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\SummaryReportPage`): "Batch Reconciliation Summary"
  * report page.
  * - 1035 (`Thoth\Report\SalesReport\Franchise\Location\Detail\PurchaseFranchiseLocationReportPage`): "Sales Details by
@@ -40,7 +40,7 @@ class ReportPageAbstract
     /** "Sales Summary By Location" franchisee report page. */
     public const PurchaseLocationSummaryReportPage = 1043;
 
-    /** The page "Dates not booked": the dates of recurring series that were not booked and the series that stopped booking, in */
+    /** The page "Dates not booked": the dates of recurring series that were not booked and the series that stopped booking. */
     public const SkipReportPage = 2656;
 
     /** "Batch Reconciliation Summary" report page. */

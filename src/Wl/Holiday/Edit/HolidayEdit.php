@@ -20,7 +20,8 @@ class HolidayEdit
     /**
      * Returns a closed day.
      *
-     * Returns the dates, the title, the scale and the classes, the events and the services of the closed day, and
+     * Returns the dates, the title, the locations and the classes, the events and the services of the closed day,
+     * and
      * the default texts that inform the clients about the cancellation of their visits. Without the key of a
      * closed
      * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the

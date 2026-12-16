@@ -5,6 +5,13 @@ namespace WlSdk\Wl\Holiday\Edit;
 class HolidayAffectGetResponseClient
 {
     /**
+     * The visits of the client that the closed day would cancel, by their start. Each element is an array:
+     *
+     * @var HolidayAffectGetResponseClientVisit|null
+     */
+    public ?HolidayAffectGetResponseClientVisit $a_visit = null;
+
+    /**
      * The number of the visits of the client that the closed day would cancel.
      *
      * @var int|null
@@ -41,6 +48,7 @@ class HolidayAffectGetResponseClient
 
     public function __construct(array $data)
     {
+        $this->a_visit = isset($data['a_visit']) ? new HolidayAffectGetResponseClientVisit((array)$data['a_visit']) : null;
         $this->i_affect = isset($data['i_affect']) ? (int)$data['i_affect'] : null;
         $this->text_mail = isset($data['text_mail']) ? (string)$data['text_mail'] : null;
         $this->text_name = isset($data['text_name']) ? (string)$data['text_name'] : null;

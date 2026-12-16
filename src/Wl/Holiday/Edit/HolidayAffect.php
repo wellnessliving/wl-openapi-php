@@ -21,7 +21,8 @@ class HolidayAffect
      * Returns the clients whose visits a closed day would cancel.
      *
      * Lists the clients who have booked or wait-listed visits on the dates of the closed day, to the classes, the
-     * events and the services that it cancels, in its location or, for the whole business, in all the locations of
+     * events and the services that it cancels, in its locations or, for the whole business, in all the locations
+     * of
      * the business. Nothing is saved.
      *
      * @return HolidayAffectGetResponse
