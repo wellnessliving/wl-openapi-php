@@ -24,6 +24,10 @@ class AttendanceSecret
      * returns
      * the secret token used to authenticate Attendance Kiosk API requests.
      *
+     * The signed-in staff member is linked to the secret: the kiosk then shows only the sessions and the
+     * attendance
+     * lists that this staff member may see. A new setup of the kiosk links the staff member who makes it.
+     *
      * @return AttendanceSecretGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

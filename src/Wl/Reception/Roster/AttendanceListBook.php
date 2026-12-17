@@ -22,7 +22,9 @@ class AttendanceListBook
      * Books a class for the client via the Attendance Kiosk and returns whether the client was placed on the class list or waitlist.
      *
      * Validates the Attendance Kiosk secret and books the client into the specified class period, returning a flag
-     * indicating whether the client was placed on the class list or the waitlist.
+     * indicating whether the client was placed on the class list or the waitlist. The class period must be one
+     * that
+     * the staff member who set up the Attendance Kiosk may view.
      *
      * @return AttendanceListBookPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
