@@ -24,7 +24,7 @@ class HolidayList
      * that
      * match the search, in the chosen order. Also returns the numbers of the closed days of each quick filter that
      * match the search, for the counters of the filters. A closed day is listed whatever the access of the user to
-     * its locations, and its field `can_edit` tells whether the user may edit and remove it.
+     * its locations, and its fields `can_edit` and `can_remove` tell whether the user may edit and remove it.
      *
      * @return HolidayListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

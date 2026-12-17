@@ -101,6 +101,13 @@ class ReceptionSchedulePostResponseConfirmationDataPayment
     public ?bool $is_last_use = null;
 
     /**
+     * If `true`, a calendar restriction of the promotion counts time (WL-97026). Otherwise, this will be `false`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_limit_time = null;
+
+    /**
      * If `true`, the promotion is a package. Otherwise, this will be `false`.
      *
      * @var bool|null
@@ -108,11 +115,29 @@ class ReceptionSchedulePostResponseConfirmationDataPayment
     public ?bool $is_package = null;
 
     /**
+     * If `true`, the promotion is a session pass with a limit of visits whose calendar restrictions count time
+     *   (WL-97026): its visits left are shown above its restrictions. Otherwise, this will be `false`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_remain_pass = null;
+
+    /**
      * If `true`, there's more than one calendar restriction on the pass. Otherwise, this will be `false`.
      *
      * @var bool|null
      */
     public ?bool $is_restrict_multiply = null;
+
+    /**
+     * If `true`, the promotion is a membership whose calendar restrictions count time (WL-97026): its booked and
+     *   used time (`text_book_duration`, `text_use_duration`) are shown instead of the counts. Otherwise, this
+     * will
+     *   be `false`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_usage_time = null;
 
     /**
      * The login promotion key.
@@ -223,8 +248,11 @@ class ReceptionSchedulePostResponseConfirmationDataPayment
         $this->i_visit_past = isset($data['i_visit_past']) ? (int)$data['i_visit_past'] : null;
         $this->id_program_type = isset($data['id_program_type']) ? (int)$data['id_program_type'] : null;
         $this->is_last_use = isset($data['is_last_use']) ? (bool)$data['is_last_use'] : null;
+        $this->is_limit_time = isset($data['is_limit_time']) ? (bool)$data['is_limit_time'] : null;
         $this->is_package = isset($data['is_package']) ? (bool)$data['is_package'] : null;
+        $this->is_remain_pass = isset($data['is_remain_pass']) ? (bool)$data['is_remain_pass'] : null;
         $this->is_restrict_multiply = isset($data['is_restrict_multiply']) ? (bool)$data['is_restrict_multiply'] : null;
+        $this->is_usage_time = isset($data['is_usage_time']) ? (bool)$data['is_usage_time'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
         $this->s_remain_measure = isset($data['s_remain_measure']) ? (string)$data['s_remain_measure'] : null;
         $this->show_remain = isset($data['show_remain']) ? (bool)$data['show_remain'] : null;

@@ -13,12 +13,9 @@ class CustomTermsGetResponseTermOption
     public ?int $id_term = null;
 
     /**
-     * Selected custom term option. Sid class depends on `id_term`
+     * Selected option of the list. Sid class depends on `id_term`
      * (e.g. for {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}, this is one of {@link
      * \WlSdk\Wl\Business\Custom\Terms\ClientTermOptionSid} constants).
-     *
-     * `null` if the slot has no customization - the business-type default, or the system default
-     * if the business type has none either, applies.
      *
      * @var int|null
      * @see \WlSdk\Wl\Business\Custom\Terms\ClientTermOptionSid

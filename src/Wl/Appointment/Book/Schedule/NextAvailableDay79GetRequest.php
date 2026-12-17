@@ -5,6 +5,30 @@ namespace WlSdk\Wl\Appointment\Book\Schedule;
 class NextAvailableDay79GetRequest
 {
     /**
+     * Keys of the assets to find the next available date of. Empty for no list.
+     * When it is set, the next available date is the first day when at least one listed asset is free, without
+     * naming
+     * the asset. Only the listed assets that are active assets of the location and that clients can book count:
+     * the
+     * other assets of the location are ignored, and so are the listed keys that are not such assets. A key that is
+     * not
+     * a valid key is refused. It works whatever the business setting "Allow clients to select a date and time,
+     * then the
+     * available asset" and the role of the user are.
+     * With {@link \WlSdk\Wl\Appointment\Book\Schedule\NextAvailableDay}, only the listed assets that offer that
+     * duration count. Without
+     * it, the first duration of each asset is used.
+     *
+     * It cannot be combined with {@link \WlSdk\Wl\Appointment\Book\Schedule\NextAvailableDay}, {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\NextAvailableDay},
+     * {@link \WlSdk\Wl\Appointment\Book\Schedule\NextAvailableDay} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\NextAvailableDay}.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_resource = null;
+
+    /**
      * The list of staff members to limit the availability to. Empty means no limit.
      * Each element is the user key of a staff member.
      *
@@ -281,6 +305,7 @@ class NextAvailableDay79GetRequest
     {
         return array_filter(
             [
+            'a_resource' => $this->a_resource,
             'a_staff' => $this->a_staff,
             'a_uid' => $this->a_uid,
             'a_uid_staff_list' => $this->a_uid_staff_list,

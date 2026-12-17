@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Business\Custom\Terms;
 use WlSdk\WlSdkClient;
 
 /**
- * Returns the current value of every term slot of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
+ * Returns the current words of every term slot of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
  */
 class CustomTerms
 {
@@ -18,7 +18,7 @@ class CustomTerms
     }
 
     /**
-     * Returns the current value of every term slot of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
+     * Returns the current words of every term slot of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
      *
      * No access check - the terms a business picked (e.g. "Session" instead of "Class") are not sensitive, and
      * public-facing pages (the booking widget, for example) need them to render their own wording for a client
@@ -26,11 +26,14 @@ class CustomTerms
      *
      * Also returns {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_rule}, the ready rules that
      * apply the terms to the English texts of a
-     * client of the API. The rules are as public as the terms they are built from.
+     * client of the API, and {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$s_version}, the
+     * version of the words. The rules are as public as
+     * the terms they are built from.
      *
-     * While the feature is disabled for the business, the saved terms (the preset of its business type is saved at
-     * the creation of the business whether the feature is on or not) are not shown: every term has the platform
-     * option, and there are no rules.
+     * While the business does not use its own words (it has not set them up or has turned them off), every term
+     * has
+     * the word of WellnessLiving, {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word} is
+     * empty, and there are no rules.
      *
      * @return CustomTermsGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -42,15 +45,24 @@ class CustomTerms
     }
 
     /**
-     * Saves {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_option} as the custom terms of {@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}.
+     * Saves {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_option} and {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word} as the custom terms of
+{@link \WlSdk\Wl\Business\Custom\Terms\CustomTerms}, and puts the words in use.
      *
-     * Validates every posted term slot and its selected option, then writes. A save may post only some of the
-     * slots:
-     * the slots that are not posted keep their current words. Each posted slot is checked against the other posted
-     * slots and against the current terms of the business (the saved words, and the platform words of the slots
-     * that were never saved): two terms may not share a word, except {@link
-     * \WlSdk\Wl\Business\Custom\Terms\CustomTermSid} and
-     * {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}.
+     * A save may post only some of the slots: the slots that are not posted keep their current words. A slot is
+     * posted
+     * once, in one of the two fields; a slot posted in both is accepted only with the same word. A new word typed
+     * by a
+     * person needs its plural; its article, if not given, is suggested by the first letter. A posted word that is
+     * the word saved before keeps the plural and the article that are not posted. A word of the list of a term,
+     * posted
+     * in {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word}, is that word of the list,
+     * with its own plural and article.
+     *
+     * Each posted slot is checked against the other posted slots and against the current terms of the business
+     * (the
+     * saved words, and the platform words of the slots that were never saved): two terms may not share a word,
+     * compared without the case, except {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid} and {@link
+     * \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}.
      *
      * @return CustomTermsPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

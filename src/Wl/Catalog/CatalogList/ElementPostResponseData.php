@@ -115,6 +115,14 @@ class ElementPostResponseData
     public ?bool $is_ticket = null;
 
     /**
+     * This applies to purchase options. The attendance restrictions of the purchase option, an empty array if it
+     * has none. Each element contains the following keys:
+     *
+     * @var ElementPostResponseDataVisitLimit|null
+     */
+    public ?ElementPostResponseDataVisitLimit $a_visit_limit = null;
+
+    /**
      * List of ticket options available for booking the event. Empty if the item is not a
      * ticketed event.
      * Each element contains the following keys:
@@ -138,6 +146,7 @@ class ElementPostResponseData
         $this->id_duration_type = isset($data['id_duration_type']) ? (int)$data['id_duration_type'] : null;
         $this->is_price_breakdown = isset($data['is_price_breakdown']) ? (bool)$data['is_price_breakdown'] : null;
         $this->is_ticket = isset($data['is_ticket']) ? (bool)$data['is_ticket'] : null;
+        $this->a_visit_limit = isset($data['a_visit_limit']) ? new ElementPostResponseDataVisitLimit((array)$data['a_visit_limit']) : null;
         $this->a_tickets = isset($data['a_tickets']) ? new ElementPostResponseDataTickets((array)$data['a_tickets']) : null;
     }
 }

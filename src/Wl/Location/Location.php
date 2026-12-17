@@ -55,6 +55,12 @@ class Location
      * An empty string in {@link \WlSdk\Wl\Location\LocationGetResponse::$text_email}, {@link
      * \WlSdk\Wl\Location\LocationGetResponse::$text_phone} or
      * {@link \WlSdk\Wl\Location\LocationGetResponse::$text_postal} removes the stored value of that field.
+     * A location of a business that takes payments through Stripe, in a country where Stripe requires the postal
+     * code,
+     * cannot be created or saved without the postal code: the error `postal-required` on
+     * {@link \WlSdk\Wl\Location\LocationGetResponse::$text_postal} is returned, also when another field of the
+     * general information is edited
+     * while the stored postal code is empty.
      * Changing or clearing the city, address, mail address, phone, postal code or title of an existing location
      * needs
      * the privilege to manage the general information of locations.

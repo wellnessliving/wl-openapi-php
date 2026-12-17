@@ -21,8 +21,8 @@ class Purchase
      * Retrieves a list of information about available purchase options.
      *
      * Returns all Purchase Options (memberships, packages, passes) the given client can use to pay for
-     *  the specified appointment at the given location, including pricing details and eligibility status.
-     *  Also returns options that can be purchased on the spot during booking.
+     * the specified appointment at the given location, including pricing details and eligibility status.
+     * Also returns options that can be purchased on the spot during booking.
      *
      * @deprecated Use {@link \Wl\Appointment\Book\Purchase\Purchase72Api} instead.
      *

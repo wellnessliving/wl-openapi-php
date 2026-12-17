@@ -22,8 +22,10 @@ class CustomTermsGetResponse
      * plural
      * and the article of every word, so the client does not need {@link
      * \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_option} to apply them.
-     * The list is empty if every term of the business is the system default (or the business does not exist): then
-     * there is nothing to replace and the texts are shown as they are.
+     * The list is empty if every term of the business is the system default (or the business does not exist), or
+     * if the
+     * business does not use its own words now: then there is nothing to replace and the texts are shown as they
+     * are.
      *
      * How to apply the rules to a text:
      * - The terms are English words, so apply the rules only to texts in English. Never apply them to a
@@ -71,16 +73,41 @@ class CustomTermsGetResponse
     public ?array $a_rule = null;
 
     /**
-     * Current value of every term slot. Returned by `get()`, posted to
-     * `post()` to save.
+     * Current value of every term slot whose word is a word of the list of the term. Returned by
+     * `get()`, posted to `post()` to save.
+     *
+     * A term whose word is typed by a person has no entry here: its word is in {@link
+     * \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word}.
+     * While the business does not use its own words, every term has the word of WellnessLiving.
      *
      * @var CustomTermsGetResponseTermOption[]|null
      */
     public ?array $a_term_option = null;
 
+    /**
+     * The words of the terms with their forms: one entry per term and language whose word differs from the word of
+     * WellnessLiving, a word of the list or a word typed by a person. Returned by `get()`, posted
+     * to `post()` to save.
+     *
+     * Empty while the business does not use its own words.
+     *
+     * @var CustomTermsGetResponseTermWord[]|null
+     */
+    public ?array $a_term_word = null;
+
+    /**
+     * The version of the words in use. It changes whenever a word in use changes, so a client can tell whether the
+     * words it keeps are still current.
+     *
+     * @var string|null
+     */
+    public ?string $s_version = null;
+
     public function __construct(array $data)
     {
         $this->a_rule = isset($data['a_rule']) ? array_map(static fn ($item) => new CustomTermsGetResponseRule((array)$item), (array)$data['a_rule']) : null;
         $this->a_term_option = isset($data['a_term_option']) ? array_map(static fn ($item) => new CustomTermsGetResponseTermOption((array)$item), (array)$data['a_term_option']) : null;
+        $this->a_term_word = isset($data['a_term_word']) ? array_map(static fn ($item) => new CustomTermsGetResponseTermWord((array)$item), (array)$data['a_term_word']) : null;
+        $this->s_version = isset($data['s_version']) ? (string)$data['s_version'] : null;
     }
 }

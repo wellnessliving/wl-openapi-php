@@ -246,7 +246,9 @@ class LocationGetResponse
     /**
      * The postal code.
      * `null` if the field is not sent: an edit keeps the stored value, and a new location gets no postal code.
-     * An empty string removes the stored value.
+     * An empty string removes the stored value, unless the location needs the postal code for Stripe: then the
+     * error
+     * `postal-required` is returned, see `post()`.
      *
      * In a GET result: the stored value. An empty string if the location has none.
      *

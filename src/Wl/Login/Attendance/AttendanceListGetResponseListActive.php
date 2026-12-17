@@ -171,7 +171,8 @@ class AttendanceListGetResponseListActive
     public ?int $i = null;
 
     /**
-     * The number of visits left on this Purchase Option. This will be `NULL` if there's no limit.
+     * The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where
+     * the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
      *
      * @var int|null
      */
@@ -185,7 +186,8 @@ class AttendanceListGetResponseListActive
     public ?int $i_order = null;
 
     /**
-     * The total visits available from this Purchase Option.
+     * The total visits available from this Purchase Option. The limit in minutes where the attendance restriction
+     * of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
      *
      * @var int|null
      */
@@ -408,6 +410,16 @@ class AttendanceListGetResponseListActive
     public ?string $k_visit = null;
 
     /**
+     * The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours`
+     * where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set,
+     * and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes.
+     * `sessions` for a visit not paid with a Purchase Option.
+     *
+     * @var string|null
+     */
+    public ?string $sid_limit_unit = null;
+
+    /**
      * The purchase used to pay for the session. Instance of {@link
      * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement}.
      * `null` if the visit has no associated purchase or access is denied. Only present when
@@ -482,8 +494,9 @@ class AttendanceListGetResponseListActive
     public ?string $text_lastname = null;
 
     /**
-     * The time left on the Purchase Option, in hours and minutes, for example `2 h 25 min`.
-     * An empty string if the Purchase Option is not of type {@link \WlSdk\RsProgramTypeSid}, or if it has no
+     * The time left on the Purchase Option, or of its attendance restriction counting time, in hours and minutes,
+     * for example `2 h 25 min`. An empty string if the Purchase Option is not of type
+     * {@link \WlSdk\RsProgramTypeSid} and its attendance restrictions do not count time, or if it has no
      * time limit.
      *
      * @var string|null
@@ -695,6 +708,7 @@ class AttendanceListGetResponseListActive
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
         $this->k_login_promotion_spend = isset($data['k_login_promotion_spend']) ? (string)$data['k_login_promotion_spend'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
+        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
         $this->o_purchase_item = isset($data['o_purchase_item']) ? (string)$data['o_purchase_item'] : null;
         $this->s_expire = isset($data['s_expire']) ? (string)$data['s_expire'] : null;
         $this->s_firstname = isset($data['s_firstname']) ? (string)$data['s_firstname'] : null;

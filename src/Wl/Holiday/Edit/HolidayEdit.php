@@ -22,10 +22,11 @@ class HolidayEdit
      *
      * Returns the dates, the title, the locations and the classes, the events and the services of the closed day,
      * and
-     * the default texts that inform the clients about the cancellation of their visits. Without the key of a
-     * closed
-     * day returns the values of a new closed day: today, for the whole business, cancelling all the classes, the
-     * events and the services.
+     * the default texts that inform the clients about the cancellation of their visits, and whether the user may
+     * close
+     * the whole business. Without the key of a closed day returns the values of a new closed day: today, for the
+     * whole
+     * business, cancelling all the classes, the events and the services.
      *
      * @return HolidayEditGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -59,7 +60,10 @@ class HolidayEdit
     /**
      * Removes a closed day.
      *
-     * Removes the closed day of the business. The visits that the closed day canceled stay canceled.
+     * Removes the closed day of the business. The visits that the closed day canceled stay canceled. The user must
+     * have
+     * the access to every location of the closed day, and for a closed day of all the locations also the access to
+     * all the locations and the privilege to edit the business.
      *
      * @return HolidayEditDeleteResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

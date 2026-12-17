@@ -28,13 +28,21 @@ class HolidayListGetResponseHoliday
     public ?HolidayListGetResponseHolidayLocation $a_location = null;
 
     /**
-     * Whether the user may edit and remove the closed day: the user has the access to every location of it,
-     * and to all the locations for a closed day of all the locations or of selected locations none of which is
-     * left.
+     * Whether the user may edit the closed day: the user has the access to every location of it, and to all the
+     * locations for a closed day of all the locations or of selected locations none of which is left.
      *
      * @var bool|null
      */
     public ?bool $can_edit = null;
+
+    /**
+     * Whether the user may remove the closed day, by the same rule as the removal itself: the user has the
+     * access to every location of it, and for a closed day of all the locations or of selected locations none of
+     * which is left also the access to all the locations and the privilege to edit the business.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_remove = null;
 
     /**
      * The last date of the closed day, in the time zone of its locations. For example `2026-12-31`.
@@ -77,6 +85,7 @@ class HolidayListGetResponseHoliday
         $this->a_edit = isset($data['a_edit']) ? new HolidayListGetResponseHolidayEdit((array)$data['a_edit']) : null;
         $this->a_location = isset($data['a_location']) ? new HolidayListGetResponseHolidayLocation((array)$data['a_location']) : null;
         $this->can_edit = isset($data['can_edit']) ? (bool)$data['can_edit'] : null;
+        $this->can_remove = isset($data['can_remove']) ? (bool)$data['can_remove'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;
         $this->is_location_all = isset($data['is_location_all']) ? (bool)$data['is_location_all'] : null;

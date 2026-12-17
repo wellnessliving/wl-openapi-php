@@ -12,7 +12,7 @@ class PurchaseListElementGetResponseRestrictLog
     public ?PurchaseListElementGetResponseRestrictLogList $a_list = null;
 
     /**
-     * The number of visits that the client can use in a period.
+     * The number of visits that the client can use in a period. Minutes where `sid_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -71,6 +71,15 @@ class PurchaseListElementGetResponseRestrictLog
     public ?bool $is_visit_conversion = null;
 
     /**
+     * The unit of the visit limit (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it
+     * counts time (the unit in which the limit is set); the numbers of the limit and of its periods are minutes
+     * in both.
+     *
+     * @var string|null
+     */
+    public ?string $sid_limit_unit = null;
+
+    /**
      * The title of `id_calculate`.
      *
      * @var string|null
@@ -95,6 +104,7 @@ class PurchaseListElementGetResponseRestrictLog
         $this->is_roll_over_expire = isset($data['is_roll_over_expire']) ? (bool)$data['is_roll_over_expire'] : null;
         $this->is_roll_over_hold = isset($data['is_roll_over_hold']) ? (bool)$data['is_roll_over_hold'] : null;
         $this->is_visit_conversion = isset($data['is_visit_conversion']) ? (bool)$data['is_visit_conversion'] : null;
+        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
         $this->text_calculate = isset($data['text_calculate']) ? (string)$data['text_calculate'] : null;
         $this->text_duration = isset($data['text_duration']) ? (string)$data['text_duration'] : null;
     }

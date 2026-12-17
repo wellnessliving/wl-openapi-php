@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Promotion\Index;
 class PromotionIndexGetResponsePromotionVisitLimit
 {
     /**
-     * The quantity of sessions every `i_period`.
+     * The quantity of sessions every `i_period`. Minutes where `sid_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -19,7 +19,7 @@ class PromotionIndexGetResponsePromotionVisitLimit
     public ?int $i_period = null;
 
     /**
-     * The limit number of rollover sessions.
+     * The limit number of rollover sessions. Minutes where `sid_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -90,6 +90,14 @@ class PromotionIndexGetResponsePromotionVisitLimit
      */
     public ?bool $is_visit_conversion = null;
 
+    /**
+     * The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it
+     * counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
+     *
+     * @var string|null
+     */
+    public ?string $sid_limit_unit = null;
+
     public function __construct(array $data)
     {
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;
@@ -103,5 +111,6 @@ class PromotionIndexGetResponsePromotionVisitLimit
         $this->is_roll_over_renew = isset($data['is_roll_over_renew']) ? (bool)$data['is_roll_over_renew'] : null;
         $this->is_rollup = isset($data['is_rollup']) ? (bool)$data['is_rollup'] : null;
         $this->is_visit_conversion = isset($data['is_visit_conversion']) ? (bool)$data['is_visit_conversion'] : null;
+        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
     }
 }

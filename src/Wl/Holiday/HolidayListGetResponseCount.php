@@ -12,16 +12,17 @@ class HolidayListGetResponseCount
     public ?int $i_all = null;
 
     /**
-     * The number of the closed days that match the search and ended before today in the time zone of the
-     * business.
+     * The number of the closed days that match the search and ended before today in the time zones of all
+     * their locations.
      *
      * @var int|null
      */
     public ?int $i_past = null;
 
     /**
-     * The number of the closed days that match the search and end today or later in the time zone of the
-     * business, those that are running now included.
+     * The number of the closed days that match the search and end today or later in the time zone of at least
+     * one of their locations, those that are running now included. The locations of a closed day of all the
+     * locations are the locations of the business.
      *
      * @var int|null
      */

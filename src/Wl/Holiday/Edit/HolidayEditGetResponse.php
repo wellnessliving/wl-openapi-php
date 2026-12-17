@@ -84,6 +84,18 @@ class HolidayEditGetResponse
     public ?array $a_service = null;
 
     /**
+     * Whether the current user may close the whole business, all of its locations.
+     *
+     * `false` if the business has several locations and the user may not manage all of them: such a user closes
+     * the
+     * selected locations only, and `post()` refuses a closed day of the whole business. `null`
+     * only in a request that is not a `get`: `get()` always sets it.
+     *
+     * @var bool|null
+     */
+    public ?bool $can_business_scale = null;
+
+    /**
      * The last date of the closed day, in the time zone of each of its locations or, for the whole business, of
      * the
      * business. For example `2026-12-31`.
@@ -334,6 +346,7 @@ class HolidayEditGetResponse
         $this->a_inform_client = isset($data['a_inform_client']) ? (array)$data['a_inform_client'] : null;
         $this->a_location = isset($data['a_location']) ? (array)$data['a_location'] : null;
         $this->a_service = isset($data['a_service']) ? (array)$data['a_service'] : null;
+        $this->can_business_scale = isset($data['can_business_scale']) ? (bool)$data['can_business_scale'] : null;
         $this->dl_end = isset($data['dl_end']) ? (string)$data['dl_end'] : null;
         $this->dl_start = isset($data['dl_start']) ? (string)$data['dl_start'] : null;
         $this->html_mail = isset($data['html_mail']) ? (string)$data['html_mail'] : null;

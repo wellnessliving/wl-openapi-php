@@ -31,7 +31,9 @@ class ClientChangePostRequest
     /**
      * The location of the new booking. It may differ from the location of the original appointment: the staff
      * member
-     * may change any part of the slot before confirming.
+     * may change any part of the slot before confirming. It must be a location that the staff member has access
+     * to,
+     * unless the staff member has the privilege `rs.appointment.period`.
      *
      * @var string|null
      */
