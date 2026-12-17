@@ -16,16 +16,16 @@ class ResourceEditGetResponseResource
      * Booking windows of the member groups, while `is_member_group_book_window` is set. The keys are the keys of
      * the member groups ; each value:
      *
-     * @var ResourceEditGetResponseResourceMemberGroupBookWindow|null
+     * @var array|null
      */
-    public ?ResourceEditGetResponseResourceMemberGroupBookWindow $a_member_group_book_window = null;
+    public ?array $a_member_group_book_window = null;
 
     /**
      * Booking durations and their prices. The keys are the durations in minutes; each value:
      *
-     * @var ResourceEditGetResponseResourcePeriod|null
+     * @var array|null
      */
-    public ?ResourceEditGetResponseResourcePeriod $a_period = null;
+    public ?array $a_period = null;
 
     /**
      * Keys of the search tags of the asset.
@@ -45,9 +45,9 @@ class ResourceEditGetResponseResource
      * Revenue categories of the asset, while the booking is on. The keys are the keys of the categories
      * ; each value:
      *
-     * @var ResourceEditGetResponseResourceTag|null
+     * @var array|null
      */
-    public ?ResourceEditGetResponseResourceTag $a_tag = null;
+    public ?array $a_tag = null;
 
     /**
      * Keys of the taxes of the booking, while `is_tax_enable` is set.
@@ -179,28 +179,30 @@ class ResourceEditGetResponseResource
     public ?int $i_interval_minute = null;
 
     /**
-     * Hours of the time the asset is blocked after each booking, while `is_padding` is set.
+     * Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to
+     * RsServiceEditDurationView::HOUR_MAX.
      *
      * @var int|null
      */
     public ?int $i_padding_after_hour = null;
 
     /**
-     * Minutes of the time the asset is blocked after each booking, while `is_padding` is set.
+     * Minutes of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 59.
      *
      * @var int|null
      */
     public ?int $i_padding_after_minute = null;
 
     /**
-     * Hours of the time the asset is blocked before each booking, while `is_padding` is set.
+     * Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to
+     * RsServiceEditDurationView::HOUR_MAX.
      *
      * @var int|null
      */
     public ?int $i_padding_before_hour = null;
 
     /**
-     * Minutes of the time the asset is blocked before each booking, while `is_padding` is set.
+     * Minutes of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 59.
      *
      * @var int|null
      */
@@ -761,11 +763,11 @@ class ResourceEditGetResponseResource
     public function __construct(array $data)
     {
         $this->a_class_tab = isset($data['a_class_tab']) ? (array)$data['a_class_tab'] : null;
-        $this->a_member_group_book_window = isset($data['a_member_group_book_window']) ? new ResourceEditGetResponseResourceMemberGroupBookWindow((array)$data['a_member_group_book_window']) : null;
-        $this->a_period = isset($data['a_period']) ? new ResourceEditGetResponseResourcePeriod((array)$data['a_period']) : null;
+        $this->a_member_group_book_window = isset($data['a_member_group_book_window']) ? (array)$data['a_member_group_book_window'] : null;
+        $this->a_period = isset($data['a_period']) ? (array)$data['a_period'] : null;
         $this->a_search_tag = isset($data['a_search_tag']) ? (array)$data['a_search_tag'] : null;
         $this->a_shop_product = isset($data['a_shop_product']) ? (array)$data['a_shop_product'] : null;
-        $this->a_tag = isset($data['a_tag']) ? new ResourceEditGetResponseResourceTag((array)$data['a_tag']) : null;
+        $this->a_tag = isset($data['a_tag']) ? (array)$data['a_tag'] : null;
         $this->a_tax = isset($data['a_tax']) ? (array)$data['a_tax'] : null;
         $this->f_deposit = isset($data['f_deposit']) ? (string)$data['f_deposit'] : null;
         $this->hide_application = isset($data['hide_application']) ? (bool)$data['hide_application'] : null;
