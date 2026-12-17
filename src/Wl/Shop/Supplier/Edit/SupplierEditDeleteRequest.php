@@ -12,10 +12,10 @@ class SupplierEditDeleteRequest
     public ?string $k_business = null;
 
     /**
-     * The key of the supplier to edit or to remove.
+     * The key of the supplier to read, to edit or to remove.
      *
-     * `null` for `post()` creates a new supplier. `delete()` requires
-     * the key.
+     * `null` for `post()` creates a new supplier. `delete()` and
+     * `get()` require the key.
      *
      * `post()` returns the key of the saved supplier in this field: the key of the new supplier
      * when a supplier is created.

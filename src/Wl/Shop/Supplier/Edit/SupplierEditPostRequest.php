@@ -12,10 +12,10 @@ class SupplierEditPostRequest
     public ?string $k_business = null;
 
     /**
-     * The key of the supplier to edit or to remove.
+     * The key of the supplier to read, to edit or to remove.
      *
-     * `null` for `post()` creates a new supplier. `delete()` requires
-     * the key.
+     * `null` for `post()` creates a new supplier. `delete()` and
+     * `get()` require the key.
      *
      * `post()` returns the key of the saved supplier in this field: the key of the new supplier
      * when a supplier is created.
@@ -33,6 +33,9 @@ class SupplierEditPostRequest
      * new
      * supplier none.
      *
+     * `get()` returns all the contact people of the supplier in this field, each element with
+     * the four fields above, a field that is not filled being an empty string.
+     *
      * @var array[]|null
      */
     public ?array $a_contact = null;
@@ -41,6 +44,7 @@ class SupplierEditPostRequest
      * Whether the supplier is active.
      *
      * `null` keeps the stored value of an edited supplier, and makes a new supplier active.
+     * `get()` returns the stored value.
      *
      * @var bool|null
      */
@@ -52,7 +56,7 @@ class SupplierEditPostRequest
      *
      * An empty string removes the city of an edited supplier. `null` keeps the stored city of an edited supplier,
      * and
-     * gives a new supplier no city.
+     * gives a new supplier no city. `get()` returns the stored key, an empty string for no city.
      *
      * @var string|null
      */
