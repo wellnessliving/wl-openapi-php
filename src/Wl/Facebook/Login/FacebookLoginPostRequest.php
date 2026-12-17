@@ -12,8 +12,7 @@ class FacebookLoginPostRequest
      * One of {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid},
      * {@link \WlSdk\Wl\Mode\ModeSid} and {@link \WlSdk\Wl\Mode\ModeSid}. `null` keeps the mode that the request
      * has by itself.
-     * Any other value is ignored, and the sign-in goes on. The application of Explorer gets
-     * {@link \WlSdk\Wl\Mode\ModeSid} whatever it sends.
+     * Any other value is ignored, and the sign-in goes on.
      *
      * @var int|null
      * @see \WlSdk\Wl\Mode\ModeSid

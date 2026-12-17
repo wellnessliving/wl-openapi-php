@@ -179,8 +179,7 @@ class ResourceEditGetResponseResource
     public ?int $i_interval_minute = null;
 
     /**
-     * Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to
-     * RsServiceEditDurationView::HOUR_MAX.
+     * Hours of the time the asset is blocked after each booking, while `is_padding` is set. From 0 to 8.
      *
      * @var int|null
      */
@@ -194,8 +193,7 @@ class ResourceEditGetResponseResource
     public ?int $i_padding_after_minute = null;
 
     /**
-     * Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to
-     * RsServiceEditDurationView::HOUR_MAX.
+     * Hours of the time the asset is blocked before each booking, while `is_padding` is set. From 0 to 8.
      *
      * @var int|null
      */
