@@ -21,12 +21,15 @@ class NextAvailableDay78
      * Finds and returns the next available date for appointment booking starting from the given date.
      *
      * Searches forward from the specified start date until it finds a day with at least one available
-     *  time slot for the given service, location, and optional staff member. Returns the first available
-     *  date so the client side can pre-select it in the booking calendar. This request may take longer
-     *  than usual on production and uses an extended execution time limit.
+     * time slot for the given service, location, and optional staff member. Returns the first available
+     * date so the client side can pre-select it in the booking calendar. This request may take longer
+     * than usual on production and uses an extended execution time limit.
      *
      * On a client request (`uid` set, `is_staff` false), time slots with the exact same start time as the client's
-     *  own confirmed bookings of the same service are excluded.
+     * own confirmed bookings of the same service are excluded.
+     *
+     * With a list of assets (`a_resource`) instead of a service or an asset, `dt_next` is the first day, from
+     * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set.
      *
      * @return NextAvailableDay78GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -14,6 +14,10 @@ class ClassList68PostResponse
      * Each key is a date string in `YYYY-MM-DD` format (local date in the business time zone).
      * Each value is an empty array reserved for future use.
      *
+     * {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} does not change this list: the days of the sessions that
+     * have ended stay
+     * listed.
+     *
      * @var array|null
      */
     public ?array $a_calendar = null;
@@ -29,6 +33,10 @@ class ClassList68PostResponse
      * - {@link \WlSdk\Wl\Schedule\ClassList\ClassList68};
      * - {@link \WlSdk\Wl\Schedule\ClassList\ClassList68};
      * - {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
+     *
+     * If {@link \WlSdk\Wl\Schedule\ClassList\ClassList68} is `true`, the sessions that have ended are not counted,
+     * and a class or an
+     * event that has no other sessions is not listed, whatever the selection of the classes and the events is.
      *
      * @var ClassList68PostResponseQuick|null
      */

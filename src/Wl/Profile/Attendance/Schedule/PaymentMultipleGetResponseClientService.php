@@ -26,21 +26,24 @@ class PaymentMultipleGetResponseClientService
     public ?PaymentMultipleGetResponseClientServicePromotionOwned $a_promotion_owned = null;
 
     /**
-     * `true` if appointment has unpaid add-ons, otherwise `false`.
+     * `true` if appointment has unpaid add-ons, otherwise `false`. Always `false` for an early-cancelled
+     * appointment.
      *
      * @var bool|null
      */
     public ?bool $has_unpaid_addon = null;
 
     /**
-     * `true` if the appointment is not free and not paid, otherwise `false`.
+     * `true` if the appointment is not free and not paid, otherwise `false`. Always `false` for an
+     * early-cancelled appointment.
      *
      * @var bool|null
      */
     public ?bool $is_pay_need = null;
 
     /**
-     * `true` if the payment is required, otherwise `false`.
+     * `true` if the payment is required, otherwise `false`. Always `false` for an early-cancelled appointment,
+     * even when it is the one passed in {@link \WlSdk\Wl\Profile\Attendance\Schedule\PaymentMultiple}.
      *
      * @var bool|null
      */

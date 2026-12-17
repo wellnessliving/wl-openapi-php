@@ -19,7 +19,9 @@ namespace WlSdk\Wl\Visit;
  *   the reservation stays on the schedule and on the client's Upcoming Schedule, the same way a
  *   {@link \WlSdk\Wl\Visit\VisitSid} visit does, and the time slot is open for a new booking. No late-cancel fee is
  *   charged. A client-facing or an external (API, SDK, integration) output must show this status as
- *   {@link \WlSdk\Wl\Visit\VisitSid}.
+ *   {@link \WlSdk\Wl\Visit\VisitSid}. The one exception is {@link \WlSdk\Wl\Schedule\Page\PageList}, which returns
+ * this status
+ *   to a caller that asks for it by {@link \WlSdk\Wl\Schedule\Page\PageList}.
  * - 4 (`PENALTY`): Client has cancelled his reservation too late.
  * - 7 (`PENDING`): This state means that visit is registered, but it is unknown is it {@link \WlSdk\Wl\Visit\VisitSid}
  *   or {@link \WlSdk\Wl\Visit\VisitSid} or {@link \WlSdk\Wl\Visit\VisitSid} but definitely one of these states.

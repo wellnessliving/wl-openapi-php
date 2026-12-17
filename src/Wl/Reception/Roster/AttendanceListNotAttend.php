@@ -23,6 +23,13 @@ class AttendanceListNotAttend
      * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
      * not attend the session.
      *
+     * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
+     * cancelled, whether or not the session has started .
+     *
+     * If `is_cancel_skip` is `false`, a booking that has been made less than 5 minutes ago is cancelled, and
+     * otherwise
+     * the visit returns to the booked status .
+     *
      * @return AttendanceListNotAttendPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

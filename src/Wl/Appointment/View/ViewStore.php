@@ -21,10 +21,10 @@ class ViewStore
      * Loads information about amounts that must be paid for an appointment.
      *
      * Checks that the caller may view the appointment - either the client who booked it, or a staff member
-     *  with the corresponding privilege - and that the appointment belongs to the specified business. Fills
-     *  `a_item` with the price of the service or resource (or its default promotion, if one applies),
-     *  a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
-     *  of the appointment.
+     * with the corresponding privilege - and that the appointment belongs to the specified business. Fills
+     * `a_item` with the price of the service or resource (or its default promotion, if one applies),
+     * a deposit item when only a deposit is charged, and a paid and an unpaid item for every add-on product
+     * of the appointment.
      *
      * @return ViewStoreGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

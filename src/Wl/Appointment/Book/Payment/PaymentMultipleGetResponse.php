@@ -33,7 +33,7 @@ class PaymentMultipleGetResponse
      * * Keys are provider indexes from {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}.
      * * Values are the tax in the amount of {@link
      * \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit}, or `0.00` if nothing is due at
-     *   the appointment.
+     * the appointment.
      *
      * @var string[]|null
      */
@@ -44,9 +44,9 @@ class PaymentMultipleGetResponse
      *
      * * Keys are provider indexes from {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}.
      * * Values are `true` if the price of the service is hidden or varies, so
-     *   {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit} has only the add-ons,
+     * {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit} has only the add-ons,
      * and the client pays the service at the visit
-     *   as well. Otherwise, `false`.
+     * as well. Otherwise, `false`.
      *
      * @var bool[]|null
      */
@@ -95,7 +95,7 @@ class PaymentMultipleGetResponse
      *
      * * Keys are provider indexes from {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}.
      * * Values are the total amount for the corresponding provider, or `0.00` if the provider has nothing to pay.
-     *   The amount due at the appointment is in {@link
+     * The amount due at the appointment is in {@link
      * \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit}.
      *
      * @var string[]|null

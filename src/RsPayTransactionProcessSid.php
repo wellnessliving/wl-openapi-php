@@ -11,12 +11,12 @@ namespace WlSdk;
  * - 11 (`AUTH_ENROLLMENT`): Payer authentication - checking of authentication enrollment.
  * - 10 (`AUTH_SETUP`): Payer authentication - setup of authentication process.
  * - 12 (`AUTH_VALIDATE`): Payer authentication - validate of authentication results.
- * - 6 (`AUTHORIZE`): Money http://en.wikipedia.org/wiki/Authorization_hold authorization.
+ * - 6 (`AUTHORIZE`): Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold.
  * - 13 (`INFO`): This transaction process is used whenever we need add any transaction information, but this should
  * not affect transaction state/status.
- *    For example for Nuvei Card Swiper: payment is done successfully, but we receive Nuvei transaction id later via
+ *   For example for Nuvei Card Swiper: payment is done successfully, but we receive Nuvei transaction id later via
  * webhook. We should attach
- *    this information to transaction, but its status should not change.
+ *   this information to transaction, but its status should not change.
  * - 2 (`PURCHASE`): Purchase using full Credit Card data.
  * - 5 (`PURCHASE_POS`): Purchase using magnet stripe data.
  * - 4 (`PURCHASE_REPEAT`): Purchase repeating using reference to previous transaction or card.
@@ -37,7 +37,7 @@ class RsPayTransactionProcessSid
     /** Payer authentication - validate of authentication results. */
     public const AUTH_VALIDATE = 12;
 
-    /** Money http://en.wikipedia.org/wiki/Authorization_hold authorization. */
+    /** Money authorization, see http://en.wikipedia.org/wiki/Authorization_hold. */
     public const AUTHORIZE = 6;
 
     /** This transaction process is used whenever we need add any transaction information, but this should not affect transaction state/status. */

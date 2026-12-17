@@ -6,6 +6,9 @@ class MemberInfoGetResponseResultList
 {
     /**
      * Additional user's information.
+     * `text_mail` and `text_phone_cell` are empty strings when the current user is not the client or the
+     * client's relative and lacks the "View client details" privilege ({@link \WlSdk\Wl\Privilege\PrivilegeSid})
+     * in the business.
      * Besides the keys below, it has the keys of the member information:
      *
      * @var MemberInfoGetResponseResultListInfo|null

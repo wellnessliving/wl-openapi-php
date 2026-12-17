@@ -5,6 +5,32 @@ namespace WlSdk\Wl\Appointment\Book\Schedule;
 class Calendar78GetRequest
 {
     /**
+     * Keys of the assets to mark the days of. Empty for no list.
+     * When it is set, a day is marked as available when at least one listed asset is free on it, without naming
+     * the
+     * asset. Only the listed assets that are active assets of the location and that clients can book count: the
+     * other
+     * assets of the location are ignored, and so are the listed keys that are not such assets. A key that is not a
+     * valid key is refused. It works whatever the business setting "Allow clients to select a date and time, then
+     * the
+     * available asset" and the role of the user are.
+     * With {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, only the listed assets that offer that duration
+     * count. Without it, the
+     * first duration of each asset is used.
+     *
+     * It cannot be combined with {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78},
+     * {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}.
+     * It does not need {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}. When
+     * they are sent too, only the list limits the assets.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_resource = null;
+
+    /**
      * The list of staff members to limit the availability to. Empty means no limit.
      * Each element is the user key of a staff member.
      *
@@ -76,6 +102,28 @@ class Calendar78GetRequest
      * @var bool|null
      */
     public ?bool $is_month_view = true;
+
+    /**
+     * `true` to mark a day as available when at least one asset of the location that clients can book is free on
+     * it,
+     * without naming the asset. It works whatever the business setting "Allow clients to select a date and time,
+     * then
+     * the available asset" is.
+     * `false` to mark the days of the service or of the asset of the request.
+     *
+     * It cannot be combined with {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78},
+     * {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}.
+     * With {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}, only the assets that offer that duration count.
+     * Without it, the first
+     * duration of each asset is used.
+     * {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} marks the days of the listed assets alone, also
+     * without this option.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_resource_any = null;
 
     /**
      * `true` if the request is made by staff member; in this case booking policy restrictions are ignored.
@@ -152,6 +200,20 @@ class Calendar78GetRequest
     public ?string $k_resource = null;
 
     /**
+     * Key of the asset category that limits {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} to the assets
+     * of that category.
+     * `'0'` for the assets of all the categories.
+     * It may be set only together with {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} or {@link
+     * \WlSdk\Wl\Appointment\Book\Schedule\Calendar78}.
+     * When {@link \WlSdk\Wl\Appointment\Book\Schedule\Calendar78} is set, the category is still checked, but only
+     * the list limits the
+     * assets.
+     *
+     * @var string|null
+     */
+    public ?string $k_resource_category = null;
+
+    /**
      * The service key used for showing the available appointment booking schedule.
      * In case of back-to-back booking - service key of first appointment.
      *
@@ -214,6 +276,7 @@ class Calendar78GetRequest
     {
         return array_filter(
             [
+            'a_resource' => $this->a_resource,
             'a_staff' => $this->a_staff,
             'a_uid' => $this->a_uid,
             'dt_date' => $this->dt_date,
@@ -222,6 +285,7 @@ class Calendar78GetRequest
             'id_gender_staff' => $this->id_gender_staff,
             'is_back_to_back' => $this->is_back_to_back,
             'is_month_view' => $this->is_month_view,
+            'is_resource_any' => $this->is_resource_any,
             'is_staff' => $this->is_staff,
             'is_tab_all' => $this->is_tab_all,
             'is_unavailable' => $this->is_unavailable,
@@ -230,6 +294,7 @@ class Calendar78GetRequest
             'k_class_tab' => $this->k_class_tab,
             'k_location' => $this->k_location,
             'k_resource' => $this->k_resource,
+            'k_resource_category' => $this->k_resource_category,
             'k_service' => $this->k_service,
             'k_timezone' => $this->k_timezone,
             's_appointment' => $this->s_appointment,

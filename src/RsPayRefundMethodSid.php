@@ -11,8 +11,6 @@ namespace WlSdk;
  * - 1 (`SELF`): Payment source should be used as refund destination.
  *
  *   Only applicable to payment sources that are listed in {@link \WlSdk\RsPayMethodSid}.
- *
- *   <b>Be attentive!</b> All those methods should also be added to RsPayRefundAbstract::create().
  * - 4 (`VOID`): Same as {@link \WlSdk\RsPayRefundMethodSid}, but for payment methods that does not support automatic
  * refund.
  *
