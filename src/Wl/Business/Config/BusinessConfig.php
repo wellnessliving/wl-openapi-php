@@ -22,7 +22,9 @@ class BusinessConfig
      *
      * Used by the booking widget and checkout flow to know the rules governing client interactions: which
      * family member relations are allowed, whether clients or staff must select a location at checkout,
-     * what cancellation penalties apply, and whether white-label mode is active.
+     * what cancellation penalties apply, and whether white-label mode is active. Staff members of the business
+     * also
+     * get the account balance priority policy for automatic payments.
      *
      * @return BusinessConfigGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -76,6 +76,15 @@ class PromotionGetResponsePromotion
     public ?array $a_video_category = null;
 
     /**
+     * The attendance restrictions of the Purchase Option, one item for each period.
+     * An empty array if the Purchase Option has no attendance restrictions.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var PromotionGetResponsePromotionVisitLimit|null
+     */
+    public ?PromotionGetResponsePromotionVisitLimit $a_visit_limit = null;
+
+    /**
      * The local expiration date. This is the last day when the Purchase Option is active.
      *  This is used only when the 'Expires on a certain date' duration type is set.
      *
@@ -143,6 +152,49 @@ class PromotionGetResponsePromotion
     public ?int $i_payment_period = null;
 
     /**
+     * The largest number of purchases of the Purchase Option that one client can make.
+     * `null` if the number of purchases is not limited.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     */
+    public ?int $i_quantity_limit = null;
+
+    /**
+     * What happens with the Purchase Option when it expires. One of {@link \WlSdk\Wl\Promotion\AfterExpireSid}
+     * constants.
+     * When it is converted to another Purchase Option, `k_promotion_convert` and `id_convert` tell how.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\AfterExpireSid
+     */
+    public ?int $id_after_expire = null;
+
+    /**
+     * Whether a client can use the remaining visits after the cancellation. One of {@link
+     * \WlSdk\Wl\Promotion\CancelPolicySid}
+     * constants. `0` if the setting is not stored.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\CancelPolicySid
+     */
+    public ?int $id_cancel_policy = null;
+
+    /**
+     * The type of the conversion to `k_promotion_convert` after expiration.
+     * One of {@link \WlSdk\Wl\Promotion\Convert\PromotionConvertSid} constants.
+     * `null` if `id_after_expire` is not the conversion, if the conversion is not stored, or if its type is not
+     * stored.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Convert\PromotionConvertSid
+     */
+    public ?int $id_convert = null;
+
+    /**
      * The type of period for the 'Period' duration type.
      * For example, if the duration of the Purchase Option is 12 months, this field will display the ID of the
      * month.
@@ -183,12 +235,33 @@ class PromotionGetResponsePromotion
     public ?int $id_program = null;
 
     /**
+     * The priority of the Purchase Option. One of {@link \WlSdk\Wl\Promotion\Priority\PromotionPrioritySid}
+     * constants.
+     * `null` if the priority of the Purchase Options is off in the business (`is_promotion_priority` is `false`)
+     * or no priority is stored for this Purchase Option.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Priority\PromotionPrioritySid
+     */
+    public ?int $id_promotion_priority = null;
+
+    /**
      * Purchase restriction for this product, one of {@link \WlSdk\Wl\Promotion\PurchaseRestrictionSid} constants.
      *
      * @var int|null
      * @see \WlSdk\Wl\Promotion\PurchaseRestrictionSid
      */
     public ?int $id_restriction = null;
+
+    /**
+     * Where clients can buy the Purchase Option online. One of {@link \WlSdk\Wl\Promotion\SaleWhereSid} constants.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\SaleWhereSid
+     */
+    public ?int $id_sale_where = null;
 
     /**
      * Video category access flag, one of {@link \WlSdk\AFlagSid} constants.
@@ -216,6 +289,23 @@ class PromotionGetResponsePromotion
      * @var bool|null
      */
     public ?bool $is_business_wide = null;
+
+    /**
+     * `true` if the Purchase Option can be bought only as a part of a package, `false` otherwise.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_component = null;
+
+    /**
+     * `true` if a client must sign the contract of the Purchase Option, `false` otherwise.
+     * The text of the contract is not returned.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_contract = null;
 
     /**
      * `true` if new holds can be added to the purchases of this Purchase Option, `false` otherwise.
@@ -246,6 +336,15 @@ class PromotionGetResponsePromotion
      * @var bool|null
      */
     public ?bool $is_payroll = null;
+
+    /**
+     * `true` if the priority of the Purchase Options is on in the business, `false` otherwise.
+     *
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_promotion_priority = null;
 
     /**
      * Whether a guest may redeem this Guest Pass at other locations within the regions listed in
@@ -281,6 +380,14 @@ class PromotionGetResponsePromotion
     public ?bool $is_revenue_single = null;
 
     /**
+     * `true` if a client who was transferred the Purchase Option must sign its contract, `false` otherwise.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_transfer_contract_sign = null;
+
+    /**
      * Whether promotion can be used for booking. `null` if there is no termination.
      *
      * @var bool|null
@@ -301,6 +408,15 @@ class PromotionGetResponsePromotion
      * @var string|null
      */
     public ?string $k_promotion = null;
+
+    /**
+     * The key of the Purchase Option to which this Purchase Option is converted after expiration.
+     * `null` if `id_after_expire` is not the conversion or if the conversion is not stored.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var string|null
+     */
+    public ?string $k_promotion_convert = null;
 
     /**
      * Primary tag.
@@ -355,6 +471,7 @@ class PromotionGetResponsePromotion
         $this->a_package_item = isset($data['a_package_item']) ? new PromotionGetResponsePromotionPackageItem((array)$data['a_package_item']) : null;
         $this->a_tag = isset($data['a_tag']) ? (array)$data['a_tag'] : null;
         $this->a_video_category = isset($data['a_video_category']) ? (array)$data['a_video_category'] : null;
+        $this->a_visit_limit = isset($data['a_visit_limit']) ? new PromotionGetResponsePromotionVisitLimit((array)$data['a_visit_limit']) : null;
         $this->dl_expire = isset($data['dl_expire']) ? (string)$data['dl_expire'] : null;
         $this->dl_terminate = isset($data['dl_terminate']) ? (string)$data['dl_terminate'] : null;
         $this->dtl_publish = isset($data['dtl_publish']) ? (string)$data['dtl_publish'] : null;
@@ -363,25 +480,36 @@ class PromotionGetResponsePromotion
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;
         $this->i_payment_period = isset($data['i_payment_period']) ? (int)$data['i_payment_period'] : null;
+        $this->i_quantity_limit = isset($data['i_quantity_limit']) ? (int)$data['i_quantity_limit'] : null;
+        $this->id_after_expire = isset($data['id_after_expire']) ? (int)$data['id_after_expire'] : null;
+        $this->id_cancel_policy = isset($data['id_cancel_policy']) ? (int)$data['id_cancel_policy'] : null;
+        $this->id_convert = isset($data['id_convert']) ? (int)$data['id_convert'] : null;
         $this->id_duration = isset($data['id_duration']) ? (int)$data['id_duration'] : null;
         $this->id_duration_type = isset($data['id_duration_type']) ? (int)$data['id_duration_type'] : null;
         $this->id_hold = isset($data['id_hold']) ? (int)$data['id_hold'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
+        $this->id_promotion_priority = isset($data['id_promotion_priority']) ? (int)$data['id_promotion_priority'] : null;
         $this->id_restriction = isset($data['id_restriction']) ? (int)$data['id_restriction'] : null;
+        $this->id_sale_where = isset($data['id_sale_where']) ? (int)$data['id_sale_where'] : null;
         $this->id_video_category_access = isset($data['id_video_category_access']) ? (int)$data['id_video_category_access'] : null;
         $this->is_active = isset($data['is_active']) ? (bool)$data['is_active'] : null;
         $this->is_business_wide = isset($data['is_business_wide']) ? (bool)$data['is_business_wide'] : null;
+        $this->is_component = isset($data['is_component']) ? (bool)$data['is_component'] : null;
+        $this->is_contract = isset($data['is_contract']) ? (bool)$data['is_contract'] : null;
         $this->is_hold = isset($data['is_hold']) ? (bool)$data['is_hold'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;
         $this->is_online = isset($data['is_online']) ? (bool)$data['is_online'] : null;
         $this->is_payroll = isset($data['is_payroll']) ? (bool)$data['is_payroll'] : null;
+        $this->is_promotion_priority = isset($data['is_promotion_priority']) ? (bool)$data['is_promotion_priority'] : null;
         $this->is_regional = isset($data['is_regional']) ? (bool)$data['is_regional'] : null;
         $this->is_regional_access = isset($data['is_regional_access']) ? (bool)$data['is_regional_access'] : null;
         $this->is_regional_access_readonly = isset($data['is_regional_access_readonly']) ? (bool)$data['is_regional_access_readonly'] : null;
         $this->is_revenue_single = isset($data['is_revenue_single']) ? (bool)$data['is_revenue_single'] : null;
+        $this->is_transfer_contract_sign = isset($data['is_transfer_contract_sign']) ? (bool)$data['is_transfer_contract_sign'] : null;
         $this->is_use = isset($data['is_use']) ? (bool)$data['is_use'] : null;
         $this->is_visit = isset($data['is_visit']) ? (bool)$data['is_visit'] : null;
         $this->k_promotion = isset($data['k_promotion']) ? (string)$data['k_promotion'] : null;
+        $this->k_promotion_convert = isset($data['k_promotion_convert']) ? (string)$data['k_promotion_convert'] : null;
         $this->k_tag_primary = isset($data['k_tag_primary']) ? (string)$data['k_tag_primary'] : null;
         $this->m_price = isset($data['m_price']) ? (string)$data['m_price'] : null;
         $this->text_description = isset($data['text_description']) ? (string)$data['text_description'] : null;
