@@ -32,6 +32,9 @@ class StaffListGetRequest
     /**
      * User role by whom this api called.
      * For different roles different results might be generated.
+     * {@link \WlSdk\Wl\Login\LoginRoleSid} also gives the full names of the staff in `s_staff` of {@link
+     * \WlSdk\Wl\Appointment\Book\Staff\ListEndpointGetResponse::$a_staff} to
+     * a user who has the access to the back office of the business.
      *
      * @var int|null
      * @see \WlSdk\Wl\Login\LoginRoleSid
