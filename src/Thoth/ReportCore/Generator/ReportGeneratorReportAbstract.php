@@ -74,9 +74,8 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 2667 (`Wl\Business\Account\History\BillingHistoryReport`): Report of Billing History: the bills of WellnessLiving
  * that a business was charged (WL-97155).
  *
- *   It replaces the Payment History report. A row is one bill, read with InvoiceBill::load() as the invoice of the
- *   bill reads it, so the list and the invoice never disagree. The report works in the backend of the business alone:
- * the
+ *   It replaces the Payment History report. A row is one bill,  so the list and the invoice never disagree. The report
+ * works in the backend of the business alone: the
  *   bills are the business's own (decision 9 of
  * `namespace.Wl/Business/Account/doc/billing-invoice-and-history-design.md`).
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
