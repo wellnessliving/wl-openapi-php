@@ -91,7 +91,7 @@ class StaffList78GetResponseStaff
      * <p>When {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} is {@link \WlSdk\Wl\Login\LoginRoleSid} and
      * the current user has the access to the
      *   back office of the business, the full first and last name of the staff member, for example
-     *   `Anne Smith`.</p>
+     *   `Alice Smith`.</p>
      *
      * @var string|null
      */

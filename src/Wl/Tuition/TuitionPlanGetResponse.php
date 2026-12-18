@@ -37,9 +37,11 @@ class TuitionPlanGetResponse
     /**
      * Taxes of the registration fee of the plan, as the tuition service gives them.
      *
+     * Each element is the key of a tax.
+     *
      * @var string[]|null
      */
-    public ?array $a_registration_fee_tax = null;
+    public ?array $a_registration_fee_tax_key = null;
 
     /**
      * Number of the clients enrolled to the plan.
@@ -224,7 +226,7 @@ class TuitionPlanGetResponse
         $this->a_event = isset($data['a_event']) ? array_map(static fn ($item) => new TuitionPlanGetResponseEvent((array)$item), (array)$data['a_event']) : null;
         $this->a_installment_due_date = isset($data['a_installment_due_date']) ? (array)$data['a_installment_due_date'] : null;
         $this->a_membership = isset($data['a_membership']) ? array_map(static fn ($item) => new TuitionPlanGetResponseMembership((array)$item), (array)$data['a_membership']) : null;
-        $this->a_registration_fee_tax = isset($data['a_registration_fee_tax']) ? (array)$data['a_registration_fee_tax'] : null;
+        $this->a_registration_fee_tax_key = isset($data['a_registration_fee_tax_key']) ? (array)$data['a_registration_fee_tax_key'] : null;
         $this->i_client_count = isset($data['i_client_count']) ? (int)$data['i_client_count'] : null;
         $this->i_installment_repeat_interval = isset($data['i_installment_repeat_interval']) ? (int)$data['i_installment_repeat_interval'] : null;
         $this->id_status = isset($data['id_status']) ? (int)$data['id_status'] : null;

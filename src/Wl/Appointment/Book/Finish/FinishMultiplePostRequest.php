@@ -195,6 +195,11 @@ class FinishMultiplePostRequest
      *
      * When the booking is made, the row is resolved with the new appointment, whatever its date, time or staff
      * member.
+     * A booking of one appointment resolves only a row of a date: the row that became the stop of its series
+     * meanwhile stays
+     * as it is. A recurring booking (`a_repeat`) is a new series and resolves the row of a stop as well; the
+     * extend of a series
+     * (`k_appointment_extend`) is not a new series and resolves only a row of a date.
      * A row that is not waiting for action, or is not a row of the business, stays as it is, and the booking is
      * made
      * all the same.

@@ -29,7 +29,9 @@ class NextAvailableDay79
      * own confirmed bookings of the same service are excluded.
      *
      * With a list of assets (`a_resource`) instead of a service or an asset, `dt_next` is the first day, from
-     * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set.
+     * `dt_date`, when at least one listed asset can be booked, for `i_duration` when it is set. For a client, the
+     * day
+     * is inside the booking window of the listed assets.
      *
      * @return NextAvailableDay79GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

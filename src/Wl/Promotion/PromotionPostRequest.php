@@ -21,6 +21,8 @@ class PromotionPostRequest
     /**
      * Promotion information.
      * When an existing promotion is edited (`k_promotion` is set), a key that is not sent keeps the stored value.
+     * The keys that are present only for a user with access to the backend of the business are given to every such
+     * user, also without the privilege to manage Purchase Options.
      *
      * @var array[]|null
      */
