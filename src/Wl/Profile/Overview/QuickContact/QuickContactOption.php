@@ -23,7 +23,9 @@ class QuickContactOption
      * Checks whether the Welcome email, Password Reset email and Brivo mobile pass invitation
      * actions are available for the client identified by {@link
      * \WlSdk\Wl\Profile\Overview\QuickContact\QuickContactOption}
-     * and {@link \WlSdk\Wl\Profile\Overview\QuickContact\QuickContactOption}.
+     * and {@link \WlSdk\Wl\Profile\Overview\QuickContact\QuickContactOption}, and whether an SMS can be sent to
+     * the client: the client has a cell
+     * phone number in this business.
      *
      * @return QuickContactOptionGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
