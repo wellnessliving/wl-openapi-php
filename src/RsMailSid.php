@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 238.
+ * Last used ID: 239.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -45,6 +45,9 @@ namespace WlSdk;
  * - 131 (`APPOINTMENT_REPEAT_CANCEL_USER`): Sends one email to a client when several sessions of one or several
  * appointments or single session of recurring
  *   appointment were canceled by a client.
+ * - 239 (`APPOINTMENT_REPEAT_SKIP_STAFF`): Sends one email to a staff member with the dates of recurring appointments
+ * that could not be booked and the series that
+ *   stopped booking, once a day at 8:00 in the time zone of the business.
  * - 200 (`APPOINTMENT_REQUEST_AI`): Sent to staff when the AI Agent receives an appointment request.
  * - 88 (`APPOINTMENT_REQUEST_DENY`): Requested appointment has been denied.
  *
@@ -587,6 +590,9 @@ class RsMailSid
 
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     public const APPOINTMENT_REPEAT_CANCEL_USER = 131;
+
+    /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
+    public const APPOINTMENT_REPEAT_SKIP_STAFF = 239;
 
     /** Sent to staff when the AI Agent receives an appointment request. */
     public const APPOINTMENT_REQUEST_AI = 200;

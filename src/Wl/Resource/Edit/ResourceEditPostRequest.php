@@ -35,7 +35,8 @@ class ResourceEditPostRequest
      * are absent then.
      *
      * `post()` takes any part of the settings: a key that is not sent keeps its saved value,
-     * or the value of a new asset. A `null` value takes the default value of the setting. An asset of an off-site
+     * or the value of a new asset. A `null` value takes the default value of the setting, except for
+     * `k_promotion_default` that is not active. An asset of an off-site
      * venue category takes only its own settings.
      *
      * While the booking is off (`is_book` is `false`), the prices, the purchase rule, the deposit, the taxes and

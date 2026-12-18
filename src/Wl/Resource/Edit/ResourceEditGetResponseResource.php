@@ -695,7 +695,8 @@ class ResourceEditGetResponseResource
     public ?string $k_location = null;
 
     /**
-     * Key of the default purchase option. `null` if not set.
+     * Key of the default purchase option. `null` if not set, or if the option is not active or has expired.
+     * A `null` value or a missing key keeps such an option; `'0'` or an empty string clears it.
      *
      * @var string|null
      */
