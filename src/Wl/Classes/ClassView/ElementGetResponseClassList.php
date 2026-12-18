@@ -41,6 +41,17 @@ class ElementGetResponseClassList
     public ?array $a_login_type_restriction = null;
 
     /**
+     * The classes and events whose sessions a client can book as a make-up of this class or event.
+     * Inactive and removed classes and events are listed too.
+     * An empty array if make-ups are off.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     * Each element has the next structure:
+     *
+     * @var ElementGetResponseClassListMakeupClass|null
+     */
+    public ?ElementGetResponseClassListMakeupClass $a_makeup_class = null;
+
+    /**
      * Keys are client group keys.
      * Values are the titles of the client groups.
      * The client groups that can book the class online when `id_bookable` is {@link
@@ -51,6 +62,25 @@ class ElementGetResponseClassList
      * @var array|null
      */
     public ?array $a_member_group_restriction = null;
+
+    /**
+     * The custom confirmation of a booking of the class, as the notifications of the class setup show it.
+     * For an event it is the confirmation of an order of tickets for a ticketed event, the confirmation of a
+     * booking of a session for a non-block event, and the confirmation of a booking for a block event.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var ElementGetResponseClassListNotificationConfirmation|null
+     */
+    public ?ElementGetResponseClassListNotificationConfirmation $a_notification_confirmation = null;
+
+    /**
+     * The custom reminder of a visit to the class, as the notifications of the class setup show it.
+     * For an event it is the reminder of the event.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var ElementGetResponseClassListNotificationReminder|null
+     */
+    public ?ElementGetResponseClassListNotificationReminder $a_notification_reminder = null;
 
     /**
      * Tags for quick search.
@@ -135,6 +165,17 @@ class ElementGetResponseClassList
     public ?int $i_age_to_year = null;
 
     /**
+     * The number of make-up sessions that a client may take, from `0` to `100`.
+     *
+     * While make-ups are on, `0` means as many make-up sessions as the client missed.
+     * `0` when make-ups are off.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var int|null
+     */
+    public ?int $i_makeup_cap = null;
+
+    /**
      * How the class can be booked online by clients. One of {@link \WlSdk\Wl\Service\BookableSid} constants.
      * Returned only to staff members with backend access to the business, absent for other users.
      *
@@ -142,6 +183,18 @@ class ElementGetResponseClassList
      * @see \WlSdk\Wl\Service\BookableSid
      */
     public ?int $id_bookable = null;
+
+    /**
+     * The purchase rule of the class or the event: how clients pay for a booking. One of {@link
+     * \WlSdk\Wl\Classes\RequirePaySid}
+     * constants.
+     * This is the stored value. The class setup form offers the deposit only for events. When the business has no
+     * merchant for its currency, the class setup form shows only the payment at the visit, whatever is stored.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Classes\RequirePaySid
+     */
+    public ?int $id_pay_require = null;
 
     /**
      * Determines whether age restriction exist and should be taken into account prior to booking this class/event.
@@ -156,6 +209,33 @@ class ElementGetResponseClassList
      * @var bool|null
      */
     public ?bool $is_bookable = null;
+
+    /**
+     * The client notification switch of the class: `true` if it is on, `false` if it is off, and then the
+     * reminders
+     * of the class are not sent to clients.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_client_notification = null;
+
+    /**
+     * `true` if the deposit in `m_deposit` is a percent of the price, `false` if it is an amount of money.
+     * This is the stored value, returned whatever the purchase rule in `id_pay_require` is.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_deposit_percent = null;
+
+    /**
+     * `true` if make-up sessions are allowed for the class or event: it has at least one class or event in
+     * `a_makeup_class`. `false` otherwise.
+     * Returned only to staff members with backend access to the business, absent for other users.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_makeup = null;
 
     /**
      * `true` - show classes only for clients who can book online.
@@ -227,6 +307,15 @@ class ElementGetResponseClassList
     public ?string $k_promotion_default = null;
 
     /**
+     * The deposit that clients leave to book the class or the event: a percent of the price or an amount of money,
+     * as `is_deposit_percent` says. This is the stored value; `0.00` if no deposit is stored.
+     * `null` if the purchase rule in `id_pay_require` is not {@link \WlSdk\Wl\Classes\RequirePaySid}.
+     *
+     * @var string|null
+     */
+    public ?string $m_deposit = null;
+
+    /**
      * Drop In price, if the class allows payment for one visit.
      *
      * @var string|null
@@ -268,7 +357,10 @@ class ElementGetResponseClassList
         $this->a_config = isset($data['a_config']) ? new ElementGetResponseClassListConfig((array)$data['a_config']) : null;
         $this->a_resource_type = isset($data['a_resource_type']) ? new ElementGetResponseClassListResourceType((array)$data['a_resource_type']) : null;
         $this->a_login_type_restriction = isset($data['a_login_type_restriction']) ? (array)$data['a_login_type_restriction'] : null;
+        $this->a_makeup_class = isset($data['a_makeup_class']) ? new ElementGetResponseClassListMakeupClass((array)$data['a_makeup_class']) : null;
         $this->a_member_group_restriction = isset($data['a_member_group_restriction']) ? (array)$data['a_member_group_restriction'] : null;
+        $this->a_notification_confirmation = isset($data['a_notification_confirmation']) ? new ElementGetResponseClassListNotificationConfirmation((array)$data['a_notification_confirmation']) : null;
+        $this->a_notification_reminder = isset($data['a_notification_reminder']) ? new ElementGetResponseClassListNotificationReminder((array)$data['a_notification_reminder']) : null;
         $this->a_search_tag = isset($data['a_search_tag']) ? new ElementGetResponseClassListSearchTag((array)$data['a_search_tag']) : null;
         $this->a_visits_required = isset($data['a_visits_required']) ? new ElementGetResponseClassListVisitsRequired((array)$data['a_visits_required']) : null;
         $this->has_own_image = isset($data['has_own_image']) ? (bool)$data['has_own_image'] : null;
@@ -280,9 +372,14 @@ class ElementGetResponseClassList
         $this->i_age_to = isset($data['i_age_to']) ? (int)$data['i_age_to'] : null;
         $this->i_age_to_month = isset($data['i_age_to_month']) ? (int)$data['i_age_to_month'] : null;
         $this->i_age_to_year = isset($data['i_age_to_year']) ? (int)$data['i_age_to_year'] : null;
+        $this->i_makeup_cap = isset($data['i_makeup_cap']) ? (int)$data['i_makeup_cap'] : null;
         $this->id_bookable = isset($data['id_bookable']) ? (int)$data['id_bookable'] : null;
+        $this->id_pay_require = isset($data['id_pay_require']) ? (int)$data['id_pay_require'] : null;
         $this->is_age_public = isset($data['is_age_public']) ? (bool)$data['is_age_public'] : null;
         $this->is_bookable = isset($data['is_bookable']) ? (bool)$data['is_bookable'] : null;
+        $this->is_client_notification = isset($data['is_client_notification']) ? (bool)$data['is_client_notification'] : null;
+        $this->is_deposit_percent = isset($data['is_deposit_percent']) ? (bool)$data['is_deposit_percent'] : null;
+        $this->is_makeup = isset($data['is_makeup']) ? (bool)$data['is_makeup'] : null;
         $this->is_online_private = isset($data['is_online_private']) ? (bool)$data['is_online_private'] : null;
         $this->is_promotion_client = isset($data['is_promotion_client']) ? (bool)$data['is_promotion_client'] : null;
         $this->is_promotion_only = isset($data['is_promotion_only']) ? (bool)$data['is_promotion_only'] : null;
@@ -292,6 +389,7 @@ class ElementGetResponseClassList
         $this->is_event = isset($data['is_event']) ? (bool)$data['is_event'] : null;
         $this->k_class = isset($data['k_class']) ? (string)$data['k_class'] : null;
         $this->k_promotion_default = isset($data['k_promotion_default']) ? (string)$data['k_promotion_default'] : null;
+        $this->m_deposit = isset($data['m_deposit']) ? (string)$data['m_deposit'] : null;
         $this->m_price = isset($data['m_price']) ? (string)$data['m_price'] : null;
         $this->show_special_instructions = isset($data['show_special_instructions']) ? (bool)$data['show_special_instructions'] : null;
         $this->xml_description = isset($data['xml_description']) ? (string)$data['xml_description'] : null;

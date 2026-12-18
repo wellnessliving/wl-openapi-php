@@ -49,11 +49,31 @@ class PromotionGetResponsePromotion
     public ?array $a_member_group = null;
 
     /**
+     * The items of the package: its Purchase Options, events and products. A deactivated Purchase Option is
+     * listed too, a removed one is not. An event is listed only when the events are turned on in the business.
+     * Present only for a user with access to the backend of the business and only for a package or a deal
+     * (`id_program` is {@link \WlSdk\RsProgramSid} or {@link \WlSdk\RsProgramSid}). Not saved by the POST
+     * method.
+     *
+     * @var PromotionGetResponsePromotionPackageItem|null
+     */
+    public ?PromotionGetResponsePromotionPackageItem $a_package_item = null;
+
+    /**
      * List of selected tags.
      *
      * @var string[]|null
      */
     public ?array $a_tag = null;
+
+    /**
+     * The video categories that the Purchase Option gives access to.
+     * Present only for a user with access to the backend of the business and only for a video program (the
+     * category of `id_program` is {@link \WlSdk\RsProgramCategorySid}). Not saved by the POST method.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_video_category = null;
 
     /**
      * The local expiration date. This is the last day when the Purchase Option is active.
@@ -171,6 +191,19 @@ class PromotionGetResponsePromotion
     public ?int $id_restriction = null;
 
     /**
+     * Video category access flag, one of {@link \WlSdk\AFlagSid} constants.
+     * {@link \WlSdk\AFlagSid} if `a_video_category` holds every video category of the business: when staff choose
+     * all the categories, each category of the business is saved.
+     * {@link \WlSdk\AFlagSid} if only the categories in `a_video_category` are available.
+     * Present only for a user with access to the backend of the business and only for a video program (the
+     * category of `id_program` is {@link \WlSdk\RsProgramCategorySid}). Not saved by the POST method.
+     *
+     * @var int|null
+     * @see \WlSdk\AFlagSid
+     */
+    public ?int $id_video_category_access = null;
+
+    /**
      * Whether this promotion is active.
      *
      * @var bool|null
@@ -255,6 +288,14 @@ class PromotionGetResponsePromotion
     public ?bool $is_use = null;
 
     /**
+     * `true` if the Purchase Option gives access to gym visits, `false` otherwise.
+     * Present only for a user with access to the backend of the business. Not saved by the POST method.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_visit = null;
+
+    /**
      * The key of the promotion.
      *
      * @var string|null
@@ -311,7 +352,9 @@ class PromotionGetResponsePromotion
         $this->a_location = isset($data['a_location']) ? (array)$data['a_location'] : null;
         $this->a_login_type = isset($data['a_login_type']) ? (array)$data['a_login_type'] : null;
         $this->a_member_group = isset($data['a_member_group']) ? (array)$data['a_member_group'] : null;
+        $this->a_package_item = isset($data['a_package_item']) ? new PromotionGetResponsePromotionPackageItem((array)$data['a_package_item']) : null;
         $this->a_tag = isset($data['a_tag']) ? (array)$data['a_tag'] : null;
+        $this->a_video_category = isset($data['a_video_category']) ? (array)$data['a_video_category'] : null;
         $this->dl_expire = isset($data['dl_expire']) ? (string)$data['dl_expire'] : null;
         $this->dl_terminate = isset($data['dl_terminate']) ? (string)$data['dl_terminate'] : null;
         $this->dtl_publish = isset($data['dtl_publish']) ? (string)$data['dtl_publish'] : null;
@@ -325,6 +368,7 @@ class PromotionGetResponsePromotion
         $this->id_hold = isset($data['id_hold']) ? (int)$data['id_hold'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
         $this->id_restriction = isset($data['id_restriction']) ? (int)$data['id_restriction'] : null;
+        $this->id_video_category_access = isset($data['id_video_category_access']) ? (int)$data['id_video_category_access'] : null;
         $this->is_active = isset($data['is_active']) ? (bool)$data['is_active'] : null;
         $this->is_business_wide = isset($data['is_business_wide']) ? (bool)$data['is_business_wide'] : null;
         $this->is_hold = isset($data['is_hold']) ? (bool)$data['is_hold'] : null;
@@ -336,6 +380,7 @@ class PromotionGetResponsePromotion
         $this->is_regional_access_readonly = isset($data['is_regional_access_readonly']) ? (bool)$data['is_regional_access_readonly'] : null;
         $this->is_revenue_single = isset($data['is_revenue_single']) ? (bool)$data['is_revenue_single'] : null;
         $this->is_use = isset($data['is_use']) ? (bool)$data['is_use'] : null;
+        $this->is_visit = isset($data['is_visit']) ? (bool)$data['is_visit'] : null;
         $this->k_promotion = isset($data['k_promotion']) ? (string)$data['k_promotion'] : null;
         $this->k_tag_primary = isset($data['k_tag_primary']) ? (string)$data['k_tag_primary'] : null;
         $this->m_price = isset($data['m_price']) ? (string)$data['m_price'] : null;
