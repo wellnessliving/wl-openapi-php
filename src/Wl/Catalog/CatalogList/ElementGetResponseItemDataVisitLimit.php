@@ -12,7 +12,7 @@ class ElementGetResponseItemDataVisitLimit
     public ?string $dt_from = null;
 
     /**
-     * The number of visits every `i_period`. Minutes where `sid_limit_unit` counts time.
+     * The number of visits every `i_period`. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -26,7 +26,7 @@ class ElementGetResponseItemDataVisitLimit
     public ?int $i_period = null;
 
     /**
-     * The limit of the rolled-over visits. Minutes where `sid_limit_unit` counts time.
+     * The limit of the rolled-over visits. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -46,6 +46,20 @@ class ElementGetResponseItemDataVisitLimit
      * @see \WlSdk\Wl\Promotion\Edit\Limit\Cycle\Sid
      */
     public ?int $id_limit_cycle = null;
+
+    /**
+     * The unit of the restriction (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts visits, {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts time (the unit in which its limit is
+     * set; `i_limit` and
+     * `i_roll_over_cap` are minutes in both).
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
 
     /**
      * The period of the restriction. One of {@link \WlSdk\ADurationSid} constants.
@@ -98,14 +112,6 @@ class ElementGetResponseItemDataVisitLimit
      */
     public ?bool $is_visit_conversion = null;
 
-    /**
-     * The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it
-     * counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
-     *
-     * @var string|null
-     */
-    public ?string $sid_limit_unit = null;
-
     public function __construct(array $data)
     {
         $this->dt_from = isset($data['dt_from']) ? (string)$data['dt_from'] : null;
@@ -114,6 +120,7 @@ class ElementGetResponseItemDataVisitLimit
         $this->i_roll_over_cap = isset($data['i_roll_over_cap']) ? (int)$data['i_roll_over_cap'] : null;
         $this->i_roll_over_expire = isset($data['i_roll_over_expire']) ? (int)$data['i_roll_over_expire'] : null;
         $this->id_limit_cycle = isset($data['id_limit_cycle']) ? (int)$data['id_limit_cycle'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->id_period = isset($data['id_period']) ? (int)$data['id_period'] : null;
         $this->id_roll_over_expire = isset($data['id_roll_over_expire']) ? (int)$data['id_roll_over_expire'] : null;
         $this->is_reconcile_visit = isset($data['is_reconcile_visit']) ? (bool)$data['is_reconcile_visit'] : null;
@@ -121,6 +128,5 @@ class ElementGetResponseItemDataVisitLimit
         $this->is_roll_over_renew = isset($data['is_roll_over_renew']) ? (bool)$data['is_roll_over_renew'] : null;
         $this->is_rollup = isset($data['is_rollup']) ? (bool)$data['is_rollup'] : null;
         $this->is_visit_conversion = isset($data['is_visit_conversion']) ? (bool)$data['is_visit_conversion'] : null;
-        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
     }
 }

@@ -20,9 +20,10 @@ class MailSettingPostResponse
      * Sender address on the email domain of the business: the part before `@`, for example `info` for
      * `info@example.com`.
      *
-     * In a POST request: the new part before `@`. The email domain of the business must be verified. An empty
-     * string
-     * removes the sender address. `null` if it is not sent: the sender address is kept.
+     * In a POST request: the new part before `@`, at most 64 characters, and at most 255 characters together with
+     * `@`
+     * and the email domain. The email domain of the business must be verified. An empty string removes the sender
+     * address. `null` if it is not sent: the sender address is kept.
      *
      * In the result: the saved part before `@`. `null` if the business has no email domain, or no sender address
      * on it.

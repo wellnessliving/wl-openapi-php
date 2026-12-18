@@ -23,6 +23,8 @@ class SupplierOrderPostRequest
      * has
      * no place yet gets one. A key can be named once. A list of at most one supplier changes nothing.
      *
+     * Every item must have the form of a key: digits only, the first one not a zero.
+     *
      * @var string[]|null
      */
     public ?array $a_shop_supplier = null;

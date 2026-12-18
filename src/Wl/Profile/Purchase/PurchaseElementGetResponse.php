@@ -121,7 +121,7 @@ class PurchaseElementGetResponse
     /**
      * Displays the number of minutes of sessions that were booked by this promotion.
      * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
-     * {@link \WlSdk\RsProgramTypeSid} type, or a membership with a restriction that counts time (`sid_limit_unit`
+     * {@link \WlSdk\RsProgramTypeSid} type, or a membership with a restriction that counts time (`id_limit_unit`
      * of {@link \WlSdk\Wl\Profile\Purchase\PurchaseElementGetResponse::$a_restrict}).
      *
      * @var int|null
@@ -205,7 +205,7 @@ class PurchaseElementGetResponse
     /**
      * The number of minutes the user has already used with this purchase of this promotion.
      * `0` if the purchase is not a time-based promotion, that is, a promotion whose program is of the
-     * {@link \WlSdk\RsProgramTypeSid} type, or a membership with a restriction that counts time (`sid_limit_unit`
+     * {@link \WlSdk\RsProgramTypeSid} type, or a membership with a restriction that counts time (`id_limit_unit`
      * of {@link \WlSdk\Wl\Profile\Purchase\PurchaseElementGetResponse::$a_restrict}).
      *
      * @var int|null

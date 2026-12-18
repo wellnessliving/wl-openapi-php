@@ -12,7 +12,7 @@ class PurchaseListElementGetResponseRestrictLog
     public ?PurchaseListElementGetResponseRestrictLogList $a_list = null;
 
     /**
-     * The number of visits that the client can use in a period. Minutes where `sid_limit_unit` counts time.
+     * The number of visits that the client can use in a period. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -43,6 +43,18 @@ class PurchaseListElementGetResponseRestrictLog
     public ?int $id_duration = null;
 
     /**
+     * The unit of the visit limit (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants: {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * where it counts visits, {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts time
+     * (the unit in which the limit is set); the numbers of the limit and of its periods are minutes in both.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
+
+    /**
      * `true` if unpaid visits are paid off when the visit limit resets. `false` otherwise.
      *
      * @var bool|null
@@ -71,15 +83,6 @@ class PurchaseListElementGetResponseRestrictLog
     public ?bool $is_visit_conversion = null;
 
     /**
-     * The unit of the visit limit (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it
-     * counts time (the unit in which the limit is set); the numbers of the limit and of its periods are minutes
-     * in both.
-     *
-     * @var string|null
-     */
-    public ?string $sid_limit_unit = null;
-
-    /**
      * The title of `id_calculate`.
      *
      * @var string|null
@@ -100,11 +103,11 @@ class PurchaseListElementGetResponseRestrictLog
         $this->i_period = isset($data['i_period']) ? (int)$data['i_period'] : null;
         $this->id_calculate = isset($data['id_calculate']) ? (int)$data['id_calculate'] : null;
         $this->id_duration = isset($data['id_duration']) ? (int)$data['id_duration'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->is_reconcile_visit = isset($data['is_reconcile_visit']) ? (bool)$data['is_reconcile_visit'] : null;
         $this->is_roll_over_expire = isset($data['is_roll_over_expire']) ? (bool)$data['is_roll_over_expire'] : null;
         $this->is_roll_over_hold = isset($data['is_roll_over_hold']) ? (bool)$data['is_roll_over_hold'] : null;
         $this->is_visit_conversion = isset($data['is_visit_conversion']) ? (bool)$data['is_visit_conversion'] : null;
-        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
         $this->text_calculate = isset($data['text_calculate']) ? (string)$data['text_calculate'] : null;
         $this->text_duration = isset($data['text_duration']) ? (string)$data['text_duration'] : null;
     }

@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 239.
+ * Last used ID: 240.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -45,6 +45,9 @@ namespace WlSdk;
  * - 131 (`APPOINTMENT_REPEAT_CANCEL_USER`): Sends one email to a client when several sessions of one or several
  * appointments or single session of recurring
  *   appointment were canceled by a client.
+ * - 240 (`APPOINTMENT_REPEAT_ENDING_STAFF`): Sends one email to a staff member with the recurring appointment series
+ * of clients whose last session comes within the
+ *   number of days set in Email Send Rules, once a day at 8:00 in the time zone of the business.
  * - 239 (`APPOINTMENT_REPEAT_SKIP_STAFF`): Sends one email to a staff member with the dates of recurring appointments
  * that could not be booked and the series that
  *   stopped booking, once a day at 8:00 in the time zone of the business.
@@ -590,6 +593,9 @@ class RsMailSid
 
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     public const APPOINTMENT_REPEAT_CANCEL_USER = 131;
+
+    /** Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the */
+    public const APPOINTMENT_REPEAT_ENDING_STAFF = 240;
 
     /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
     public const APPOINTMENT_REPEAT_SKIP_STAFF = 239;

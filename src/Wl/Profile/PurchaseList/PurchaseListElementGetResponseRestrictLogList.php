@@ -20,7 +20,7 @@ class PurchaseListElementGetResponseRestrictLogList
 
     /**
      * The number of visits added for the period according to the number of its active days. Minutes where
-     * `sid_limit_unit` counts time, as are `i_rollup`, `i_rollup_total` and `i_use`.
+     * `id_limit_unit` counts time, as are `i_rollup`, `i_rollup_total` and `i_use`.
      *
      * @var int|null
      */

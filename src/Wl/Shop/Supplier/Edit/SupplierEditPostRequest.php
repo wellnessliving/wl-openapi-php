@@ -63,7 +63,7 @@ class SupplierEditPostRequest
     public ?string $k_city = null;
 
     /**
-     * The address of the supplier, at most 512 characters.
+     * The address of the supplier, at most 255 characters.
      *
      * `null` keeps the stored address of an edited supplier, and gives a new supplier an empty one.
      *

@@ -36,13 +36,12 @@ class MailSetting
     /**
      * Saves the email settings of a business.
      *
-     * Saves only the fields that are sent: a field that is not sent keeps its value. Nothing is saved if any of
+     * Saves only the properties that are sent: a property that is not sent keeps its value. Nothing is saved if
+     * any
+     * of the sent properties is invalid. If the reply-to email address was verified, or was being verified, a new
+     * address ends that verification, and the new address has to be verified again. Returns the saved values, as
      * the
-     * sent fields is invalid. If the reply-to email address was verified, or was being verified, a new address
-     * ends
-     * that verification, and the new address has to be verified again. Returns the saved values, as the GET
-     * request
-     * does.
+     * GET request does.
      *
      * @return MailSettingPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Promotion\Index;
 class PromotionIndexGetResponsePromotionVisitLimit
 {
     /**
-     * The quantity of sessions every `i_period`. Minutes where `sid_limit_unit` counts time.
+     * The quantity of sessions every `i_period`. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -19,7 +19,7 @@ class PromotionIndexGetResponsePromotionVisitLimit
     public ?int $i_period = null;
 
     /**
-     * The limit number of rollover sessions. Minutes where `sid_limit_unit` counts time.
+     * The limit number of rollover sessions. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -56,6 +56,20 @@ class PromotionIndexGetResponsePromotionVisitLimit
     public ?int $id_limit_cycle = null;
 
     /**
+     * The unit of the restriction (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts visits, {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts time (the unit in which its limit is
+     * set; `i_limit` and
+     * `i_roll_over_cap` are minutes in both).
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
+
+    /**
      * Determines whether to reconcile unpaid sessions on restrictions reset.
      *
      * @var bool|null
@@ -90,14 +104,6 @@ class PromotionIndexGetResponsePromotionVisitLimit
      */
     public ?bool $is_visit_conversion = null;
 
-    /**
-     * The unit of the restriction (WL-97026): `sessions` where it counts visits, `minutes` or `hours` where it
-     * counts time (the unit in which its limit is set; `i_limit` and `i_roll_over_cap` are minutes in both).
-     *
-     * @var string|null
-     */
-    public ?string $sid_limit_unit = null;
-
     public function __construct(array $data)
     {
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;
@@ -106,11 +112,11 @@ class PromotionIndexGetResponsePromotionVisitLimit
         $this->i_roll_over_expire = isset($data['i_roll_over_expire']) ? (int)$data['i_roll_over_expire'] : null;
         $this->id_roll_over_expire = isset($data['id_roll_over_expire']) ? (int)$data['id_roll_over_expire'] : null;
         $this->id_limit_cycle = isset($data['id_limit_cycle']) ? (int)$data['id_limit_cycle'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->is_reconcile_visit = isset($data['is_reconcile_visit']) ? (bool)$data['is_reconcile_visit'] : null;
         $this->is_roll_over_expire = isset($data['is_roll_over_expire']) ? (bool)$data['is_roll_over_expire'] : null;
         $this->is_roll_over_renew = isset($data['is_roll_over_renew']) ? (bool)$data['is_roll_over_renew'] : null;
         $this->is_rollup = isset($data['is_rollup']) ? (bool)$data['is_rollup'] : null;
         $this->is_visit_conversion = isset($data['is_visit_conversion']) ? (bool)$data['is_visit_conversion'] : null;
-        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
     }
 }

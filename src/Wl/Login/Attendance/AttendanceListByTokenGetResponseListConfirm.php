@@ -172,7 +172,7 @@ class AttendanceListByTokenGetResponseListConfirm
 
     /**
      * The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where
-     * the attendance restriction of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+     * the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
      *
      * @var int|null
      */
@@ -187,7 +187,7 @@ class AttendanceListByTokenGetResponseListConfirm
 
     /**
      * The total visits available from this Purchase Option. The limit in minutes where the attendance restriction
-     * of the Purchase Option that leaves the least counts time; see `sid_limit_unit`.
+     * of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
      *
      * @var int|null
      */
@@ -207,6 +207,24 @@ class AttendanceListByTokenGetResponseListConfirm
      * @see \WlSdk\AGenderSid
      */
     public ?int $id_gender = null;
+
+    /**
+     * The unit of `i_left` and `i_total` (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where they count visits; {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where the attendance restriction of the Purchase
+     * Option counts time, the unit in
+     * which its limit is set, and {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} for a time pass
+     * (`is_duration_pass`); in both
+     * cases `i_left` and `i_total` are minutes. {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} for a visit
+     * not paid with a Purchase
+     * Option.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
 
     /**
      * If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of
@@ -408,16 +426,6 @@ class AttendanceListByTokenGetResponseListConfirm
      * @var string|null
      */
     public ?string $k_visit = null;
-
-    /**
-     * The unit of `i_left` and `i_total` (WL-97026): `sessions` where they count visits; `minutes` or `hours`
-     * where the attendance restriction of the Purchase Option counts time, the unit in which its limit is set,
-     * and `minutes` for a time pass (`is_duration_pass`); in both cases `i_left` and `i_total` are minutes.
-     * `sessions` for a visit not paid with a Purchase Option.
-     *
-     * @var string|null
-     */
-    public ?string $sid_limit_unit = null;
 
     /**
      * The purchase used to pay for the session. Instance of {@link
@@ -682,6 +690,7 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->i_total = isset($data['i_total']) ? (int)$data['i_total'] : null;
         $this->i_visit_return = isset($data['i_visit_return']) ? (int)$data['i_visit_return'] : null;
         $this->id_gender = isset($data['id_gender']) ? (int)$data['id_gender'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->id_pass_prospect = isset($data['id_pass_prospect']) ? (int)$data['id_pass_prospect'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
         $this->id_visit = isset($data['id_visit']) ? (int)$data['id_visit'] : null;
@@ -708,7 +717,6 @@ class AttendanceListByTokenGetResponseListConfirm
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
         $this->k_login_promotion_spend = isset($data['k_login_promotion_spend']) ? (string)$data['k_login_promotion_spend'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
-        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
         $this->o_purchase_item = isset($data['o_purchase_item']) ? (string)$data['o_purchase_item'] : null;
         $this->s_expire = isset($data['s_expire']) ? (string)$data['s_expire'] : null;
         $this->s_firstname = isset($data['s_firstname']) ? (string)$data['s_firstname'] : null;

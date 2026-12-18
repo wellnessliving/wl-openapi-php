@@ -61,7 +61,8 @@ class SupplierListGetResponseSupplier
     public ?string $text_title = null;
 
     /**
-     * The URL of the website of the supplier. An empty string when there is none.
+     * The URL of the website of the supplier, as it was typed: a full link (`https://example.com/shop`) or a bare
+     *   domain (`example.com`). An empty string when there is none.
      *
      * @var string|null
      */

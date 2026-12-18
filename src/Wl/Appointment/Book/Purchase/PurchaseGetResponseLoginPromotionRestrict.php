@@ -26,13 +26,18 @@ class PurchaseGetResponseLoginPromotionRestrict
     public ?bool $is_limit_time = null;
 
     /**
-     * The unit of `i_limit` and `i_remain`: `sessions` where the restriction counts visits, `minutes` or
-     * `hours` where it counts time (the unit in which its limit is set; `i_limit` and `i_remain` are minutes
-     * in both).
+     * The unit of `i_limit` and `i_remain`, one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where the restriction counts visits, {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts time (the unit in which its limit is
+     * set; `i_limit` and
+     * `i_remain` are minutes in both).
      *
-     * @var string|null
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
      */
-    public ?string $sid_limit_unit = null;
+    public ?int $id_limit_unit = null;
 
     /**
      * The whole minutes left of a restriction counting time, `0` where more time was used than allowed.
@@ -76,7 +81,7 @@ class PurchaseGetResponseLoginPromotionRestrict
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;
         $this->i_remain = isset($data['i_remain']) ? (int)$data['i_remain'] : null;
         $this->is_limit_time = isset($data['is_limit_time']) ? (bool)$data['is_limit_time'] : null;
-        $this->sid_limit_unit = isset($data['sid_limit_unit']) ? (string)$data['sid_limit_unit'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->i_remain_minute = isset($data['i_remain_minute']) ? (int)$data['i_remain_minute'] : null;
         $this->text_restriction = isset($data['text_restriction']) ? (string)$data['text_restriction'] : null;
         $this->text_limit = isset($data['text_limit']) ? (string)$data['text_limit'] : null;
