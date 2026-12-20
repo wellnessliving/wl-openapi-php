@@ -16,9 +16,9 @@ class CouponInfoGetRequest
      *
      *
      *
-     * In the request, send either this key or {@link \WlSdk\Wl\Login\Coupon\CouponInfo}, not both. `null` if the
-     * gift card is
-     * found by its number.
+     * In the request, send either this key or {@link \WlSdk\Wl\Login\Coupon\CouponInfo}, not both; `null` to find
+     * the gift card
+     * by its number. The result always holds the key of the found gift card.
      *
      * @var string|null
      */

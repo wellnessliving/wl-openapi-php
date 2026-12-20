@@ -70,18 +70,22 @@ class CouponInfoGetResponse
     public ?string $dtl_purchase = null;
 
     /**
-     * The date and time when the gift card was used, in the time zone of the business, in the MySQL format. `null`
+     * The date and time when the gift card was redeemed completely, by the use that brought its balance to zero,
+     * in
+     * the time zone of the business, in the MySQL format. `null` if the gift card is not redeemed completely, or
      * if
-     * this date is not recorded on the gift card.
+     * this date is not recorded on the gift card. Every use of the gift card is in {@link
+     * \WlSdk\Wl\Login\Coupon\CouponInfoGetResponse::$a_redeem}.
      *
      * @var string|null
      */
     public ?string $dtl_redeem = null;
 
     /**
-     * Where the gift card was used. One of the {@link \WlSdk\Wl\Login\Coupon\PointOfRedemptionSid} constants.
-     * `null` if this is not recorded
-     * on the gift card.
+     * Where the gift card was redeemed completely, by the use that brought its balance to zero. One of the
+     * {@link \WlSdk\Wl\Login\Coupon\PointOfRedemptionSid} constants. `null` if the gift card is not redeemed
+     * completely, or if this is not
+     * recorded on the gift card.
      *
      * @var int|null
      * @see \WlSdk\Wl\Login\Coupon\PointOfRedemptionSid
@@ -139,9 +143,9 @@ class CouponInfoGetResponse
      *
      *
      *
-     * In the request, send either this key or {@link \WlSdk\Wl\Login\Coupon\CouponInfo}, not both. `null` if the
-     * gift card is
-     * found by its number.
+     * In the request, send either this key or {@link \WlSdk\Wl\Login\Coupon\CouponInfo}, not both; `null` to find
+     * the gift card
+     * by its number. The result always holds the key of the found gift card.
      *
      * @var string|null
      */

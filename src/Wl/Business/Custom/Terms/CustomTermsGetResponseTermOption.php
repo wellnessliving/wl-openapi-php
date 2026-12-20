@@ -17,6 +17,8 @@ class CustomTermsGetResponseTermOption
      * (e.g. for {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}, this is one of {@link
      * \WlSdk\Wl\Business\Custom\Terms\ClientTermOptionSid} constants).
      *
+     * `null` only where a post leaves it out; `get()` always gives it.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Business\Custom\Terms\ClientTermOptionSid
      */

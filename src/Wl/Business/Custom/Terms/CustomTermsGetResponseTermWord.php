@@ -13,6 +13,15 @@ class CustomTermsGetResponseTermWord
     public ?int $id_term = null;
 
     /**
+     * The language of the word: `en`. Only English words are accepted now. Required in a save: an entry without
+     * its
+     * language is refused, not taken for English.
+     *
+     * @var string|null
+     */
+    public ?string $s_language = null;
+
+    /**
      * The indefinite article of the word: `a` or `an`.
      *
      * In a save it is optional: if it is not given, the article of the same word saved before is kept, and for a
@@ -21,14 +30,7 @@ class CustomTermsGetResponseTermWord
      *
      * @var string|null
      */
-    public ?string $s_article = null;
-
-    /**
-     * The language of the word: `en`. Only English words are accepted now.
-     *
-     * @var string|null
-     */
-    public ?string $s_language = null;
+    public ?string $text_article = null;
 
     /**
      * The plural of the word ("Athletes").
@@ -39,7 +41,7 @@ class CustomTermsGetResponseTermWord
      *
      * @var string|null
      */
-    public ?string $s_many = null;
+    public ?string $text_plural = null;
 
     /**
      * The singular of the word ("Athlete"). 1 to 50 characters: letters, spaces, hyphens and apostrophes; the
@@ -50,14 +52,14 @@ class CustomTermsGetResponseTermWord
      *
      * @var string|null
      */
-    public ?string $s_one = null;
+    public ?string $text_singular = null;
 
     public function __construct(array $data)
     {
         $this->id_term = isset($data['id_term']) ? (int)$data['id_term'] : null;
-        $this->s_article = isset($data['s_article']) ? (string)$data['s_article'] : null;
         $this->s_language = isset($data['s_language']) ? (string)$data['s_language'] : null;
-        $this->s_many = isset($data['s_many']) ? (string)$data['s_many'] : null;
-        $this->s_one = isset($data['s_one']) ? (string)$data['s_one'] : null;
+        $this->text_article = isset($data['text_article']) ? (string)$data['text_article'] : null;
+        $this->text_plural = isset($data['text_plural']) ? (string)$data['text_plural'] : null;
+        $this->text_singular = isset($data['text_singular']) ? (string)$data['text_singular'] : null;
     }
 }

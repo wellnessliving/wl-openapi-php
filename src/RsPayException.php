@@ -274,7 +274,8 @@ namespace WlSdk;
  * - 81 (`INSTALLMENT_DATE_EMPTY`): Installment date is not specified.
  * - 82 (`INSTALLMENT_DATE_FORMAT`): Installment date format is invalid.
  * - 84 (`INSTALLMENT_DATE_FUTURE`): Installment date is too deep in the future.
- * - 83 (`INSTALLMENT_DATE_PAST`): Installment date is in the past (minimum is today).
+ * - 83 (`INSTALLMENT_DATE_PAST`): Installment date is in the past (minimum is today), or the day has changed since the
+ * payment form was opened.
  * - 91 (`INSTALLMENT_DURATION_DISABLE`): Installment plan: Duration of a period is not allowed.
  * - 92 (`INSTALLMENT_DURATION_MAX`): Installment plan: Maximum total duration of installment plan is 100 years.
  * - 90 (`INSTALLMENT_DURATION_NX`): Installment plan: Duration of a period does not exist.
@@ -988,7 +989,7 @@ class RsPayException
     /** Installment date is too deep in the future. */
     public const INSTALLMENT_DATE_FUTURE = 84;
 
-    /** Installment date is in the past (minimum is today). */
+    /** Installment date is in the past (minimum is today), or the day has changed since the payment form was opened. */
     public const INSTALLMENT_DATE_PAST = 83;
 
     /** Installment plan: Duration of a period is not allowed. */

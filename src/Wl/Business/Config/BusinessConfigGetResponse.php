@@ -26,6 +26,8 @@ class BusinessConfigGetResponse
      *
      * It is set in Setup > Business > Business Policies > Payments & Statements.
      *
+     *
+     *
      * If `true`, a positive account balance of the client pays a scheduled automatic payment first: a balance that
      * covers the payment pays all of it, and a smaller balance pays a part while the saved card or ACH account
      * pays the
