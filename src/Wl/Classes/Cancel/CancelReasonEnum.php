@@ -3,7 +3,7 @@
 namespace WlSdk\Wl\Classes\Cancel;
 
 /**
- * Why the system cancelled a class session by itself, see CancelReason.
+ * Why the system cancelled a class session by itself.
  *
  * A cancel by staff has no reason, so it has no case here.
  *

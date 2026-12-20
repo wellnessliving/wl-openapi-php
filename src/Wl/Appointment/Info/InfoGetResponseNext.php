@@ -55,7 +55,7 @@ class InfoGetResponseNext
 
     /**
      * Name of the staff member. For a request from the back office of the business, the full first and last name,
-     *   for example `Anne Smith`. Otherwise in the form that the business shows to clients (the setting of the
+     *   for example `Alice Smith`. Otherwise in the form that the business shows to clients (the setting of the
      *   business, one of {@link \WlSdk\Wl\Schedule\Design\StaffNameSid} constants).
      * <p>Empty if no staff assigned.</p>
      *
