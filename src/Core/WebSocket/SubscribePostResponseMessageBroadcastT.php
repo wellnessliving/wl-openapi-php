@@ -5,44 +5,46 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastT
 {
     /**
-     * End of change interval.
+     * Number of successfully processed items.
      *
-     * Empty string if change interval has no end.
-     *
-     * @var string|null
+     * @var int|null
      */
-    public ?string $dt_end_local = null;
+    public ?int $i_complete = null;
 
     /**
-     * Start of change interval.
+     * Number of failed items.
      *
-     * @var string|null
+     * @var int|null
      */
-    public ?string $dt_start_local = null;
+    public ?int $i_fail = null;
 
     /**
-     * New "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
+     * Number of items left to process.
      *
-     * `null` means system default tab.
-     *
-     * @var string|null
+     * @var int|null
      */
-    public ?string $k_class_tab_new = null;
+    public ?int $i_left = null;
 
     /**
-     * Old "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
-     *
-     * `null` means system default tab.
+     * Key of the import being processing.
      *
      * @var string|null
      */
-    public ?string $k_class_tab_old = null;
+    public ?string $k_import = null;
+
+    /**
+     * Url link to download log file with import progress.
+     *
+     * @var string|null
+     */
+    public ?string $url_log = null;
 
     public function __construct(array $data)
     {
-        $this->dt_end_local = isset($data['dt_end_local']) ? (string)$data['dt_end_local'] : null;
-        $this->dt_start_local = isset($data['dt_start_local']) ? (string)$data['dt_start_local'] : null;
-        $this->k_class_tab_new = isset($data['k_class_tab_new']) ? (string)$data['k_class_tab_new'] : null;
-        $this->k_class_tab_old = isset($data['k_class_tab_old']) ? (string)$data['k_class_tab_old'] : null;
+        $this->i_complete = isset($data['i_complete']) ? (int)$data['i_complete'] : null;
+        $this->i_fail = isset($data['i_fail']) ? (int)$data['i_fail'] : null;
+        $this->i_left = isset($data['i_left']) ? (int)$data['i_left'] : null;
+        $this->k_import = isset($data['k_import']) ? (string)$data['k_import'] : null;
+        $this->url_log = isset($data['url_log']) ? (string)$data['url_log'] : null;
     }
 }

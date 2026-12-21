@@ -2,7 +2,7 @@
 
 namespace WlSdk\Core\WebSocket;
 
-class SubscribePostResponseMessageBroadcastDDataUserProfile
+class SubscribePostResponseMessageBroadcastFDataUserProfile
 {
     /**
      * User gender. One of {@link \WlSdk\Wl\Gender\GenderSid} constants.

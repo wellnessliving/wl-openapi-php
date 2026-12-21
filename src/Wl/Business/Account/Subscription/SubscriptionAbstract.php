@@ -6,17 +6,17 @@ namespace WlSdk\Wl\Business\Account\Subscription;
  * Subscription manager.
  *
  * Values:
+ * - 858 (`Wl\Business\Account\Subscription\Achieve\AchieveSubscription`):
+ * Wl\Business\Account\Subscription\Achieve\AchieveSubscription
+ * - 1868 (`Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription`):
+ * Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription
+ * - 863 (`Wl\Business\Account\Subscription\Website\WebsiteSubscription`): Website subscription.
  * - 857 (`Wl\Business\Account\Subscription\Sms\SmsSubscription`): Wl\Business\Account\Subscription\Sms\SmsSubscription
  * - 1250 (`Wl\Business\Account\Subscription\Collections\CollectionsSubscription`): Class for "Collections"
  * subscription.
- * - 863 (`Wl\Business\Account\Subscription\Website\WebsiteSubscription`): Website subscription.
- * - 1868 (`Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription`):
- * Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription
  * - 2331 (`Wl\Business\Account\Subscription\QuickBooks\QuickBooksSubscription`): Quickbooks Suite subscription.
  * - 2366 (`Wl\Business\Account\Subscription\BridgeAthletic\BridgeAthleticSubscription`):
  * Wl\Business\Account\Subscription\BridgeAthletic\BridgeAthleticSubscription
- * - 858 (`Wl\Business\Account\Subscription\Achieve\AchieveSubscription`):
- * Wl\Business\Account\Subscription\Achieve\AchieveSubscription
  * - 882 (`Wl\Business\Account\Subscription\Asset\AssetSubscription`): Asset subscription settings reader.
  * - 1965 (`Wl\Business\Account\Subscription\Email\EmailSubscription`): Email marketing services.
  * - 2166 (`Wl\Business\Account\Subscription\Eml\ConstantContactSubscription`): Eml marketing subscription for
@@ -55,26 +55,26 @@ namespace WlSdk\Wl\Business\Account\Subscription;
  */
 class SubscriptionAbstract
 {
+    /** Wl\Business\Account\Subscription\Achieve\AchieveSubscription */
+    public const AchieveSubscription = 858;
+
+    /** Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription */
+    public const AiAgentSubscription = 1868;
+
+    /** Website subscription. */
+    public const WebsiteSubscription = 863;
+
     /** Wl\Business\Account\Subscription\Sms\SmsSubscription */
     public const SmsSubscription = 857;
 
     /** Class for "Collections" subscription. */
     public const CollectionsSubscription = 1250;
 
-    /** Website subscription. */
-    public const WebsiteSubscription = 863;
-
-    /** Wl\Business\Account\Subscription\AiAgent\AiAgentSubscription */
-    public const AiAgentSubscription = 1868;
-
     /** Quickbooks Suite subscription. */
     public const QuickBooksSubscription = 2331;
 
     /** Wl\Business\Account\Subscription\BridgeAthletic\BridgeAthleticSubscription */
     public const BridgeAthleticSubscription = 2366;
-
-    /** Wl\Business\Account\Subscription\Achieve\AchieveSubscription */
-    public const AchieveSubscription = 858;
 
     /** Asset subscription settings reader. */
     public const AssetSubscription = 882;

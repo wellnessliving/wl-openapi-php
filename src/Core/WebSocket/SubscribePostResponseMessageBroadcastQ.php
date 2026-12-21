@@ -5,24 +5,30 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastQ
 {
     /**
-     * Key of the client type.
-     *
-     * `null` if client type is not set.
+     * The text of the error.
      *
      * @var string|null
      */
-    public ?string $k_login_type = null;
+    public ?string $html_error_message = null;
 
     /**
-     * Key of the user.
+     * The unique key of the sent SMS.
      *
      * @var string|null
      */
-    public ?string $uid = null;
+    public ?string $s_key = null;
+
+    /**
+     * The time in UNIX format when socket message was sent.
+     *
+     * @var int|null
+     */
+    public ?int $tl_send = null;
 
     public function __construct(array $data)
     {
-        $this->k_login_type = isset($data['k_login_type']) ? (string)$data['k_login_type'] : null;
-        $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;
+        $this->html_error_message = isset($data['html_error_message']) ? (string)$data['html_error_message'] : null;
+        $this->s_key = isset($data['s_key']) ? (string)$data['s_key'] : null;
+        $this->tl_send = isset($data['tl_send']) ? (int)$data['tl_send'] : null;
     }
 }

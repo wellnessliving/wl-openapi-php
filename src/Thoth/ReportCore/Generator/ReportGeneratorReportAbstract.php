@@ -10,57 +10,59 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * profile, listing the latest Progress Log entry (within a date range)
  *   for each client. Each row represents a unique client.
  * - 1849 (`Thoth\ProgressLog\Report\ProgressLogListReport`): Progress log list report.
+ * - 1358 (`Wl\Login\Account\LoginAccountReport`): "Balance Due Report".
+ *   List of clients with their accounts state.
  * - 2352 (`Wl\Purchase\Membership\MembershipReport`): External membership report.
+ *   Is developed as microservice. This class only provides access validation and URL generation.
+ * - 1713 (`Wl\Purchase\Reconcile\ReconcileReport`): External reconciliation report for franchisee.
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1670 (`Wl\Purchase\Tip\PurchaseTipReport`): Report to show details of the earned tips by staff members who takes
  * tips.
- * - 1713 (`Wl\Purchase\Reconcile\ReconcileReport`): External reconciliation report for franchisee.
+ * - 2495 (`Wl\Attendance\Franchisor\FranchisorAttendanceReport`): External attendance report of a franchisor.
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 1050 (`Wl\Appointment\Report\BookingFlowReport`): Client Appointment Booking Flow report.
  * - 1556 (`Wl\Visit\Report\VisitBuySummaryReport`): Controls list report for attendance.
  * - 1740 (`Wl\Visit\Report\VisitLifetimeReport`): Controls list for "Lifetime Value & Visit Milestones" report.
- * - 1791 (`Wl\Lead\Report\LeadManagementReport`): "Lead Management Report".
- * - 1358 (`Wl\Login\Account\LoginAccountReport`): "Balance Due Report".
- *   List of clients with their accounts state.
- * - 1287 (`Wl\Member\Report\MemberReport`): "All clients" report generator (this report used for the "Clients" link
- * accessed from the top nav or WL menu).
- * - 689 (`Wl\Member\Report\MemberAllReport`): "All clients" report generator.
- * - 2329 (`Wl\Member\Report\MemberProfileReport`): "Client Data" report generator.
  * - 1271 (`Wl\Collector\Report\DebtReport`): Report with list of debts that should be sent to third party service to
  * collect a debt by force.
  * - 1290 (`Wl\Collector\Report\TransactionReport`): Report with list of all debt payments.
  * - 1297 (`Wl\Collector\Report\TransactionCollectorReport`): Report with list of payments that were performed via
  * collections service.
- * - 2495 (`Wl\Attendance\Franchisor\FranchisorAttendanceReport`): External attendance report of a franchisor.
- *   Is developed as microservice. This class only provides access validation and URL generation.
+ * - 1791 (`Wl\Lead\Report\LeadManagementReport`): "Lead Management Report".
+ * - 1287 (`Wl\Member\Report\MemberReport`): "All clients" report generator (this report used for the "Clients" link
+ * accessed from the top nav or WL menu).
+ * - 689 (`Wl\Member\Report\MemberAllReport`): "All clients" report generator.
+ * - 2329 (`Wl\Member\Report\MemberProfileReport`): "Client Data" report generator.
+ * - 1763 (`Thoth\MarketingCampaigns\Report\CampaignList\CampaignListReport`): "Marketing Campaigns" list report.
+ * - 1777 (`Thoth\MarketingCampaigns\Report\CampaignDetail\CampaignDetailReport`): "Marketing Campaigns" detail report.
+ * - 919 (`Thoth\ReportCore\Generator\Example\ExampleReport`): Example report used to demonstrate report creation in
+ * step by step guide.
+ *
+ *   See `namespace.Wl/Report/Generator/doc/how-to-create-a-report.md`.
+ * - 2226 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReport`): Executes a registry-stored SQL query and exposes
+ * the result as a report.
+ * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
+ * - 1255 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReport`): Report about user's transactions.
+ * - 1321 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReport`): Report about client's
+ * transactions.
+ * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
+ * report (item view).
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 799 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReport`): "All Transactions" report.
  *
  *   This is a placeholder for now.
  *
  *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
  *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
- * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
- * report (item view).
- *
- *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
- *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
- * - 1255 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReport`): Report about user's transactions.
- * - 1321 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReport`): Report about client's
- * transactions.
- * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
  * - 900 (`Thoth\Report\SalesReport\Product\ProductCostItemReport`): "Cost of Goods Sold" report.
- * - 1777 (`Thoth\MarketingCampaigns\Report\CampaignDetail\CampaignDetailReport`): "Marketing Campaigns" detail report.
- * - 1763 (`Thoth\MarketingCampaigns\Report\CampaignList\CampaignListReport`): "Marketing Campaigns" list report.
- * - 2226 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReport`): Executes a registry-stored SQL query and exposes
- * the result as a report.
- * - 919 (`Thoth\ReportCore\Generator\Example\ExampleReport`): Example report used to demonstrate report creation in
- * step by step guide.
- *
- *   See `namespace.Wl/Report/Generator/doc/how-to-create-a-report.md`.
- * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
- * limiter.
- * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
+ * - 1697 (`Wl\Mail\History\Report\MailHistoryReport`): "Email History" report.
+ * - 1450 (`Wl\Login\Franchise\Status\StatusListReport`): Franchise client status report.
+ * - 1385 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReport`): "All Transactions" report.
+ * - 1504 (`Wl\Login\Franchise\Detail\DetailListReport`): Franchise client detail report generator.
+ * - 1619 (`Wl\Login\Rank\Report\LoginRankReport`): "Belts" report.
  * - 2625 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReport`): "Membership Details by Location" report of a
  * franchisor on the Next-Gen Dashboard.
  *
@@ -75,11 +77,22 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
  * is not changed and stays in the list of
  *   reports beside this one, and the access to each of them is set by the role separately.
- * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
- * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.
+ * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
+ * limiter.
+ * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
+ * - 1522 (`Wl\Attendance\Report\Appointment\DetailReport`): Controls detailed appointment analysis report in list
+ * format.
+ * - 1523 (`Wl\Attendance\Report\Appointment\SummaryReport`): Controls appointment summary report in list format.
+ * - 1744 (`Wl\Staff\Pay\Report\StaffPayDetailReport`): Report to show detailed list of instructor's classes and
+ * payments for these classes.
+ * - 1751 (`Wl\Staff\Pay\Report\StaffPaySummaryReport`): "Payroll Summary" report.
+ * - 1971 (`Wl\Staff\Pay\Report\StaffPayDetailWithUpcomingReport`): Special version of the report to calculate upcoming
+ * visits revenue.
  * - 1608 (`Wl\Visit\Revenue\Report\VisitRevenueDetailReport`): "Revenue by Service" report.
+ * - 1603 (`Wl\Visit\Revenue\Report\VisitRevenueServiceReport`): "Service Revenue Summary" report.
  * - 1602 (`Wl\Visit\Revenue\Report\VisitRevenueServiceTypeReport`): "Revenue by Service Type" report.
- * - 1451 (`Wl\Lead\Franchise\Report\LeadByLocationReport`): "Leads by location" report.
+ * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.
+ * - 1705 (`Wl\Franchise\Fee\Report\FeeLocationReport`): "Royalties And Fees By Location" corporate report.
  * - 2570 (`Wl\Lead\Franchise\Report\EnterpriseLeadReport`): "Leads by location" report of a franchisor on the Next-Gen
  * Dashboard.
  *
@@ -87,37 +100,18 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
  * is not changed and stays in the list of
  *   reports beside this one, and the access to each of them is set by the role separately.
- * - 1619 (`Wl\Login\Rank\Report\LoginRankReport`): "Belts" report.
- * - 1450 (`Wl\Login\Franchise\Status\StatusListReport`): Franchise client status report.
- * - 1385 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReport`): "All Transactions" report.
- * - 1504 (`Wl\Login\Franchise\Detail\DetailListReport`): Franchise client detail report generator.
- * - 1697 (`Wl\Mail\History\Report\MailHistoryReport`): "Email History" report.
- * - 1744 (`Wl\Staff\Pay\Report\StaffPayDetailReport`): Report to show detailed list of instructor's classes and
- * payments for these classes.
- * - 1751 (`Wl\Staff\Pay\Report\StaffPaySummaryReport`): "Payroll Summary" report.
- * - 1971 (`Wl\Staff\Pay\Report\StaffPayDetailWithUpcomingReport`): Special version of the report to calculate upcoming
- * visits revenue.
- * - 1705 (`Wl\Franchise\Fee\Report\FeeLocationReport`): "Royalties And Fees By Location" corporate report.
+ * - 1451 (`Wl\Lead\Franchise\Report\LeadByLocationReport`): "Leads by location" report.
  * - 2193 (`Wl\Sms\History\Report\SmsHistoryReport`): "SMS History" report.
- * - 1522 (`Wl\Attendance\Report\Appointment\DetailReport`): Controls detailed appointment analysis report in list
- * format.
- * - 1523 (`Wl\Attendance\Report\Appointment\SummaryReport`): Controls appointment summary report in list format.
- * - 2316 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReport`): "Bulk Charges" report. Summary of
- * Bulk Billing batches created from the Clients tab.
+ * - 1254 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReport`): "Stripe Payout
+ * Reconciliation" report.
+ * - 1908 (`Thoth\Report\SalesReport\Client\AccountReport\AccountHistoryReport`): "Account Balance History" report.
+ * - 2223 (`Thoth\Report\SalesReport\Client\ClientStatementHistoryReport\ClientStatementHistoryReport`): "Statement
+ * History" report.
  *
- *   There is no persisted "expected total" for a batch - `Wl\Billing\Bulk\PurchaseBatchManager::create()` does not
- *   compute or store one. It does, however, freeze each item's price into `wl_purchase_batch_item.m_price` at that
- *   same moment, and `Wl\Billing\Bulk\PurchaseBatchBill::billClient()` bills every client off that frozen price, not
- *   off the price list current at billing time. `Total Amount` therefore combines the already-charged clients'
- *   actual `RsPurchaseSql::$f_sum`, `m_surcharge` with a re-pricing (via `BulkBillingManager::purchaseItemTotal()`,
- *   passed the same frozen `m_price`) of the clients still pending/failed - see
- *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}.
- *
- *   The `Wl\Billing\Bulk\*` references above are plain text, not `{@link}` tags, on purpose - this class docblock is
- *   surfaced as the `Bulk Charges` entry's description in the `$cid_report` enum of every report-facing API
- *   (`{@link \WlSdk\Thoth\ReportCore\Generator\Query}`, `{@link \WlSdk\Wl\Report\Access}`, and others), and the
- * OpenAPI
- *   generator rejects `{@link}` references to `Wl\Billing\Bulk\*` there as internal-class leaks into public docs.
+ *   Lists account statements generated for a client.
+ * - 1295 (`Thoth\Report\SalesReport\Client\SummaryReport\SummaryReport`): "Sales Summary by Client" report.
+ * - 1572 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReport`): "Cash Reconciliation Summary" report.
+ *   This report is only accessible as a part of "Sales and Attendance Summary" report.
  * - 2325 (`Thoth\Report\SalesReport\Transaction\BulkChargesDetail\BulkChargesDetailReport`): "Bulk Charges" batch
  * detail report. Client-level drill-down for a single batch, reached from
  *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s `Batch ID`/`Total Clients` columns.
@@ -136,37 +130,53 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   columns), or from {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own re-priced
  * `a_tax_by_name` for a `PENDING`/`FAIL` client - see
  *   SAL-1195.
- * - 1572 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReport`): "Cash Reconciliation Summary" report.
- *   This report is only accessible as a part of "Sales and Attendance Summary" report.
  * - 1283 (`Thoth\Report\SalesReport\Transaction\Batch\BatchReport`): "Batch Report".
  *
  *   Report by transactions that are bathing.
  *   Batching is a process when all transactions are sent to processing by merchant in a certain time of next day.
- * - 1908 (`Thoth\Report\SalesReport\Client\AccountReport\AccountHistoryReport`): "Account Balance History" report.
- * - 2223 (`Thoth\Report\SalesReport\Client\ClientStatementHistoryReport\ClientStatementHistoryReport`): "Statement
- * History" report.
+ * - 2316 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReport`): "Bulk Charges" report. Summary of
+ * Bulk Billing batches created from the Clients tab.
  *
- *   Lists account statements generated for a client.
- * - 1295 (`Thoth\Report\SalesReport\Client\SummaryReport\SummaryReport`): "Sales Summary by Client" report.
+ *   There is no persisted "expected total" for a batch - `Wl\Billing\Bulk\PurchaseBatchManager::create()` does not
+ *   compute or store one. It does, however, freeze each item's price into `wl_purchase_batch_item.m_price` at that
+ *   same moment, and `Wl\Billing\Bulk\PurchaseBatchBill::billClient()` bills every client off that frozen price, not
+ *   off the price list current at billing time. `Total Amount` therefore combines the already-charged clients'
+ *   actual `RsPurchaseSql::$f_sum`, `m_surcharge` with a re-pricing (via `BulkBillingManager::purchaseItemTotal()`,
+ *   passed the same frozen `m_price`) of the clients still pending/failed - see
+ *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}.
+ *
+ *   The `Wl\Billing\Bulk\*` references above are plain text, not `{@link}` tags, on purpose - this class docblock is
+ *   surfaced as the `Bulk Charges` entry's description in the `$cid_report` enum of every report-facing API
+ *   (`{@link \WlSdk\Thoth\ReportCore\Generator\Query}`, `{@link \WlSdk\Wl\Report\Access}`, and others), and the
+ * OpenAPI
+ *   generator rejects `{@link}` references to `Wl\Billing\Bulk\*` there as internal-class leaks into public docs.
+ * - 1398 (`Thoth\Report\SalesReport\PayMethod\SummaryReport\SummaryReport`): "Sales Summary by Payment Method" report.
+ * - 1262 (`Thoth\Report\SalesReport\Tag\Detail\ListRevenueReport`): "Sales Details by Revenue Category" report.
+ * - 1268 (`Thoth\Report\SalesReport\Tag\Summary\ListReport`): "Sales Summary by Revenue Category" report.
  * - 1448 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReport`): "Enterprise Reports -> Memberships
  * Details by Location" report. Detailed list of all memberships in the franchise.
  * - 1498 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReport`): Franchise "Memberships Summary by
  * Location" report.
- * - 1262 (`Thoth\Report\SalesReport\Tag\Detail\ListRevenueReport`): "Sales Details by Revenue Category" report.
- * - 1268 (`Thoth\Report\SalesReport\Tag\Summary\ListReport`): "Sales Summary by Revenue Category" report.
- * - 1031 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReport`): Generator class for "Sales
- * Summary By Location" report (item view).
  * - 1042 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryPaymentReport`): Generator class for
  * "Sales Summary By Location" report (payment view).
- * - 1398 (`Thoth\Report\SalesReport\PayMethod\SummaryReport\SummaryReport`): "Sales Summary by Payment Method" report.
+ * - 1031 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReport`): Generator class for "Sales
+ * Summary By Location" report (item view).
  * - 1264 (`Thoth\Report\SalesReport\PurchaseOption\Summary\SummaryReport`): "Sales Summary by Purchase Options"
  * report.
  * - 1216 (`Thoth\Report\SalesReport\Integration\Autymate\AutymateTransactionAllItemReport`): Autymate extension of the
  * "All Transactions" report.
  *   The Autymate user is able to access the "All Transactions" report, but only for the businesses they have an
  * agreement with.
- * - 1254 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReport`): "Stripe Payout
- * Reconciliation" report.
+ * - 2218 (`Wl\Login\Promotion\GuestPass\Report\GuestPassHistoryReport`): "Guest Pass History" report shown on the
+ * client profile under Account.
+ *
+ *   Each row represents a single guest pass invite: either sent by the profile owner (host)
+ *   or received by the profile owner as a guest. The row reflects the current real-time state of
+ *   that invite - sent, expired, or the underlying visit's status if the guest has used the pass.
+ * - 930 (`Wl\Purchase\Item\Report\FilterLimiter\FilterLimiterReport`): Supporting report which used for filter
+ * limiter.
+ * - 1261 (`Wl\Purchase\Item\Report\FilterLimiterClient\FilterLimiterReport`): Supporting report which used for filter
+ * limiter of client reports.
  * - 1161 (`Wl\Business\Account\Revenue\Processing\RevenueProcessingReport`): Report with total processing amounts by
  * customers.
  *
@@ -176,29 +186,21 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   Lists off-site location resources across all franchise member businesses.
  * - 1455 (`Wl\Business\Franchise\Hours\ReportGeneration\BusinessHoursReport`):
  * Wl\Business\Franchise\Hours\ReportGeneration\BusinessHoursReport
- * - 930 (`Wl\Purchase\Item\Report\FilterLimiter\FilterLimiterReport`): Supporting report which used for filter
- * limiter.
- * - 1261 (`Wl\Purchase\Item\Report\FilterLimiterClient\FilterLimiterReport`): Supporting report which used for filter
- * limiter of client reports.
+ * - 1748 (`Wl\Staff\Pay\Report\StaffMemberLimiter\FilterLimiterReport`): Supporting report which used for payroll
+ * details filter limiter.
  * - 1456 (`Wl\Visit\Location\Cross\Detail\VisitLocationCrossDetailReport`): "Cross-Location Visit Details" report.
  * - 1480 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReport`): "Cross-Location Visit Summary"
  * report.
- * - 2218 (`Wl\Login\Promotion\GuestPass\Report\GuestPassHistoryReport`): "Guest Pass History" report shown on the
- * client profile under Account.
- *
- *   Each row represents a single guest pass invite: either sent by the profile owner (host)
- *   or received by the profile owner as a guest. The row reflects the current real-time state of
- *   that invite - sent, expired, or the underlying visit's status if the guest has used the pass.
- * - 1748 (`Wl\Staff\Pay\Report\StaffMemberLimiter\FilterLimiterReport`): Supporting report which used for payroll
- * details filter limiter.
  * - 1668 (`Wl\Contact\Member\History\Report\ContactHistoryReport`): "Contact History" report.
  * - 1692 (`Wl\Contact\Member\History\Report\ContactHistoryClientReport`): "Contact History" report for the specified
  * client.
  * - 1727 (`Wl\Shop\Product\Inventory\Report\InventoryReport`): "Inventory On Hand" report.
- * - 1557 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\ApprovedReport`): "Batch Reconciliation Summary"
- * (Approved) report.
  * - 1560 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\SettledReport`): "Batch Reconciliation Summary"
  * (Settled) report.
+ * - 1557 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\ApprovedReport`): "Batch Reconciliation Summary"
+ * (Approved) report.
+ * - 1580 (`Thoth\Report\SalesReport\Closeout\Report\PurchaseOption\UsageReport`): "Purchase Option Usage Summary"
+ * report.
  * - 1034 (`Thoth\Report\SalesReport\Franchise\Location\Detail\PurchaseFranchiseLocationPaymentReport`): Generates data
  * for "Sales Details By Location" corporate report.
  * - 961 (`Thoth\Report\SalesReport\Franchise\Location\Detail\PurchaseFranchiseLocationReport`): Generates data for
@@ -217,8 +219,6 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1025 (`Thoth\Report\SalesReport\Franchise\Location\Summary\PurchaseFranchiseLocationSummaryReport`): Generates
  * data for "Sales Summary By Location" corporate report.
  * - 1274 (`Thoth\Report\SalesReport\Franchise\Sale\Compare\CompareListReport`): "YOY Sales Comparison" report.
- * - 1580 (`Thoth\Report\SalesReport\Closeout\Report\PurchaseOption\UsageReport`): "Purchase Option Usage Summary"
- * report.
  * - 1472 (`Wl\Visit\Franchise\Location\Cross\Detail\VisitFranchiseLocationCrossDetailReport`): Franchise
  * "Cross-Location Visit Details" report.
  * - 1470 (`Wl\Visit\Franchise\Location\Cross\Detail\VisitFranchiseeLocationCrossDetailReport`): Franchisee
@@ -236,14 +236,20 @@ class ReportGeneratorReportAbstract
     /** Progress log list report. */
     public const ProgressLogListReport = 1849;
 
+    /** "Balance Due Report". */
+    public const LoginAccountReport = 1358;
+
     /** External membership report. */
     public const MembershipReport = 2352;
+
+    /** External reconciliation report for franchisee. */
+    public const ReconcileReport = 1713;
 
     /** Report to show details of the earned tips by staff members who takes tips. */
     public const PurchaseTipReport = 1670;
 
-    /** External reconciliation report for franchisee. */
-    public const ReconcileReport = 1713;
+    /** External attendance report of a franchisor. */
+    public const FranchisorAttendanceReport = 2495;
 
     /** Client Appointment Booking Flow report. */
     public const BookingFlowReport = 1050;
@@ -254,11 +260,17 @@ class ReportGeneratorReportAbstract
     /** Controls list for "Lifetime Value & Visit Milestones" report. */
     public const VisitLifetimeReport = 1740;
 
+    /** Report with list of debts that should be sent to third party service to collect a debt by force. */
+    public const DebtReport = 1271;
+
+    /** Report with list of all debt payments. */
+    public const TransactionReport = 1290;
+
+    /** Report with list of payments that were performed via collections service. */
+    public const TransactionCollectorReport = 1297;
+
     /** "Lead Management Report". */
     public const LeadManagementReport = 1791;
-
-    /** "Balance Due Report". */
-    public const LoginAccountReport = 1358;
 
     /** "All clients" report generator (this report used for the "Clients" link accessed from the top nav or WL menu). */
     public const MemberReport = 1287;
@@ -269,26 +281,20 @@ class ReportGeneratorReportAbstract
     /** "Client Data" report generator. */
     public const MemberProfileReport = 2329;
 
-    /** Report with list of debts that should be sent to third party service to collect a debt by force. */
-    public const DebtReport = 1271;
+    /** "Marketing Campaigns" list report. */
+    public const CampaignListReport = 1763;
 
-    /** Report with list of all debt payments. */
-    public const TransactionReport = 1290;
+    /** "Marketing Campaigns" detail report. */
+    public const CampaignDetailReport = 1777;
 
-    /** Report with list of payments that were performed via collections service. */
-    public const TransactionCollectorReport = 1297;
+    /** Example report used to demonstrate report creation in step by step guide. */
+    public const ExampleReport = 919;
 
-    /** External attendance report of a franchisor. */
-    public const FranchisorAttendanceReport = 2495;
+    /** Executes a registry-stored SQL query and exposes the result as a report. */
+    public const ReportQueryReport = 2226;
 
-    /** "All Transactions" report. */
-    public const TransactionAllPaymentReport = 799;
-
-    /** "All Transactions" report / "All Sales" report (item view). */
-    public const TransactionAllItemReport = 739;
-
-    /** "Failed Transactions" report. */
-    public const TransactionFailReport = 1350;
+    /** Client's 'Purchases' report. */
+    public const TransactionAllItemStaffClientReport = 1324;
 
     /** Report about user's transactions. */
     public const TransactionAllPaymentClientReport = 1255;
@@ -296,56 +302,20 @@ class ReportGeneratorReportAbstract
     /** Report about client's transactions. */
     public const TransactionAllPaymentStaffClientReport = 1321;
 
-    /** Client's 'Purchases' report. */
-    public const TransactionAllItemStaffClientReport = 1324;
+    /** "All Transactions" report / "All Sales" report (item view). */
+    public const TransactionAllItemReport = 739;
+
+    /** "All Transactions" report. */
+    public const TransactionAllPaymentReport = 799;
+
+    /** "Failed Transactions" report. */
+    public const TransactionFailReport = 1350;
 
     /** "Cost of Goods Sold" report. */
     public const ProductCostItemReport = 900;
 
-    /** "Marketing Campaigns" detail report. */
-    public const CampaignDetailReport = 1777;
-
-    /** "Marketing Campaigns" list report. */
-    public const CampaignListReport = 1763;
-
-    /** Executes a registry-stored SQL query and exposes the result as a report. */
-    public const ReportQueryReport = 2226;
-
-    /** Example report used to demonstrate report creation in step by step guide. */
-    public const ExampleReport = 919;
-
-    /** Supporting report which used for purchase tip filter limiter. */
-    public const Tip_FilterLimiter_FilterLimiterReport = 1684;
-
-    /** Report to show sum of the earned tips by staff members. */
-    public const PurchaseTipSumReport = 1666;
-
-    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
-    public const FranchiseDetailReport = 2625;
-
-    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
-    public const FranchiseSummaryReport = 2622;
-
-    /** "Visits Remaining" report. */
-    public const VisitRemainReport = 1628;
-
-    /** "Service Revenue Summary" report. */
-    public const VisitRevenueServiceReport = 1603;
-
-    /** "Revenue by Service" report. */
-    public const VisitRevenueDetailReport = 1608;
-
-    /** "Revenue by Service Type" report. */
-    public const VisitRevenueServiceTypeReport = 1602;
-
-    /** "Leads by location" report. */
-    public const LeadByLocationReport = 1451;
-
-    /** "Leads by location" report of a franchisor on the Next-Gen Dashboard. */
-    public const EnterpriseLeadReport = 2570;
-
-    /** "Belts" report. */
-    public const LoginRankReport = 1619;
+    /** "Email History" report. */
+    public const MailHistoryReport = 1697;
 
     /** Franchise client status report. */
     public const StatusListReport = 1450;
@@ -356,8 +326,26 @@ class ReportGeneratorReportAbstract
     /** Franchise client detail report generator. */
     public const DetailListReport = 1504;
 
-    /** "Email History" report. */
-    public const MailHistoryReport = 1697;
+    /** "Belts" report. */
+    public const LoginRankReport = 1619;
+
+    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseDetailReport = 2625;
+
+    /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
+    public const FranchiseSummaryReport = 2622;
+
+    /** Supporting report which used for purchase tip filter limiter. */
+    public const Tip_FilterLimiter_FilterLimiterReport = 1684;
+
+    /** Report to show sum of the earned tips by staff members. */
+    public const PurchaseTipSumReport = 1666;
+
+    /** Controls detailed appointment analysis report in list format. */
+    public const DetailReport = 1522;
+
+    /** Controls appointment summary report in list format. */
+    public const Appointment_SummaryReport = 1523;
 
     /** Report to show detailed list of instructor's classes and payments for these classes. */
     public const StaffPayDetailReport = 1744;
@@ -368,29 +356,32 @@ class ReportGeneratorReportAbstract
     /** Special version of the report to calculate upcoming visits revenue. */
     public const StaffPayDetailWithUpcomingReport = 1971;
 
+    /** "Revenue by Service" report. */
+    public const VisitRevenueDetailReport = 1608;
+
+    /** "Service Revenue Summary" report. */
+    public const VisitRevenueServiceReport = 1603;
+
+    /** "Revenue by Service Type" report. */
+    public const VisitRevenueServiceTypeReport = 1602;
+
+    /** "Visits Remaining" report. */
+    public const VisitRemainReport = 1628;
+
     /** "Royalties And Fees By Location" corporate report. */
     public const FeeLocationReport = 1705;
+
+    /** "Leads by location" report of a franchisor on the Next-Gen Dashboard. */
+    public const EnterpriseLeadReport = 2570;
+
+    /** "Leads by location" report. */
+    public const LeadByLocationReport = 1451;
 
     /** "SMS History" report. */
     public const SmsHistoryReport = 2193;
 
-    /** Controls detailed appointment analysis report in list format. */
-    public const DetailReport = 1522;
-
-    /** Controls appointment summary report in list format. */
-    public const Appointment_SummaryReport = 1523;
-
-    /** "Bulk Charges" report. Summary of Bulk Billing batches created from the Clients tab. */
-    public const BulkChargesReport = 2316;
-
-    /** "Bulk Charges" batch detail report. Client-level drill-down for a single batch, reached from */
-    public const BulkChargesDetailReport = 2325;
-
-    /** "Cash Reconciliation Summary" report. */
-    public const Cash_SummaryReport = 1572;
-
-    /** "Batch Report". */
-    public const BatchReport = 1283;
+    /** "Stripe Payout Reconciliation" report. */
+    public const PayoutReconciliationReport = 1254;
 
     /** "Account Balance History" report. */
     public const AccountHistoryReport = 1908;
@@ -401,11 +392,20 @@ class ReportGeneratorReportAbstract
     /** "Sales Summary by Client" report. */
     public const Client_SummaryReport_SummaryReport = 1295;
 
-    /** "Enterprise Reports -> Memberships Details by Location" report. Detailed list of all memberships in the franchise. */
-    public const MembershipDetailReport = 1448;
+    /** "Cash Reconciliation Summary" report. */
+    public const Cash_SummaryReport = 1572;
 
-    /** Franchise "Memberships Summary by Location" report. */
-    public const MembershipSummaryReport = 1498;
+    /** "Bulk Charges" batch detail report. Client-level drill-down for a single batch, reached from */
+    public const BulkChargesDetailReport = 2325;
+
+    /** "Batch Report". */
+    public const BatchReport = 1283;
+
+    /** "Bulk Charges" report. Summary of Bulk Billing batches created from the Clients tab. */
+    public const BulkChargesReport = 2316;
+
+    /** "Sales Summary by Payment Method" report. */
+    public const PayMethod_SummaryReport_SummaryReport = 1398;
 
     /** "Sales Details by Revenue Category" report. */
     public const ListRevenueReport = 1262;
@@ -413,14 +413,17 @@ class ReportGeneratorReportAbstract
     /** "Sales Summary by Revenue Category" report. */
     public const ListReport = 1268;
 
-    /** Generator class for "Sales Summary By Location" report (item view). */
-    public const PurchaseLocationSummaryReport = 1031;
+    /** "Enterprise Reports -> Memberships Details by Location" report. Detailed list of all memberships in the franchise. */
+    public const MembershipDetailReport = 1448;
+
+    /** Franchise "Memberships Summary by Location" report. */
+    public const MembershipSummaryReport = 1498;
 
     /** Generator class for "Sales Summary By Location" report (payment view). */
     public const PurchaseLocationSummaryPaymentReport = 1042;
 
-    /** "Sales Summary by Payment Method" report. */
-    public const PayMethod_SummaryReport_SummaryReport = 1398;
+    /** Generator class for "Sales Summary By Location" report (item view). */
+    public const PurchaseLocationSummaryReport = 1031;
 
     /** "Sales Summary by Purchase Options" report. */
     public const Summary_SummaryReport = 1264;
@@ -428,8 +431,14 @@ class ReportGeneratorReportAbstract
     /** Autymate extension of the "All Transactions" report. */
     public const AutymateTransactionAllItemReport = 1216;
 
-    /** "Stripe Payout Reconciliation" report. */
-    public const PayoutReconciliationReport = 1254;
+    /** "Guest Pass History" report shown on the client profile under Account. */
+    public const GuestPassHistoryReport = 2218;
+
+    /** Supporting report which used for filter limiter. */
+    public const Report_FilterLimiter_FilterLimiterReport = 930;
+
+    /** Supporting report which used for filter limiter of client reports. */
+    public const FilterLimiterClient_FilterLimiterReport = 1261;
 
     /** Report with total processing amounts by customers. */
     public const RevenueProcessingReport = 1161;
@@ -440,23 +449,14 @@ class ReportGeneratorReportAbstract
     /** Wl\Business\Franchise\Hours\ReportGeneration\BusinessHoursReport */
     public const BusinessHoursReport = 1455;
 
-    /** Supporting report which used for filter limiter. */
-    public const Report_FilterLimiter_FilterLimiterReport = 930;
-
-    /** Supporting report which used for filter limiter of client reports. */
-    public const FilterLimiterClient_FilterLimiterReport = 1261;
+    /** Supporting report which used for payroll details filter limiter. */
+    public const StaffMemberLimiter_FilterLimiterReport = 1748;
 
     /** "Cross-Location Visit Details" report. */
     public const VisitLocationCrossDetailReport = 1456;
 
     /** "Cross-Location Visit Summary" report. */
     public const VisitLocationCrossDetailSummaryReport = 1480;
-
-    /** "Guest Pass History" report shown on the client profile under Account. */
-    public const GuestPassHistoryReport = 2218;
-
-    /** Supporting report which used for payroll details filter limiter. */
-    public const StaffMemberLimiter_FilterLimiterReport = 1748;
 
     /** "Contact History" report. */
     public const ContactHistoryReport = 1668;
@@ -467,11 +467,14 @@ class ReportGeneratorReportAbstract
     /** "Inventory On Hand" report. */
     public const InventoryReport = 1727;
 
+    /** "Batch Reconciliation Summary" (Settled) report. */
+    public const SettledReport = 1560;
+
     /** "Batch Reconciliation Summary" (Approved) report. */
     public const ApprovedReport = 1557;
 
-    /** "Batch Reconciliation Summary" (Settled) report. */
-    public const SettledReport = 1560;
+    /** "Purchase Option Usage Summary" report. */
+    public const UsageReport = 1580;
 
     /** Generates data for "Sales Details By Location" corporate report. */
     public const PurchaseFranchiseLocationPaymentReport = 1034;
@@ -487,9 +490,6 @@ class ReportGeneratorReportAbstract
 
     /** "YOY Sales Comparison" report. */
     public const CompareListReport = 1274;
-
-    /** "Purchase Option Usage Summary" report. */
-    public const UsageReport = 1580;
 
     /** Franchise "Cross-Location Visit Details" report. */
     public const VisitFranchiseLocationCrossDetailReport = 1472;

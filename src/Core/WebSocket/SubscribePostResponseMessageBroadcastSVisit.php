@@ -2,7 +2,7 @@
 
 namespace WlSdk\Core\WebSocket;
 
-class SubscribePostResponseMessageBroadcastRVisit
+class SubscribePostResponseMessageBroadcastSVisit
 {
     /**
      * Date/time of end.

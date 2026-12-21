@@ -5,48 +5,48 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastO
 {
     /**
-     * List of email domain tokens:
-     *
-     * Empty array if the business does not have a mail domain set up.
-     *
-     * @var SubscribePostResponseMessageBroadcastODomainToken|null
-     */
-    public ?SubscribePostResponseMessageBroadcastODomainToken $a_domain_token = null;
-
-    /**
-     * Number of resets of the domain that the staff of the business made in its current calendar month.
-     *
-     *
-     * `0` if the domain is not verified.
+     * Duration of the generation of the report in seconds.
      *
      * @var int|null
      */
-    public ?int $i_reset_month = null;
+    public ?int $i_generation = null;
 
     /**
-     * Email domain status.
-     *
-     * `null` if the business does not have a mail domain set up.
+     * ID of the report that was generated.
+     * One of the {@link \WlSdk\RsReportSid} constants.
      *
      * @var int|null
-     * @see \WlSdk\Wl\Mail\Domain\DomainVerifyStatusSid
+     * @see \WlSdk\RsReportSid
      */
-    public ?int $id_domain_status = null;
+    public ?int $id_report = null;
 
     /**
-     * CSS class for the icon representing the email domain status.
+     * Whether need to display a message about report generation, regardless of the generation time.
      *
-     * Empty string if the business does not have a mail domain set up.
+     * @var bool|null
+     */
+    public ?bool $is_need_show = null;
+
+    /**
+     * Report accumulation.
      *
      * @var string|null
      */
-    public ?string $text_domain_status_icon = null;
+    public ?string $k_report_accumulation = null;
+
+    /**
+     * Title of the report that was generated.
+     *
+     * @var string|null
+     */
+    public ?string $text_report = null;
 
     public function __construct(array $data)
     {
-        $this->a_domain_token = isset($data['a_domain_token']) ? new SubscribePostResponseMessageBroadcastODomainToken((array)$data['a_domain_token']) : null;
-        $this->i_reset_month = isset($data['i_reset_month']) ? (int)$data['i_reset_month'] : null;
-        $this->id_domain_status = isset($data['id_domain_status']) ? (int)$data['id_domain_status'] : null;
-        $this->text_domain_status_icon = isset($data['text_domain_status_icon']) ? (string)$data['text_domain_status_icon'] : null;
+        $this->i_generation = isset($data['i_generation']) ? (int)$data['i_generation'] : null;
+        $this->id_report = isset($data['id_report']) ? (int)$data['id_report'] : null;
+        $this->is_need_show = isset($data['is_need_show']) ? (bool)$data['is_need_show'] : null;
+        $this->k_report_accumulation = isset($data['k_report_accumulation']) ? (string)$data['k_report_accumulation'] : null;
+        $this->text_report = isset($data['text_report']) ? (string)$data['text_report'] : null;
     }
 }
