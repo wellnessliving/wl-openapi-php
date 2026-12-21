@@ -24,6 +24,21 @@ class TaskManagerOptionPutRequest
     public ?array $a_column = null;
 
     /**
+     * The widths that the staff member gave the columns by the resize of the table, in pixels, keyed by the IDs of
+     * {@link \WlSdk\Wl\Task\Manager\TaskManagerColumnEnum}; a column that is not in it takes the width of its
+     * content.
+     *
+     * The answer of `get` always holds it, empty when no column was resized. For `put`: `null` to keep the widths
+     * as they
+     * are; to take every width away use {@link \WlSdk\Wl\Task\Manager\TaskManagerOption}, because a browser does
+     * not send
+     * an empty list.
+     *
+     * @var array|null
+     */
+    public ?array $a_width = null;
+
+    /**
      * How many tasks a page of the table has: 25, 50 or 100.
      *
      * The answer of `get` always holds it. For `put`: `null` to keep the size as it is.
@@ -39,14 +54,26 @@ class TaskManagerOptionPutRequest
      */
     public ?bool $is_reset = null;
 
+    /**
+     * Whether `put` takes every width of the columns away, so each column takes the width of its content.
+     * {@link \WlSdk\Wl\Task\Manager\TaskManagerOptionGetResponse::$a_width} is not given then. `false` or `null`
+     * to leave the widths as
+     * {@link \WlSdk\Wl\Task\Manager\TaskManagerOptionGetResponse::$a_width} sets them, or as they are.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_width_clear = null;
+
     public function params(): array
     {
         return array_filter(
             [
             'k_business' => $this->k_business,
             'a_column' => $this->a_column,
+            'a_width' => $this->a_width,
             'i_page_size' => $this->i_page_size,
             'is_reset' => $this->is_reset,
+            'is_width_clear' => $this->is_width_clear,
             ],
             static fn ($v) => $v !== null
         );

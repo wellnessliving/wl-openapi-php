@@ -20,9 +20,11 @@ class TaskManagerOption
     /**
      * Returns the settings of the table of the Task Manager of the signed-in staff member.
      *
-     * Gives the shown columns in their order and the size of a page that the staff member chose in the business,
-     * or
-     * the defaults when they changed nothing: every column but Date created, and 25 tasks a page.
+     * Gives the shown columns in their order, the widths of the columns and the size of a page that the staff
+     * member
+     * chose in the business, or the defaults when they changed nothing: every column but Date created, no width
+     * (each
+     * column takes the width of its content), and 25 tasks a page.
      *
      * @return TaskManagerOptionGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -36,8 +38,10 @@ class TaskManagerOption
     /**
      * Saves the settings of the table of the Task Manager of the signed-in staff member.
      *
-     * Saves the shown columns in their order, or sets them back to the default, and the size of a page. A setting
-     * that is not given stays as it is. The settings are kept per staff member and business.
+     * Saves the shown columns in their order, or sets them back to the default with their widths, the widths of
+     * the
+     * columns, and the size of a page. A setting that is not given stays as it is. The settings are kept per staff
+     * member and business.
      *
      * @return TaskManagerOptionPutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

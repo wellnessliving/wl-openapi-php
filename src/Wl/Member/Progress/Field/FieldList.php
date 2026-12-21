@@ -29,7 +29,7 @@ class FieldList
      * backend
      * of the business (a staff member or a user of the system allowed there, from an allowed IP address, while the
      * business is active and not removed) and have the privilege to manage the Progress Log there, or be an
-     * administrator of the system.
+     * admin of the project.
      *
      * @return FieldListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

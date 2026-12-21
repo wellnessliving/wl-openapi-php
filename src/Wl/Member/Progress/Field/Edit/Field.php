@@ -25,7 +25,7 @@ class Field
      *
      * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
      * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
-     * manage the Progress Log there, or be an administrator of the system.
+     * manage the Progress Log there, or be an admin of the project.
      *
      * @return FieldGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -48,7 +48,7 @@ class Field
      *
      * The user must be able to enter the backend of the business (a staff member or a user of the system allowed
      * there, from an allowed IP address, while the business is active and not removed) and have the privilege to
-     * manage the Progress Log there, or be an administrator of the system.
+     * manage the Progress Log there, or be an admin of the project.
      *
      * @return FieldPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
