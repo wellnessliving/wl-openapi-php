@@ -28,7 +28,7 @@ class ReportQueryCustomizationFormGetRequest
     public ?string $k_business = null;
 
     /**
-     * SQL query primary key. Primary key in ReportQuerySql.
+     * SQL query primary key.
      *
      * Scopes the customization record to a specific SQL query.
      * `null` loads the generic shared row as a backward-compatible fallback.
