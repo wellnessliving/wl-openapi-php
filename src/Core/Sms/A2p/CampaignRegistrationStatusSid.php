@@ -5,8 +5,6 @@ namespace WlSdk\Core\Sms\A2p;
 /**
  * Campaign Registration status for A2P10DLC registration.
  *
- * Last used id: 7.
- *
  * Values:
  * - 6 (`DELETED`): Campaign registration was deleted.
  * - 1 (`NOT_SUBMITTED`): Campaign registration has not yet been submitted.

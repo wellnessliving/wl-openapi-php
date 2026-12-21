@@ -24,6 +24,16 @@ class Charge
      * data. Processes the payment through the configured payment environment and returns the purchase key
      * when a new purchase is created (for the automatic charge mode).
      *
+     * Where a payer manages the transactions of the client, an account payment and a manual credit go to the
+     * account
+     * balance of the payer, and the payment is a purchase of the payer. A manual debit is taken from the own
+     * account
+     * of the client while that account is positive, and from the payer otherwise; a manual debit greater than the
+     * own
+     * credit of such a client is refused with the error `debit-credit-over` on the field `m_amount`, and nothing
+     * is
+     * debited.
+     *
      * @return ChargePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

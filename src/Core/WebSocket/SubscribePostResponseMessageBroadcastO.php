@@ -5,14 +5,14 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastO
 {
     /**
-     * New title of the business.
+     * New data of changes schedule item:
      *
-     * @var string|null
+     * @var SubscribePostResponseMessageBroadcastOVisit|null
      */
-    public ?string $text_title = null;
+    public ?SubscribePostResponseMessageBroadcastOVisit $a_visit = null;
 
     public function __construct(array $data)
     {
-        $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
+        $this->a_visit = isset($data['a_visit']) ? new SubscribePostResponseMessageBroadcastOVisit((array)$data['a_visit']) : null;
     }
 }

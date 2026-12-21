@@ -5,48 +5,44 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastL
 {
     /**
-     * List of email domain tokens:
+     * End of change interval.
      *
-     * Empty array if the business does not have a mail domain set up.
-     *
-     * @var SubscribePostResponseMessageBroadcastLDomainToken|null
-     */
-    public ?SubscribePostResponseMessageBroadcastLDomainToken $a_domain_token = null;
-
-    /**
-     * Number of resets of the domain that the staff of the business made in its current calendar month.
-     *
-     *
-     * `0` if the domain is not verified.
-     *
-     * @var int|null
-     */
-    public ?int $i_reset_month = null;
-
-    /**
-     * Email domain status.
-     *
-     * `null` if the business does not have a mail domain set up.
-     *
-     * @var int|null
-     * @see \WlSdk\Wl\Mail\Domain\DomainVerifyStatusSid
-     */
-    public ?int $id_domain_status = null;
-
-    /**
-     * CSS class for the icon representing the email domain status.
-     *
-     * Empty string if the business does not have a mail domain set up.
+     * Empty string if change interval has no end.
      *
      * @var string|null
      */
-    public ?string $text_domain_status_icon = null;
+    public ?string $dt_end_local = null;
+
+    /**
+     * Start of change interval.
+     *
+     * @var string|null
+     */
+    public ?string $dt_start_local = null;
+
+    /**
+     * New "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
+     *
+     * `null` means system default tab.
+     *
+     * @var string|null
+     */
+    public ?string $k_class_tab_new = null;
+
+    /**
+     * Old "Book now" tab primary key in {@link \WlSdk\Wl\Classes\Tab\TabSid} table.
+     *
+     * `null` means system default tab.
+     *
+     * @var string|null
+     */
+    public ?string $k_class_tab_old = null;
 
     public function __construct(array $data)
     {
-        $this->a_domain_token = isset($data['a_domain_token']) ? new SubscribePostResponseMessageBroadcastLDomainToken((array)$data['a_domain_token']) : null;
-        $this->i_reset_month = isset($data['i_reset_month']) ? (int)$data['i_reset_month'] : null;
-        $this->id_domain_status = isset($data['id_domain_status']) ? (int)$data['id_domain_status'] : null;
-        $this->text_domain_status_icon = isset($data['text_domain_status_icon']) ? (string)$data['text_domain_status_icon'] : null;
+        $this->dt_end_local = isset($data['dt_end_local']) ? (string)$data['dt_end_local'] : null;
+        $this->dt_start_local = isset($data['dt_start_local']) ? (string)$data['dt_start_local'] : null;
+        $this->k_class_tab_new = isset($data['k_class_tab_new']) ? (string)$data['k_class_tab_new'] : null;
+        $this->k_class_tab_old = isset($data['k_class_tab_old']) ? (string)$data['k_class_tab_old'] : null;
     }
 }

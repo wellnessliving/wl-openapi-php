@@ -5,8 +5,6 @@ namespace WlSdk\Core\Sms\A2p;
 /**
  * Brand Registration status for A2P10DLC registration.
  *
- * Last used id: 10.
- *
  * Values:
  * - 8 (`DELETED`): Brand registration was deleted.
  * - 1 (`NOT_SUBMITTED`): Brand registration has not yet been submitted.

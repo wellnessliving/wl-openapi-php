@@ -18,7 +18,7 @@ class CampaignRecipientListGetResponseRecipient
      * @var int|null
      * @see \WlSdk\Wl\Contact\ContactSid
      */
-    public ?int $id_channel = null;
+    public ?int $id_contact_method = null;
 
     /**
      * Status of an e-mail. One of {@link \WlSdk\RsMailHistorySid} constants.
@@ -78,7 +78,7 @@ class CampaignRecipientListGetResponseRecipient
     public function __construct(array $data)
     {
         $this->dtu_date = isset($data['dtu_date']) ? (string)$data['dtu_date'] : null;
-        $this->id_channel = isset($data['id_channel']) ? (int)$data['id_channel'] : null;
+        $this->id_contact_method = isset($data['id_contact_method']) ? (int)$data['id_contact_method'] : null;
         $this->id_mail_history = isset($data['id_mail_history']) ? (int)$data['id_mail_history'] : null;
         $this->id_push_status = isset($data['id_push_status']) ? (int)$data['id_push_status'] : null;
         $this->id_sms_status = isset($data['id_sms_status']) ? (int)$data['id_sms_status'] : null;

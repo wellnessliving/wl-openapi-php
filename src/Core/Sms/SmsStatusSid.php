@@ -5,8 +5,6 @@ namespace WlSdk\Core\Sms;
 /**
  * A list of SMS status.
  *
- * Last used id: 9
- *
  * Values:
  * - 7 (`CANCELLED`): SMS that was previously {@link \WlSdk\Core\Sms\SmsStatusSid} and then cancelled.
  * - 8 (`DELIVERED`): SMS has been sent, and confirmed as received by the recipient handset.

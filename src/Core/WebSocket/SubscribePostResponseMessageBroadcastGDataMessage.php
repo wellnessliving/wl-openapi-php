@@ -2,7 +2,7 @@
 
 namespace WlSdk\Core\WebSocket;
 
-class SubscribePostResponseMessageBroadcastEDataMessage
+class SubscribePostResponseMessageBroadcastGDataMessage
 {
     /**
      * Message key.

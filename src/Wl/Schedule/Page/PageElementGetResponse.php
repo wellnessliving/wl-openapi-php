@@ -157,6 +157,10 @@ class PageElementGetResponse
     /**
      * This will be `true` if clients can cancel the session. Otherwise, this will be `false`.
      *
+     * An appointment of a service bundle is cancelled by the policy of the bundle, and only the first appointment
+     * of the
+     * bundle can be cancelled: it cancels the whole bundle (WL-97068).
+     *
      * @var bool|null
      */
     public ?bool $is_enable_client_cancel = null;
@@ -213,6 +217,15 @@ class PageElementGetResponse
     public ?string $k_appointment = null;
 
     /**
+     * Key of the booking of the service bundle this appointment belongs to. Empty string if the appointment
+     * belongs to no
+     * bundle, or to a bundle that was broken.
+     *
+     * @var string|null
+     */
+    public ?string $k_appointment_bundle = null;
+
+    /**
      * The class key. This will be set only if the visit is a class or an event.
      * If the visit is an appointment, this will be `null`.
      *
@@ -256,6 +269,13 @@ class PageElementGetResponse
      * @var string|null
      */
     public ?string $s_title = null;
+
+    /**
+     * Name of the service bundle this appointment belongs to. Empty string if `k_appointment_bundle` is empty.
+     *
+     * @var string|null
+     */
+    public ?string $text_bundle = null;
 
     /**
      * Location title. If the visit is assigned a resource whose category is {@link
@@ -339,12 +359,14 @@ class PageElementGetResponse
         $this->is_phone_call = isset($data['is_phone_call']) ? (bool)$data['is_phone_call'] : null;
         $this->is_virtual = isset($data['is_virtual']) ? (bool)$data['is_virtual'] : null;
         $this->k_appointment = isset($data['k_appointment']) ? (string)$data['k_appointment'] : null;
+        $this->k_appointment_bundle = isset($data['k_appointment_bundle']) ? (string)$data['k_appointment_bundle'] : null;
         $this->k_class = isset($data['k_class']) ? (string)$data['k_class'] : null;
         $this->k_class_period = isset($data['k_class_period']) ? (string)$data['k_class_period'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_resource = isset($data['k_resource']) ? (string)$data['k_resource'] : null;
         $this->k_service = isset($data['k_service']) ? (string)$data['k_service'] : null;
         $this->s_title = isset($data['s_title']) ? (string)$data['s_title'] : null;
+        $this->text_bundle = isset($data['text_bundle']) ? (string)$data['text_bundle'] : null;
         $this->text_location = isset($data['text_location']) ? (string)$data['text_location'] : null;
         $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_room = isset($data['text_room']) ? (string)$data['text_room'] : null;

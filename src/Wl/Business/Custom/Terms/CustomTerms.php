@@ -52,7 +52,9 @@ class CustomTerms
      * posted
      * once, in one of the two fields; a slot posted in both is accepted only with the same word. A new word typed
      * by a
-     * person needs its plural; its article, if not given, is suggested by the first letter. A posted word that is
+     * person needs its plural; its article, if not given, is suggested by the first letter. The word of
+     * {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid} has no plural and no article: they are ignored for it.
+     * A posted word that is
      * the word saved before keeps the plural and the article that are not posted. A word of the list of a term,
      * posted
      * in {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word}, is that word of the list,
@@ -61,8 +63,9 @@ class CustomTerms
      * Each posted slot is checked against the other posted slots and against the current terms of the business
      * (the
      * saved words, and the platform words of the slots that were never saved): two terms may not share a word,
-     * compared without the case, except {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid} and {@link
-     * \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}.
+     * compared without the case, except Appointment and Class, Staff and Instructor, and the "Enroll now" button
+     * with
+     * any term.
      *
      * @return CustomTermsPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

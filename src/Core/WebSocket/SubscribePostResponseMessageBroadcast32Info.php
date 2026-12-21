@@ -2,7 +2,7 @@
 
 namespace WlSdk\Core\WebSocket;
 
-class SubscribePostResponseMessageBroadcast30Info
+class SubscribePostResponseMessageBroadcast32Info
 {
     /**
      * The date and time of the last SMS in the dialog.

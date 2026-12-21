@@ -8,7 +8,7 @@ namespace WlSdk\Wl\Sms\A2p;
 class A2pRegistrationStatusGetResponse
 {
     /**
-     * Errors of the registration, each one an HTML text.
+     * Errors of the registration, each one a plain text.
      *
      * The details of the errors are shown to an administrator of the system alone. Another user gets one message
      * that the application is reviewed, if there are errors. An empty array if the registration has no errors.

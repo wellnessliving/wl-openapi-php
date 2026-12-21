@@ -5,14 +5,14 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastX
 {
     /**
-     * The count with unread SMS in the business.
+     * New data of changes schedule item:
      *
-     * @var int|null
+     * @var SubscribePostResponseMessageBroadcastXVisit|null
      */
-    public ?int $i_unread_sms = null;
+    public ?SubscribePostResponseMessageBroadcastXVisit $a_visit = null;
 
     public function __construct(array $data)
     {
-        $this->i_unread_sms = isset($data['i_unread_sms']) ? (int)$data['i_unread_sms'] : null;
+        $this->a_visit = isset($data['a_visit']) ? new SubscribePostResponseMessageBroadcastXVisit((array)$data['a_visit']) : null;
     }
 }

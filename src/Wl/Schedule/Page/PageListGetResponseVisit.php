@@ -12,6 +12,16 @@ class PageListGetResponseVisit
     public ?string $dtu_date = null;
 
     /**
+     * Key of the booking of the service bundle the appointment of the visit belongs to. Empty string if the visit
+     * is
+     * not an appointment of a bundle, or the booking of the bundle was broken. Visits with the same key belong to
+     * one bundle.
+     *
+     * @var string|null
+     */
+    public ?string $k_appointment_bundle = null;
+
+    /**
      * Key of the business in which this visit was made.
      *
      * @var string|null
@@ -57,6 +67,7 @@ class PageListGetResponseVisit
     public function __construct(array $data)
     {
         $this->dtu_date = isset($data['dtu_date']) ? (string)$data['dtu_date'] : null;
+        $this->k_appointment_bundle = isset($data['k_appointment_bundle']) ? (string)$data['k_appointment_bundle'] : null;
         $this->k_business = isset($data['k_business']) ? (string)$data['k_business'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
         $this->id_visit = isset($data['id_visit']) ? (int)$data['id_visit'] : null;

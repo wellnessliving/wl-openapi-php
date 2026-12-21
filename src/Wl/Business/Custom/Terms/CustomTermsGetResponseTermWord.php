@@ -22,7 +22,9 @@ class CustomTermsGetResponseTermWord
     public ?string $s_language = null;
 
     /**
-     * The indefinite article of the word: `a` or `an`.
+     * The indefinite article of the word: `a` or `an`. Empty for {@link
+     * \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}, which has no
+     * article; a save ignores it there.
      *
      * In a save it is optional: if it is not given, the article of the same word saved before is kept, and for a
      * new
@@ -33,7 +35,9 @@ class CustomTermsGetResponseTermWord
     public ?string $text_article = null;
 
     /**
-     * The plural of the word ("Athletes").
+     * The plural of the word ("Athletes"). Empty for {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermSid}, which
+     * has no plural; a save
+     * ignores it there.
      *
      * In a save it is optional for the word saved before, which keeps its plural, and required for a new word
      * typed by
