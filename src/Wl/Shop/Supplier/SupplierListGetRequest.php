@@ -31,7 +31,7 @@ class SupplierListGetRequest
      * and the spaces of the text and of the saved number are ignored. The spaces at the start and at the end of
      * the text
      * are ignored. The search narrows the suppliers that the status lets through. At most 255 characters, counted
-     * after the spaces at its start and at its end are removed, as much as the search field of the page takes.
+     * after the spaces at its start and at its end are removed.
      *
      * @var string|null
      */
