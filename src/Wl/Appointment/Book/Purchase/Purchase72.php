@@ -21,9 +21,10 @@ class Purchase72
      * Retrieves a list of information about available purchase options.
      *
      * Extends `get()` to also support rescheduling an existing appointment by
-     *  accepting an optional appointment key. When a key is provided, the existing appointment is
-     *  validated and its current Purchase Option usage is taken into account when calculating
-     *  eligibility for available options.
+     * accepting an optional appointment key. When a key is provided, the existing appointment is
+     * validated and its current Purchase Option usage is taken into account when calculating
+     * eligibility for available options. Also returns the number of visits of a Purchase Option that one booking
+     * of the requested service or asset takes.
      *
      * @return Purchase72GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
