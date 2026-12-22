@@ -423,6 +423,31 @@ class StoreSettingGetResponse
     public ?bool $is_sync_batch_number = null;
 
     /**
+     * Whether the prices of the business include tax, the setting "Tax on prices" (WL-91296).
+     *
+     * In a POST request: the card the staff member picked, `true` for "Prices include tax", `false` for "Tax is
+     * added at
+     * checkout". It is saved only where it differs from the mode of the business and the setting is available
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tax_include_available}), so
+     * a save that leaves the card as shown keeps the business
+     * on the locale of its country. `null` if it is not sent: the value is kept.
+     *
+     * In the result: whether the prices of the business include tax now: its saved value, or the mode of the
+     * locale of its
+     * country where it has never saved one or the setting is not available.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_include = null;
+
+    /**
+     * Whether the setting "Tax on prices" is available to the business, so the page shows it.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_include_available = null;
+
+    /**
      * Whether the sales taxes apply to products by default.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -677,6 +702,8 @@ class StoreSettingGetResponse
         $this->is_save = isset($data['is_save']) ? (bool)$data['is_save'] : null;
         $this->is_save_optional = isset($data['is_save_optional']) ? (bool)$data['is_save_optional'] : null;
         $this->is_sync_batch_number = isset($data['is_sync_batch_number']) ? (bool)$data['is_sync_batch_number'] : null;
+        $this->is_tax_include = isset($data['is_tax_include']) ? (bool)$data['is_tax_include'] : null;
+        $this->is_tax_include_available = isset($data['is_tax_include_available']) ? (bool)$data['is_tax_include_available'] : null;
         $this->is_tax_product = isset($data['is_tax_product']) ? (bool)$data['is_tax_product'] : null;
         $this->is_tax_promotion = isset($data['is_tax_promotion']) ? (bool)$data['is_tax_promotion'] : null;
         $this->is_tax_visit = isset($data['is_tax_visit']) ? (bool)$data['is_tax_visit'] : null;

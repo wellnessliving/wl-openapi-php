@@ -426,6 +426,24 @@ class StoreSettingPostRequest
     public ?bool $is_tax_clear = null;
 
     /**
+     * Whether the prices of the business include tax, the setting "Tax on prices" (WL-91296).
+     *
+     * In a POST request: the card the staff member picked, `true` for "Prices include tax", `false` for "Tax is
+     * added at
+     * checkout". It is saved only where it differs from the mode of the business and the setting is available
+     * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tax_include_available}), so
+     * a save that leaves the card as shown keeps the business
+     * on the locale of its country. `null` if it is not sent: the value is kept.
+     *
+     * In the result: whether the prices of the business include tax now: its saved value, or the mode of the
+     * locale of its
+     * country where it has never saved one or the setting is not available.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tax_include = null;
+
+    /**
      * Whether the sales taxes apply to products by default.
      *
      * In a POST request: the new value. `null` if it is not sent: the value is kept.
@@ -630,6 +648,7 @@ class StoreSettingPostRequest
             'is_sync_batch_number' => $this->is_sync_batch_number,
             'is_tax_change' => $this->is_tax_change,
             'is_tax_clear' => $this->is_tax_clear,
+            'is_tax_include' => $this->is_tax_include,
             'is_tax_product' => $this->is_tax_product,
             'is_tax_promotion' => $this->is_tax_promotion,
             'is_tax_visit' => $this->is_tax_visit,

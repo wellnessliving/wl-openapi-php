@@ -9,6 +9,11 @@ namespace WlSdk\Thoth\PayProcessor\StripeCom\Terminal;
  * - 1 (`BBPOS_WISEPAD3`): The BBPOS Wise Pad 3 is a handheld reader for use with mobile applications.
  * - 4 (`BBPOS_WISEPOS_E`): The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps.
  *   It connects to the Stripe Terminal SDK over the internet.
+ * - 11 (`MOBILE_PHONE_READER`): A phone of the staff that takes contactless payments itself by Tap to Pay of the
+ * Elevate Staff app.
+ *
+ *   `stripe.com` registers such a phone as a reader of the location, so it comes in the list of the readers of a
+ *   location. It is no hardware that staff register.
  * - 9 (`SIMULATED_STRIPE_S700`): Simulated Stripe Reader S700, for tests without a device.
  * - 10 (`SIMULATED_STRIPE_S710`): Simulated Stripe Reader S710, for tests without a device.
  * - 6 (`SIMULATED_WISEPOS_E`): SIMULATED Wise POS E.
@@ -27,6 +32,9 @@ class StripeReaderModelSid
 
     /** The BBPOS Wise POS E is a countertop reader for Stripe Terminal apps. */
     public const BBPOS_WISEPOS_E = 4;
+
+    /** A phone of the staff that takes contactless payments itself by Tap to Pay of the Elevate Staff app. */
+    public const MOBILE_PHONE_READER = 11;
 
     /** Simulated Stripe Reader S700, for tests without a device. */
     public const SIMULATED_STRIPE_S700 = 9;

@@ -120,6 +120,18 @@ class StripeComPayInitPostRequest
     public ?bool $is_stripe_elements = null;
 
     /**
+     * `true` if the payment is taken by Tap to Pay on the phone of the staff, `false` otherwise.
+     *
+     * Sent only by the Elevate Staff app, together with `is_pos`: Tap to Pay is a payment of a card reader in
+     * which the
+     * phone is the reader. A request with this flag is refused without `is_pos`, and from an actor other than
+     * {@link \WlSdk\RsPayActorSid}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_tap_to_pay = null;
+
+    /**
      * Key of the business which receives the payment.
      *
      * `null` in case when not initialized yet.
@@ -208,6 +220,7 @@ class StripeComPayInitPostRequest
             'is_checkout_session' => $this->is_checkout_session,
             'is_pos' => $this->is_pos,
             'is_stripe_elements' => $this->is_stripe_elements,
+            'is_tap_to_pay' => $this->is_tap_to_pay,
             'k_business' => $this->k_business,
             'k_business_merchant' => $this->k_business_merchant,
             'k_pay_bank' => $this->k_pay_bank,

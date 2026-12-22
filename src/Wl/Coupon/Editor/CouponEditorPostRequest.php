@@ -42,10 +42,11 @@ class CouponEditorPostRequest
      * refused when sent for them.
      *
      * `null` if it is not sent: the saved amounts are kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var int[]|null
+     * @var string[]|string|mixed|null
      */
-    public ?array $a_amount = null;
+    public $a_amount = null;
 
     /**
      * The items included in the Gift Card. Each item has the following structure:
@@ -55,8 +56,9 @@ class CouponEditorPostRequest
      * refused when sent for them.
      *
      * `null` if it is not sent: the saved items are kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var array[]|null
+     * @var array|null
      */
     public ?array $a_component = null;
 
@@ -68,30 +70,48 @@ class CouponEditorPostRequest
      * Gift Card. A franchisee may not change them: a list that differs from the saved one is refused then.
      *
      * `null` if it is not sent: the saved regions are kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
+     *
+     * @var string[]|string|mixed|null
+     */
+    public $a_franchise_region = null;
+
+    /**
+     * The commands of the image upload controls of the images of the gallery, applied after the Gift Card is
+     * saved.
+     *
+     * Keys are the places of the images in the gallery (`i_index` of {@link
+     * \WlSdk\Wl\Coupon\Editor\CouponEditorGetResponse::$a_image}, or a new place
+     * after them), values are the commands of the image upload control (`delete`, `upload ...`). An empty command
+     * leaves the image as it is.
+     *
+     * `null` if it is not sent: the images stay as they are.
      *
      * @var string[]|null
      */
-    public ?array $a_franchise_region = null;
+    public ?array $a_image_command = null;
 
     /**
      * Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it.
      *
      *
      * `null` if it is not sent: the saved list is kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var string[]|null
+     * @var string[]|string|mixed|null
      */
-    public ?array $a_login_type = null;
+    public $a_login_type = null;
 
     /**
      * Keys of the client groups that may buy the Gift Card. An empty list if any client may buy it.
      *
      *
      * `null` if it is not sent: the saved list is kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var string[]|null
+     * @var string[]|string|mixed|null
      */
-    public ?array $a_member_group = null;
+    public $a_member_group = null;
 
     /**
      * Keys of the store categories where the Gift Card is shown.
@@ -102,17 +122,19 @@ class CouponEditorPostRequest
      * sent for it.
      *
      * `null` if it is not sent: the saved list is kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var int[]|null
+     * @var string[]|string|mixed|null
      */
-    public ?array $a_shop_category = null;
+    public $a_shop_category = null;
 
     /**
      * The revenue categories of the Gift Card. Each of them has the following structure:
      *
      * `null` if it is not sent: the saved list is kept.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
      *
-     * @var array[]|null
+     * @var array|null
      */
     public ?array $a_tag = null;
 
@@ -233,7 +255,7 @@ class CouponEditorPostRequest
     public ?bool $is_online_sell = null;
 
     /**
-     * The title of the Gift Card, at most 1024 characters. It must not be empty.
+     * The title of the Gift Card, at most 127 characters. It must not be empty.
      *
      * `null` if it is not sent: the saved title is kept.
      *
@@ -275,6 +297,7 @@ class CouponEditorPostRequest
             'a_amount' => $this->a_amount,
             'a_component' => $this->a_component,
             'a_franchise_region' => $this->a_franchise_region,
+            'a_image_command' => $this->a_image_command,
             'a_login_type' => $this->a_login_type,
             'a_member_group' => $this->a_member_group,
             'a_shop_category' => $this->a_shop_category,
