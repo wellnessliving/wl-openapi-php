@@ -35,29 +35,29 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 2329 (`Wl\Member\Report\MemberProfileReport`): "Client Data" report generator.
  * - 1763 (`Thoth\MarketingCampaigns\Report\CampaignList\CampaignListReport`): "Marketing Campaigns" list report.
  * - 1777 (`Thoth\MarketingCampaigns\Report\CampaignDetail\CampaignDetailReport`): "Marketing Campaigns" detail report.
- * - 919 (`Thoth\ReportCore\Generator\Example\ExampleReport`): Example report used to demonstrate report creation in
- * step by step guide.
- *
- *   See `namespace.Wl/Report/Generator/doc/how-to-create-a-report.md`.
- * - 2226 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReport`): Executes a registry-stored SQL query and exposes
- * the result as a report.
- * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
- * - 1255 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReport`): Report about user's transactions.
- * - 1321 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReport`): Report about client's
- * transactions.
- * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
- * report (item view).
- *
- *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
- *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 799 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReport`): "All Transactions" report.
  *
  *   This is a placeholder for now.
  *
  *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
  *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
+ * - 739 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReport`): "All Transactions" report / "All Sales"
+ * report (item view).
+ *
+ *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
+ *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
+ * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
+ * - 1255 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReport`): Report about user's transactions.
+ * - 1321 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReport`): Report about client's
+ * transactions.
  * - 900 (`Thoth\Report\SalesReport\Product\ProductCostItemReport`): "Cost of Goods Sold" report.
+ * - 2226 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReport`): Executes a registry-stored SQL query and exposes
+ * the result as a report.
+ * - 919 (`Thoth\ReportCore\Generator\Example\ExampleReport`): Example report used to demonstrate report creation in
+ * step by step guide.
+ *
+ *   See `namespace.Wl/Report/Generator/doc/how-to-create-a-report.md`.
  * - 1697 (`Wl\Mail\History\Report\MailHistoryReport`): "Email History" report.
  * - 1450 (`Wl\Login\Franchise\Status\StatusListReport`): Franchise client status report.
  * - 1385 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReport`): "All Transactions" report.
@@ -102,14 +102,10 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   reports beside this one, and the access to each of them is set by the role separately.
  * - 1451 (`Wl\Lead\Franchise\Report\LeadByLocationReport`): "Leads by location" report.
  * - 2193 (`Wl\Sms\History\Report\SmsHistoryReport`): "SMS History" report.
- * - 1254 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReport`): "Stripe Payout
- * Reconciliation" report.
- * - 1908 (`Thoth\Report\SalesReport\Client\AccountReport\AccountHistoryReport`): "Account Balance History" report.
- * - 2223 (`Thoth\Report\SalesReport\Client\ClientStatementHistoryReport\ClientStatementHistoryReport`): "Statement
- * History" report.
+ * - 1283 (`Thoth\Report\SalesReport\Transaction\Batch\BatchReport`): "Batch Report".
  *
- *   Lists account statements generated for a client.
- * - 1295 (`Thoth\Report\SalesReport\Client\SummaryReport\SummaryReport`): "Sales Summary by Client" report.
+ *   Report by transactions that are bathing.
+ *   Batching is a process when all transactions are sent to processing by merchant in a certain time of next day.
  * - 1572 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReport`): "Cash Reconciliation Summary" report.
  *   This report is only accessible as a part of "Sales and Attendance Summary" report.
  * - 2325 (`Thoth\Report\SalesReport\Transaction\BulkChargesDetail\BulkChargesDetailReport`): "Bulk Charges" batch
@@ -130,10 +126,6 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   columns), or from {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}'s own re-priced
  * `a_tax_by_name` for a `PENDING`/`FAIL` client - see
  *   SAL-1195.
- * - 1283 (`Thoth\Report\SalesReport\Transaction\Batch\BatchReport`): "Batch Report".
- *
- *   Report by transactions that are bathing.
- *   Batching is a process when all transactions are sent to processing by merchant in a certain time of next day.
  * - 2316 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReport`): "Bulk Charges" report. Summary of
  * Bulk Billing batches created from the Clients tab.
  *
@@ -150,6 +142,16 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *   (`{@link \WlSdk\Thoth\ReportCore\Generator\Query}`, `{@link \WlSdk\Wl\Report\Access}`, and others), and the
  * OpenAPI
  *   generator rejects `{@link}` references to `Wl\Billing\Bulk\*` there as internal-class leaks into public docs.
+ * - 1042 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryPaymentReport`): Generator class for
+ * "Sales Summary By Location" report (payment view).
+ * - 1031 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReport`): Generator class for "Sales
+ * Summary By Location" report (item view).
+ * - 1908 (`Thoth\Report\SalesReport\Client\AccountReport\AccountHistoryReport`): "Account Balance History" report.
+ * - 2223 (`Thoth\Report\SalesReport\Client\ClientStatementHistoryReport\ClientStatementHistoryReport`): "Statement
+ * History" report.
+ *
+ *   Lists account statements generated for a client.
+ * - 1295 (`Thoth\Report\SalesReport\Client\SummaryReport\SummaryReport`): "Sales Summary by Client" report.
  * - 1398 (`Thoth\Report\SalesReport\PayMethod\SummaryReport\SummaryReport`): "Sales Summary by Payment Method" report.
  * - 1262 (`Thoth\Report\SalesReport\Tag\Detail\ListRevenueReport`): "Sales Details by Revenue Category" report.
  * - 1268 (`Thoth\Report\SalesReport\Tag\Summary\ListReport`): "Sales Summary by Revenue Category" report.
@@ -157,16 +159,14 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * Details by Location" report. Detailed list of all memberships in the franchise.
  * - 1498 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReport`): Franchise "Memberships Summary by
  * Location" report.
- * - 1042 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryPaymentReport`): Generator class for
- * "Sales Summary By Location" report (payment view).
- * - 1031 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReport`): Generator class for "Sales
- * Summary By Location" report (item view).
  * - 1264 (`Thoth\Report\SalesReport\PurchaseOption\Summary\SummaryReport`): "Sales Summary by Purchase Options"
  * report.
  * - 1216 (`Thoth\Report\SalesReport\Integration\Autymate\AutymateTransactionAllItemReport`): Autymate extension of the
  * "All Transactions" report.
  *   The Autymate user is able to access the "All Transactions" report, but only for the businesses they have an
  * agreement with.
+ * - 1254 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReport`): "Stripe Payout
+ * Reconciliation" report.
  * - 2218 (`Wl\Login\Promotion\GuestPass\Report\GuestPassHistoryReport`): "Guest Pass History" report shown on the
  * client profile under Account.
  *
@@ -287,11 +287,14 @@ class ReportGeneratorReportAbstract
     /** "Marketing Campaigns" detail report. */
     public const CampaignDetailReport = 1777;
 
-    /** Example report used to demonstrate report creation in step by step guide. */
-    public const ExampleReport = 919;
+    /** "All Transactions" report. */
+    public const TransactionAllPaymentReport = 799;
 
-    /** Executes a registry-stored SQL query and exposes the result as a report. */
-    public const ReportQueryReport = 2226;
+    /** "All Transactions" report / "All Sales" report (item view). */
+    public const TransactionAllItemReport = 739;
+
+    /** "Failed Transactions" report. */
+    public const TransactionFailReport = 1350;
 
     /** Client's 'Purchases' report. */
     public const TransactionAllItemStaffClientReport = 1324;
@@ -302,17 +305,14 @@ class ReportGeneratorReportAbstract
     /** Report about client's transactions. */
     public const TransactionAllPaymentStaffClientReport = 1321;
 
-    /** "All Transactions" report / "All Sales" report (item view). */
-    public const TransactionAllItemReport = 739;
-
-    /** "All Transactions" report. */
-    public const TransactionAllPaymentReport = 799;
-
-    /** "Failed Transactions" report. */
-    public const TransactionFailReport = 1350;
-
     /** "Cost of Goods Sold" report. */
     public const ProductCostItemReport = 900;
+
+    /** Executes a registry-stored SQL query and exposes the result as a report. */
+    public const ReportQueryReport = 2226;
+
+    /** Example report used to demonstrate report creation in step by step guide. */
+    public const ExampleReport = 919;
 
     /** "Email History" report. */
     public const MailHistoryReport = 1697;
@@ -380,8 +380,23 @@ class ReportGeneratorReportAbstract
     /** "SMS History" report. */
     public const SmsHistoryReport = 2193;
 
-    /** "Stripe Payout Reconciliation" report. */
-    public const PayoutReconciliationReport = 1254;
+    /** "Batch Report". */
+    public const BatchReport = 1283;
+
+    /** "Cash Reconciliation Summary" report. */
+    public const Cash_SummaryReport = 1572;
+
+    /** "Bulk Charges" batch detail report. Client-level drill-down for a single batch, reached from */
+    public const BulkChargesDetailReport = 2325;
+
+    /** "Bulk Charges" report. Summary of Bulk Billing batches created from the Clients tab. */
+    public const BulkChargesReport = 2316;
+
+    /** Generator class for "Sales Summary By Location" report (payment view). */
+    public const PurchaseLocationSummaryPaymentReport = 1042;
+
+    /** Generator class for "Sales Summary By Location" report (item view). */
+    public const PurchaseLocationSummaryReport = 1031;
 
     /** "Account Balance History" report. */
     public const AccountHistoryReport = 1908;
@@ -391,18 +406,6 @@ class ReportGeneratorReportAbstract
 
     /** "Sales Summary by Client" report. */
     public const Client_SummaryReport_SummaryReport = 1295;
-
-    /** "Cash Reconciliation Summary" report. */
-    public const Cash_SummaryReport = 1572;
-
-    /** "Bulk Charges" batch detail report. Client-level drill-down for a single batch, reached from */
-    public const BulkChargesDetailReport = 2325;
-
-    /** "Batch Report". */
-    public const BatchReport = 1283;
-
-    /** "Bulk Charges" report. Summary of Bulk Billing batches created from the Clients tab. */
-    public const BulkChargesReport = 2316;
 
     /** "Sales Summary by Payment Method" report. */
     public const PayMethod_SummaryReport_SummaryReport = 1398;
@@ -419,17 +422,14 @@ class ReportGeneratorReportAbstract
     /** Franchise "Memberships Summary by Location" report. */
     public const MembershipSummaryReport = 1498;
 
-    /** Generator class for "Sales Summary By Location" report (payment view). */
-    public const PurchaseLocationSummaryPaymentReport = 1042;
-
-    /** Generator class for "Sales Summary By Location" report (item view). */
-    public const PurchaseLocationSummaryReport = 1031;
-
     /** "Sales Summary by Purchase Options" report. */
     public const Summary_SummaryReport = 1264;
 
     /** Autymate extension of the "All Transactions" report. */
     public const AutymateTransactionAllItemReport = 1216;
+
+    /** "Stripe Payout Reconciliation" report. */
+    public const PayoutReconciliationReport = 1254;
 
     /** "Guest Pass History" report shown on the client profile under Account. */
     public const GuestPassHistoryReport = 2218;

@@ -12,22 +12,22 @@ namespace WlSdk\Wl\Report\View;
  * - 1304 (`Wl\Member\Report\MemberReportChartController`): "All clients" report controller (this report used for the
  * "Clients" link accessed from the top nav or WL menu).
  *   Chart representation.
- * - 925 (`Thoth\ReportCore\Generator\Example\ExampleReportChartController`): "Example report" view controller. Chart
- * representation.
  * - 803 (`Thoth\Report\SalesReport\Transaction\TransactionAllReportPageChartController`): "All transactions" report
  * page controller. Chart representation.
+ * - 925 (`Thoth\ReportCore\Generator\Example\ExampleReportChartController`): "Example report" view controller. Chart
+ * representation.
  * - 1511 (`Wl\Login\Franchise\Detail\DetailListReportChartController`): "Enterprise Client Details" report controller.
  *   Chart representation.
  * - 1527 (`Wl\Attendance\Report\Appointment\DetailReportChartController`): Controls detailed appointment analysis
  * report in chart format.
  * - 1452 (`Wl\Lead\Franchise\Report\LeadByLocationReportChartController`): "Lead by location" report page controller.
  * Chart representation.
+ * - 1047 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPageChartController`): Sales Summary
+ * By Location report page, chart representation.
  * - 1270 (`Thoth\Report\SalesReport\Tag\Summary\ListReportChartController`): Controller for "Sales Summary by Revenue
  * Category" report. Chart view.
  * - 1495 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReportChartController`): "Enterprise Reports
  * -> Memberships Details by Location" report controller. Chart representation.
- * - 1047 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPageChartController`): Sales Summary
- * By Location report page, chart representation.
  * - 1481 (`Wl\Visit\Location\Cross\Summary\VisitLocationCrossDetailSummaryReportChartController`): "Cross-Location
  * Visit Summary" report controller. Chart representation.
  * - 1479 (`Wl\Visit\Franchise\Location\Cross\Summary\VisitFranchiseLocationCrossDetailSummaryReportChartController`):
@@ -78,25 +78,25 @@ namespace WlSdk\Wl\Report\View;
  * report controller.
  * - 1778 (`Thoth\MarketingCampaigns\Report\CampaignDetail\CampaignDetailReportController`): "Marketing Campaigns"
  * detail report controller.
- * - 920 (`Thoth\ReportCore\Generator\Example\ExampleReportController`): "Example report" view controller. Table
- * representation.
- * - 2229 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReportController`): View controller for {@link
- * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}.
- *
- *   Renders a registry-stored SQL report in table mode.
- * - 1322 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReportController`): Controller of  client's
- * 'Purchases' report.
- * - 1256 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReportController`): Controller for report about
- * user's transactions.
- * - 1323 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReportController`): Controller of client's
- * report "Transactions"
  * - 752 (`Thoth\Report\SalesReport\Transaction\TransactionAllItemReportController`): Controller of report "All
  * Transactions (item view)"
  * - 800 (`Thoth\Report\SalesReport\Transaction\TransactionAllPaymentReportController`): Controller of report "All
  * Transactions (payment view)"
  * - 1351 (`Thoth\Report\SalesReport\Transaction\TransactionFailReportController`): "Failed Transactions" report
  * controller. Table representation.
+ * - 1322 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReportController`): Controller of  client's
+ * 'Purchases' report.
+ * - 1256 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentClientReportController`): Controller for report about
+ * user's transactions.
+ * - 1323 (`Thoth\Report\SalesReport\Client\TransactionAllPaymentStaffClientReportController`): Controller of client's
+ * report "Transactions"
  * - 899 (`Thoth\Report\SalesReport\Product\ProductCostItemReportController`): "Cost of Goods Sold" report controller.
+ * - 2229 (`Thoth\ReportCore\QueryEngine\Report\ReportQueryReportController`): View controller for {@link
+ * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}.
+ *
+ *   Renders a registry-stored SQL report in table mode.
+ * - 920 (`Thoth\ReportCore\Generator\Example\ExampleReportController`): "Example report" view controller. Table
+ * representation.
  * - 1698 (`Wl\Mail\History\Report\MailHistoryReportController`): "Email History" report controller.
  * - 1449 (`Wl\Login\Franchise\Status\StatusListReportController`): Controller for "Enterprise Status" report.
  * - 1386 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReportController`): "Gift cards by location report" view
@@ -132,21 +132,21 @@ namespace WlSdk\Wl\Report\View;
  * - 1453 (`Wl\Lead\Franchise\Report\LeadByLocationReportController`): "Lead by location" report page controller. Table
  * representation.
  * - 2194 (`Wl\Sms\History\Report\SmsHistoryReportController`): "SMS History" report controller.
- * - 1253 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReportController`): "Stripe
- * Payout Reconciliation" report controller. Table representation.
+ * - 1286 (`Thoth\Report\SalesReport\Transaction\Batch\BatchReportController`): Controller for "Batch Report".
+ * - 1573 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReportController`): Controller for "Cash Reconciliation
+ * Summary" report.
+ * - 2326 (`Thoth\Report\SalesReport\Transaction\BulkChargesDetail\BulkChargesDetailReportController`): "Bulk Charges"
+ * batch detail report controller.
+ * - 2317 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReportController`): "Bulk Charges" report
+ * controller. Table representation.
+ * - 1030 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportController`): Controller for "Sales
+ * Summary By Location" franchisee report.
  * - 1907 (`Thoth\Report\SalesReport\Client\AccountReport\AccountHistoryReportController`): Controller for "Account
  * Balance History" report.
  * - 2224 (`Thoth\Report\SalesReport\Client\ClientStatementHistoryReport\ClientStatementHistoryReportController`):
  * Controller for "Statement History" report.
  * - 1296 (`Thoth\Report\SalesReport\Client\SummaryReport\SummaryReportController`): Controller for "Sales per Client"
  * report.
- * - 1573 (`Thoth\Report\SalesReport\Transaction\Cash\SummaryReportController`): Controller for "Cash Reconciliation
- * Summary" report.
- * - 2326 (`Thoth\Report\SalesReport\Transaction\BulkChargesDetail\BulkChargesDetailReportController`): "Bulk Charges"
- * batch detail report controller.
- * - 1286 (`Thoth\Report\SalesReport\Transaction\Batch\BatchReportController`): Controller for "Batch Report".
- * - 2317 (`Thoth\Report\SalesReport\Transaction\BulkCharges\BulkChargesReportController`): "Bulk Charges" report
- * controller. Table representation.
  * - 1397 (`Thoth\Report\SalesReport\PayMethod\SummaryReport\SummaryReportController`): Controller for "Sales Summary
  * by Payment Method" report.
  * - 1263 (`Thoth\Report\SalesReport\Tag\Detail\ListRevenueReportController`): Controller for "Sales Details by Revenue
@@ -157,10 +157,10 @@ namespace WlSdk\Wl\Report\View;
  * Memberships Details by Location" report controller. Table representation.
  * - 1499 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipSummaryReportController`): Franchise "Memberships
  * Summary by Location" report controller. Table representation.
- * - 1030 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportController`): Controller for "Sales
- * Summary By Location" franchisee report.
  * - 1265 (`Thoth\Report\SalesReport\PurchaseOption\Summary\SummaryReportController`): Controller for "Sales Summary by
  * Purchase Options" report.
+ * - 1253 (`Thoth\WlPay\Transaction\StripeCom\PayoutReconciliation\PayoutReconciliationReportController`): "Stripe
+ * Payout Reconciliation" report controller. Table representation.
  * - 2217 (`Wl\Login\Promotion\GuestPass\Report\GuestPassHistoryReportController`): Controller for the "Guest Pass
  * History" report shown on the client profile under Account.
  * - 1162 (`Wl\Business\Account\Revenue\Processing\RevenueProcessingReportController`): Controller for {@link
@@ -218,10 +218,10 @@ namespace WlSdk\Wl\Report\View;
  *   Year-over-year chart representation.
  * - 1462 (`Wl\Lead\Franchise\Report\LeadByLocationReportYoyController`): "Leads by location" report page controller.
  * Year-over-year representation.
- * - 1496 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReportYoyController`): "Enterprise Reports ->
- * Memberships Details by Location" report controller. Year-over-year representation.
  * - 1048 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPageYoyController`): Sales Summary
  * By Location report page, year-over-year chart representation.
+ * - 1496 (`Thoth\Report\SalesReport\Franchise\Membership\MembershipDetailReportYoyController`): "Enterprise Reports ->
+ * Memberships Details by Location" report controller. Year-over-year representation.
  */
 class ReportViewControllerAbstract
 {
@@ -234,11 +234,11 @@ class ReportViewControllerAbstract
     /** "All clients" report controller (this report used for the "Clients" link accessed from the top nav or WL menu). */
     public const MemberReportChartController = 1304;
 
-    /** "Example report" view controller. Chart representation. */
-    public const ExampleReportChartController = 925;
-
     /** "All transactions" report page controller. Chart representation. */
     public const TransactionAllReportPageChartController = 803;
+
+    /** "Example report" view controller. Chart representation. */
+    public const ExampleReportChartController = 925;
 
     /** "Enterprise Client Details" report controller. */
     public const DetailListReportChartController = 1511;
@@ -249,14 +249,14 @@ class ReportViewControllerAbstract
     /** "Lead by location" report page controller. Chart representation. */
     public const LeadByLocationReportChartController = 1452;
 
+    /** Sales Summary By Location report page, chart representation. */
+    public const PurchaseLocationSummaryReportPageChartController = 1047;
+
     /** Controller for "Sales Summary by Revenue Category" report. Chart view. */
     public const ListReportChartController = 1270;
 
     /** "Enterprise Reports -> Memberships Details by Location" report controller. Chart representation. */
     public const MembershipDetailReportChartController = 1495;
-
-    /** Sales Summary By Location report page, chart representation. */
-    public const PurchaseLocationSummaryReportPageChartController = 1047;
 
     /** "Cross-Location Visit Summary" report controller. Chart representation. */
     public const VisitLocationCrossDetailSummaryReportChartController = 1481;
@@ -339,11 +339,14 @@ class ReportViewControllerAbstract
     /** "Marketing Campaigns" detail report controller. */
     public const CampaignDetailReportController = 1778;
 
-    /** "Example report" view controller. Table representation. */
-    public const ExampleReportController = 920;
+    /** Controller of report "All Transactions (item view)" */
+    public const TransactionAllItemReportController = 752;
 
-    /** View controller for {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}. */
-    public const ReportQueryReportController = 2229;
+    /** Controller of report "All Transactions (payment view)" */
+    public const TransactionAllPaymentReportController = 800;
+
+    /** "Failed Transactions" report controller. Table representation. */
+    public const TransactionFailReportController = 1351;
 
     /** Controller of  client's 'Purchases' report. */
     public const TransactionAllItemStaffClientReportController = 1322;
@@ -354,17 +357,14 @@ class ReportViewControllerAbstract
     /** Controller of client's report "Transactions" */
     public const TransactionAllPaymentStaffClientReportController = 1323;
 
-    /** Controller of report "All Transactions (item view)" */
-    public const TransactionAllItemReportController = 752;
-
-    /** Controller of report "All Transactions (payment view)" */
-    public const TransactionAllPaymentReportController = 800;
-
-    /** "Failed Transactions" report controller. Table representation. */
-    public const TransactionFailReportController = 1351;
-
     /** "Cost of Goods Sold" report controller. */
     public const ProductCostItemReportController = 899;
+
+    /** View controller for {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}. */
+    public const ReportQueryReportController = 2229;
+
+    /** "Example report" view controller. Table representation. */
+    public const ExampleReportController = 920;
 
     /** "Email History" report controller. */
     public const MailHistoryReportController = 1698;
@@ -426,8 +426,20 @@ class ReportViewControllerAbstract
     /** "SMS History" report controller. */
     public const SmsHistoryReportController = 2194;
 
-    /** "Stripe Payout Reconciliation" report controller. Table representation. */
-    public const PayoutReconciliationReportController = 1253;
+    /** Controller for "Batch Report". */
+    public const BatchReportController = 1286;
+
+    /** Controller for "Cash Reconciliation Summary" report. */
+    public const Cash_SummaryReportController = 1573;
+
+    /** "Bulk Charges" batch detail report controller. */
+    public const BulkChargesDetailReportController = 2326;
+
+    /** "Bulk Charges" report controller. Table representation. */
+    public const BulkChargesReportController = 2317;
+
+    /** Controller for "Sales Summary By Location" franchisee report. */
+    public const PurchaseLocationSummaryReportController = 1030;
 
     /** Controller for "Account Balance History" report. */
     public const AccountHistoryReportController = 1907;
@@ -437,18 +449,6 @@ class ReportViewControllerAbstract
 
     /** Controller for "Sales per Client" report. */
     public const Client_SummaryReport_SummaryReportController = 1296;
-
-    /** Controller for "Cash Reconciliation Summary" report. */
-    public const Cash_SummaryReportController = 1573;
-
-    /** "Bulk Charges" batch detail report controller. */
-    public const BulkChargesDetailReportController = 2326;
-
-    /** Controller for "Batch Report". */
-    public const BatchReportController = 1286;
-
-    /** "Bulk Charges" report controller. Table representation. */
-    public const BulkChargesReportController = 2317;
 
     /** Controller for "Sales Summary by Payment Method" report. */
     public const PayMethod_SummaryReport_SummaryReportController = 1397;
@@ -465,11 +465,11 @@ class ReportViewControllerAbstract
     /** Franchise "Memberships Summary by Location" report controller. Table representation. */
     public const MembershipSummaryReportController = 1499;
 
-    /** Controller for "Sales Summary By Location" franchisee report. */
-    public const PurchaseLocationSummaryReportController = 1030;
-
     /** Controller for "Sales Summary by Purchase Options" report. */
     public const Summary_SummaryReportController = 1265;
+
+    /** "Stripe Payout Reconciliation" report controller. Table representation. */
+    public const PayoutReconciliationReportController = 1253;
 
     /** Controller for the "Guest Pass History" report shown on the client profile under Account. */
     public const GuestPassHistoryReportController = 2217;
@@ -558,9 +558,9 @@ class ReportViewControllerAbstract
     /** "Leads by location" report page controller. Year-over-year representation. */
     public const LeadByLocationReportYoyController = 1462;
 
-    /** "Enterprise Reports -> Memberships Details by Location" report controller. Year-over-year representation. */
-    public const MembershipDetailReportYoyController = 1496;
-
     /** Sales Summary By Location report page, year-over-year chart representation. */
     public const PurchaseLocationSummaryReportPageYoyController = 1048;
+
+    /** "Enterprise Reports -> Memberships Details by Location" report controller. Year-over-year representation. */
+    public const MembershipDetailReportYoyController = 1496;
 }
