@@ -13,22 +13,22 @@ namespace WlSdk\Wl\Promotion\Editor\List;
  * Last used ID: 4.
  *
  * Values:
- * - 4 (`GUEST_PASS`): A guest pass: lets members bring a guest.
- * - 1 (`MEMBERSHIP`): A membership: recurring access, billed on a schedule.
+ * - 4 (`GUEST_PASS`): A guest pass: a pass that lets a client bring a guest.
+ * - 1 (`MEMBERSHIP`): A membership: recurring access, billed on a set schedule, such as monthly.
  * - 2 (`PACKAGE`): A package: Purchase Options and products sold together. It has no service category.
- * - 3 (`SESSION_PASS`): A session pass: a set number of visits or sessions.
+ * - 3 (`SESSION_PASS`): A session pass: a set number of visits.
  */
 class ListCreateTypeEnum
 {
-    /** A guest pass: lets members bring a guest. */
+    /** A guest pass: a pass that lets a client bring a guest. */
     public const GUEST_PASS = 4;
 
-    /** A membership: recurring access, billed on a schedule. */
+    /** A membership: recurring access, billed on a set schedule, such as monthly. */
     public const MEMBERSHIP = 1;
 
     /** A package: Purchase Options and products sold together. It has no service category. */
     public const PACKAGE = 2;
 
-    /** A session pass: a set number of visits or sessions. */
+    /** A session pass: a set number of visits. */
     public const SESSION_PASS = 3;
 }

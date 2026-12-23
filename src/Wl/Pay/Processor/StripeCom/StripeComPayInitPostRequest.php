@@ -112,6 +112,20 @@ class StripeComPayInitPostRequest
     public ?bool $is_pos = null;
 
     /**
+     * `true` if the card of a payment at a card reader must be saved to the account of the client, `false`
+     * otherwise
+     * .
+     *
+     * Only a staff member can ask for it, for a client with a profile, when the client agreed. Stripe makes a card
+     * for the
+     * later payments then. While it is `false`, nothing is saved at Stripe. Used only together with
+     * {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_save = null;
+
+    /**
      * `true` if Stripe Payment Element form (@link https://stripe.com/docs/payments/elements) is used, `false`
      * otherwise.
      *
@@ -122,9 +136,10 @@ class StripeComPayInitPostRequest
     /**
      * `true` if the payment is taken by Tap to Pay on the phone of the staff, `false` otherwise.
      *
-     * Sent only by the Elevate Staff app, together with `is_pos`: Tap to Pay is a payment of a card reader in
-     * which the
-     * phone is the reader. A request with this flag is refused without `is_pos`, and from an actor other than
+     * Sent only by the Elevate Staff app, together with {@link
+     * \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}: Tap to Pay is a payment of
+     * a card reader in which the phone is the reader. A request with this flag is refused without
+     * {@link \WlSdk\Thoth\PayProcessor\StripeCom\StripeComPayInit}, and from an actor other than
      * {@link \WlSdk\RsPayActorSid}.
      *
      * @var bool|null
@@ -219,6 +234,7 @@ class StripeComPayInitPostRequest
             'is_authorize' => $this->is_authorize,
             'is_checkout_session' => $this->is_checkout_session,
             'is_pos' => $this->is_pos,
+            'is_save' => $this->is_save,
             'is_stripe_elements' => $this->is_stripe_elements,
             'is_tap_to_pay' => $this->is_tap_to_pay,
             'k_business' => $this->k_business,
