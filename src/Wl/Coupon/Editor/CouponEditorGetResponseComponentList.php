@@ -22,7 +22,7 @@ class CouponEditorGetResponseComponentList
     public ?bool $is_active = null;
 
     /**
-     * The key of the item, as in {@link \WlSdk\Wl\Coupon\Editor\CouponEditorGetResponse::$a_component}.
+     * The key of the item: the key of the event, of the option of the product, or of the purchase option.
      *
      * @var string|null
      */

@@ -12,7 +12,8 @@ class CouponEditorGetResponseImage
     public ?int $i_index = null;
 
     /**
-     * The link of the image on the drive, which the image upload control of the page takes.
+     * The link of the image on the drive, which the image upload control of the page takes, for example
+     * `rs.coupon.image.list::123-0`.
      *
      * @var string|null
      */

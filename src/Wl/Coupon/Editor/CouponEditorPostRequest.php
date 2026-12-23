@@ -82,7 +82,11 @@ class CouponEditorPostRequest
      *
      * Keys are the places of the images in the gallery (`i_index` of {@link
      * \WlSdk\Wl\Coupon\Editor\CouponEditorGetResponse::$a_image}, or a new place
-     * after them), values are the commands of the image upload control (`delete`, `upload ...`). An empty command
+     * after them), values are the commands of the image upload control (`delete`, `upload 0 0 200 122 0`). A key
+     * is
+     * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is
+     * bounded. A
+     * command is 56 characters at most, of the form of `IMAGE_COMMAND_PATTERN`. An empty command
      * leaves the image as it is.
      *
      * `null` if it is not sent: the images stay as they are.

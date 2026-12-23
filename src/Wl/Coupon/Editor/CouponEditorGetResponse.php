@@ -65,9 +65,8 @@ class CouponEditorGetResponse
     /**
      * The images of the gallery of the Gift Cards of the business, in the order of their places.
      *
-     * The gallery belongs to the business and is shared by all its Gift Cards, as on the old page; images of a
-     * Gift
-     * Card of its own are WL-68106. Each image has the following structure:
+     * The gallery belongs to the business and is shared by all its Gift Cards.  Each image has the following
+     * structure:
      *
      * @var CouponEditorGetResponseImage[]|null
      */
