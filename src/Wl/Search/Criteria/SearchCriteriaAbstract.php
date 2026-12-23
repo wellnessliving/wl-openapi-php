@@ -17,6 +17,7 @@ namespace WlSdk\Wl\Search\Criteria;
  *   Determined as disabled.
  * - 62 (`Wl\Search\SearchTestNoInterfaceCriteria`): Test criteria C.
  * - 1491 (`Wl\Review\Search\ReviewSearchCriteria`): "Client reviews" search criteria.
+ * - 1150 (`Wl\Login\Attendance\Search\AttendanceCriteria`): Client`s "Service Visits" search criteria.
  * - 1146 (`Wl\Login\Search\SearchCriteria\VisitMilestoneCriteria`): Client`s "Milestones visit" search criteria.
  * - 2594 (`Wl\Login\Search\SearchCriteria\AchieveAgeCriteria`): Client's "Achieve eligibility age" search criteria,
  * for selecting an Achieve health-offer audience (WL-95593, the
@@ -124,7 +125,6 @@ namespace WlSdk\Wl\Search\Criteria;
  * - 1143 (`Wl\Login\Search\SearchCriteria\VisitLastCriteria`): Last visit search criteria.
  * - 76 (`Wl\Login\Search\SearchCriteria\WorkPhoneCriteria`): Client`s "Work Phone" search criteria.
  * - 80 (`Wl\Login\Search\SearchCriteria\ZipCriteria`): Client`s "Zip" search criteria.
- * - 1150 (`Wl\Login\Attendance\Search\AttendanceCriteria`): Client`s "Service Visits" search criteria.
  * - 1173 (`Wl\Login\Promotion\Search\PromotionRemainSearchCriteria`): Client`s "Visits remaining" search criteria.
  * - 1177 (`Wl\Login\Promotion\Search\PromotionExpireSearchCriteria`): Client`s "Purchase Option expiring" search
  * criteria.
@@ -145,6 +145,9 @@ class SearchCriteriaAbstract
 
     /** "Client reviews" search criteria. */
     public const ReviewSearchCriteria = 1491;
+
+    /** Client`s "Service Visits" search criteria. */
+    public const AttendanceCriteria = 1150;
 
     /** Client`s "Milestones visit" search criteria. */
     public const VisitMilestoneCriteria = 1146;
@@ -325,9 +328,6 @@ class SearchCriteriaAbstract
 
     /** Client`s "Zip" search criteria. */
     public const ZipCriteria = 80;
-
-    /** Client`s "Service Visits" search criteria. */
-    public const AttendanceCriteria = 1150;
 
     /** Client`s "Visits remaining" search criteria. */
     public const PromotionRemainSearchCriteria = 1173;

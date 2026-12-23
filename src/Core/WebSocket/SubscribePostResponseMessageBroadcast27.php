@@ -5,22 +5,15 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcast27
 {
     /**
-     * List of users for which address verification failed.
+     * `true` if a new assess request has been sent (question window must be not closed);
+     * `false` otherwise (question window must be closed).
      *
-     * @var SubscribePostResponseMessageBroadcast27Invalid|null
+     * @var bool|null
      */
-    public ?SubscribePostResponseMessageBroadcast27Invalid $a_invalid = null;
-
-    /**
-     * List of users for which address verification succeed.
-     *
-     * @var SubscribePostResponseMessageBroadcast27Valid|null
-     */
-    public ?SubscribePostResponseMessageBroadcast27Valid $a_valid = null;
+    public ?bool $is_inactive = null;
 
     public function __construct(array $data)
     {
-        $this->a_invalid = isset($data['a_invalid']) ? new SubscribePostResponseMessageBroadcast27Invalid((array)$data['a_invalid']) : null;
-        $this->a_valid = isset($data['a_valid']) ? new SubscribePostResponseMessageBroadcast27Valid((array)$data['a_valid']) : null;
+        $this->is_inactive = isset($data['is_inactive']) ? (bool)$data['is_inactive'] : null;
     }
 }

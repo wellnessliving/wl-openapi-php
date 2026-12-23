@@ -5,33 +5,14 @@ namespace WlSdk\Core\WebSocket;
 class SubscribePostResponseMessageBroadcastE
 {
     /**
-     * Number of overdue tasks.
+     * New information for messenger.
      *
-     * @var int|null
+     * @var SubscribePostResponseMessageBroadcastEData|null
      */
-    public ?int $i_overdue = null;
-
-    /**
-     * New task status of the changed task.
-     *
-     * One of {@link \WlSdk\Wl\Task\TaskStatusSid}.
-     *
-     * @var int|null
-     * @see \WlSdk\Wl\Task\TaskStatusSid
-     */
-    public ?int $id_task_status = null;
-
-    /**
-     * Key of the changed task.
-     *
-     * @var string|null
-     */
-    public ?string $k_task = null;
+    public ?SubscribePostResponseMessageBroadcastEData $a_data = null;
 
     public function __construct(array $data)
     {
-        $this->i_overdue = isset($data['i_overdue']) ? (int)$data['i_overdue'] : null;
-        $this->id_task_status = isset($data['id_task_status']) ? (int)$data['id_task_status'] : null;
-        $this->k_task = isset($data['k_task']) ? (string)$data['k_task'] : null;
+        $this->a_data = isset($data['a_data']) ? new SubscribePostResponseMessageBroadcastEData((array)$data['a_data']) : null;
     }
 }
