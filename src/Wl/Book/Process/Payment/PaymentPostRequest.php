@@ -101,6 +101,10 @@ class PaymentPostRequest
     /**
      * A list of assets being booked. Every element has the next keys:
      *
+     * If the session goes to the wait list, the value is ignored, and the later sessions of a recurring booking
+     * get any
+     * free assets.
+     *
      * @var array|null
      */
     public ?array $a_resource = null;
