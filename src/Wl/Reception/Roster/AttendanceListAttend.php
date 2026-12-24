@@ -22,7 +22,9 @@ class AttendanceListAttend
      *
      * Validates the Attendance Kiosk secret, books the specified class period for the client, and immediately
      * marks
-     * the resulting visit as attended.
+     * the resulting visit as attended. The class period must be one that the staff member who set up the
+     * Attendance
+     * Kiosk may view.
      *
      * @return AttendanceListAttendPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

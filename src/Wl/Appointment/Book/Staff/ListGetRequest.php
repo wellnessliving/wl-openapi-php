@@ -23,6 +23,9 @@ class ListGetRequest
     /**
      * User role by whom this api called.
      * For different roles different results might be generated.
+     * {@link \WlSdk\Wl\Login\LoginRoleSid} also gives the full names of the staff in `s_staff` of {@link
+     * \WlSdk\Wl\Appointment\Book\Staff\ListEndpointGetResponse::$a_staff} to
+     * a user who has the access to the back office of the business.
      *
      * @var int|null
      * @see \WlSdk\Wl\Login\LoginRoleSid
@@ -34,9 +37,9 @@ class ListGetRequest
      *
      * `true` together with a non-empty {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} turns the search on.
      * Then the list holds every staff
-     *   member who can conduct the service at the location, whatever {@link
+     * member who can conduct the service at the location, whatever {@link
      * \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} says, no staff
-     *   member is left out for being unavailable, and every element of {@link
+     * member is left out for being unavailable, and every element of {@link
      * \WlSdk\Wl\Appointment\Book\Staff\ListEndpointGetResponse::$a_staff} gets `dt_next`.
      * `false` to return the list without this search. Without {@link
      * \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} this field changes nothing.
@@ -88,8 +91,8 @@ class ListGetRequest
      *
      * Read only when {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} is `true` and {@link
      * \WlSdk\Wl\Appointment\Book\Staff\ListEndpoint} is passed: then the duration
-     *   of these add-ons counts in `dt_next`, `is_available`, `is_daily_limit` and `is_wait_list` of
-     *   {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpointGetResponse::$a_staff}. An empty string means no
+     * of these add-ons counts in `dt_next`, `is_available`, `is_daily_limit` and `is_wait_list` of
+     * {@link \WlSdk\Wl\Appointment\Book\Staff\ListEndpointGetResponse::$a_staff}. An empty string means no
      * add-ons. At most 1000 characters.
      *
      * @var string|null

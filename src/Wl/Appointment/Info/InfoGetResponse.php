@@ -58,8 +58,10 @@ class InfoGetResponse
      * appointment
      * on the schedule.
      *
-     * `null` if the visit has no note, and if the current user may not view the appointment as staff (a client who
-     * reads their own appointment). Otherwise:
+     * `null` if the visit has no note, if the current user may not view the appointment as staff (a client who
+     * reads their own appointment), if the current user is an admin of `WellnessLiving`, and if the current user
+     * is
+     * staff who have neither the privilege to view nor the privilege to edit the notes of visits. Otherwise:
      *
      * @var InfoGetResponseVisitNote|null
      */

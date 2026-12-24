@@ -43,6 +43,22 @@ class Purchase78GetResponse
     public ?Purchase78GetResponseSessionPass $a_session_pass = null;
 
     /**
+     * The number of visits of a Purchase Option that one booking of the requested service or asset takes: the
+     * Visit
+     * Session Value of the service or of the asset.
+     *
+     * The service is {@link \WlSdk\Wl\Appointment\Book\Purchase\Purchase}, or the last service of {@link
+     * \WlSdk\Wl\Appointment\Book\Purchase\Purchase} if
+     * {@link \WlSdk\Wl\Appointment\Book\Purchase\Purchase} is not set. The asset is {@link
+     * \WlSdk\Wl\Appointment\Book\Purchase\Purchase}.
+     *
+     * `1` if the service or the asset has no custom value. `0` if the booking takes no visits.
+     *
+     * @var int|null
+     */
+    public ?int $i_visit = null;
+
+    /**
      * Indicates if drop-in rate should be the default purchase option.
      *
      * @var bool|null
@@ -86,6 +102,7 @@ class Purchase78GetResponse
         $this->a_purchase = isset($data['a_purchase']) ? array_map(static fn ($item) => new Purchase78GetResponsePurchase((array)$item), (array)$data['a_purchase']) : null;
         $this->a_reward_prize = isset($data['a_reward_prize']) ? new Purchase78GetResponseRewardPrize((array)$data['a_reward_prize']) : null;
         $this->a_session_pass = isset($data['a_session_pass']) ? new Purchase78GetResponseSessionPass((array)$data['a_session_pass']) : null;
+        $this->i_visit = isset($data['i_visit']) ? (int)$data['i_visit'] : null;
         $this->is_single_default = isset($data['is_single_default']) ? (bool)$data['is_single_default'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;

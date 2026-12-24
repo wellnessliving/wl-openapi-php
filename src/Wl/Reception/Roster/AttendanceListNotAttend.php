@@ -21,7 +21,8 @@ class AttendanceListNotAttend
      * Marks the visit as not attended via the Attendance Kiosk.
      *
      * Validates the Attendance Kiosk secret and updates the specified visit record to reflect that the client did
-     * not attend the session.
+     * not attend the session. The session must be one that the staff member who set up the Attendance Kiosk may
+     * view.
      *
      * If `is_cancel_skip` is `true`, the checked-in visit returns to the booked status and the booking is never
      * cancelled, whether or not the session has started .

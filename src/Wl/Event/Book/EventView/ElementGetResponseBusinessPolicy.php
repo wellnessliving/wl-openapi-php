@@ -111,9 +111,10 @@ class ElementGetResponseBusinessPolicy
     public ?int $id_cancel = null;
 
     /**
-     * The unit of `i_cancel_attendance_check`: {@link \WlSdk\ADurationSid} or {@link \WlSdk\ADurationSid}.
+     * The unit of `i_cancel_attendance_check`, from {@link \WlSdk\ADurationSid}: hours or days.
      *
      * @var int|null
+     * @see \WlSdk\ADurationSid
      */
     public ?int $id_cancel_attendance_check = null;
 
