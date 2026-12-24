@@ -84,8 +84,10 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 2667 (`Wl\Business\Account\History\BillingHistoryReport`): Report of Billing History: the bills of WellnessLiving
  * that a business was charged (WL-97155).
  *
- *   It replaces the Payment History report. A row is one bill,  so the list and the invoice never disagree. The report
- * works in the backend of the business alone: the
+ *   It replaces the Payment History report. A row is one bill,  so
+ *   the list and the invoice agree. A stored report is at most 10 minutes old when it is opened, see
+ *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}. The report works in the backend of the
+ * business alone: the
  *   bills are the business's own (decision 9 of
  * `namespace.Wl/Business/Account/doc/billing-invoice-and-history-design.md`).
  * - 1628 (`Wl\Visit\Remain\Report\VisitRemainReport`): "Visits Remaining" report.

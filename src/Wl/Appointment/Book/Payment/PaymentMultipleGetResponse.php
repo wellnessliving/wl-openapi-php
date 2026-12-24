@@ -18,7 +18,9 @@ class PaymentMultipleGetResponse
      * this amount. An appointment without add-ons
      * and the balance of a deposit are not included. The service booked as an add-on of another appointment is
      * paid at
-     * booking by the extra cost of the add-on, so only its add-ons are due at the appointment.
+     * booking by the extra cost of the add-on, so only its add-ons are due at the appointment. When
+     * {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple} is passed, nothing is due at the appointment: the
+     * values are `0.00`.
      *
      * * Keys are provider indexes from {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}.
      * * Values are the amount due at the appointment, or `0.00` if nothing is due at the appointment.
@@ -29,6 +31,7 @@ class PaymentMultipleGetResponse
 
     /**
      * The list of amounts of tax that the client pays at the appointments from the batch.
+     * When {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple} is passed, the values are `0.00`.
      *
      * * Keys are provider indexes from {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}.
      * * Values are the tax in the amount of {@link
@@ -138,6 +141,7 @@ class PaymentMultipleGetResponse
      *
      * It is the sum of {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit}. No
      * discount is applied to this amount.
+     * When {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple} is passed, it is `0.00`.
      *
      * @var string|null
      */
@@ -147,6 +151,7 @@ class PaymentMultipleGetResponse
      * The amount of tax that the client pays at the appointments from the batch.
      *
      * It is the sum of {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit_tax}.
+     * When {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple} is passed, it is `0.00`.
      *
      * @var string|null
      */

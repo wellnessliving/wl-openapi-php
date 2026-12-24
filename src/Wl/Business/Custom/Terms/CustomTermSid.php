@@ -18,6 +18,8 @@ namespace WlSdk\Wl\Business\Custom\Terms;
  * - 11 (`GYM_VISIT`): Gym visit.
  * - 8 (`INSTRUCTOR`): The staff member who leads a class or an event.
  * - 12 (`LEVEL`): Level: the step of a rank system, such as a belt.
+ *
+ *   A text that the terms are put into names it "belt" or "rank", never "level": the rules look for these words.
  * - 7 (`PURCHASE_OPTION`): Purchase Option.
  * - 13 (`SESSION_PASS`): Session pass.
  * - 1 (`STAFF`): Staff.

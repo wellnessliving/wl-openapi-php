@@ -10,7 +10,7 @@ class CouponEditorPostResponse
     /**
      * The errors of the images that could not be written after the Gift Card was saved, plain text. The Gift Card
      * is
-     * saved anyway, as on the old page, and the page shows these errors. An empty list if every image is written.
+     * saved anyway.  The page shows these errors. An empty list if every image is written.
      *
      * @var string[]|null
      */

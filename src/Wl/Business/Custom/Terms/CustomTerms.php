@@ -33,7 +33,10 @@ class CustomTerms
      * While the business does not use its own words (it has not set them up or has turned them off), every term
      * has
      * the word of WellnessLiving, {@link \WlSdk\Wl\Business\Custom\Terms\CustomTermsGetResponse::$a_term_word} is
-     * empty, and there are no rules.
+     * empty, and the only rules are those of Level:
+     * the messages say "Belts", and WellnessLiving's word is "Levels". While the feature is off for the business,
+     * there
+     * are no rules.
      *
      * @return CustomTermsGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

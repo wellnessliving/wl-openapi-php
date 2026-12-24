@@ -42,6 +42,15 @@ class ReviewListGetResponseReview
     public ?float $f_rate = null;
 
     /**
+     * The source the review was written from. One of {@link \WlSdk\Wl\Mode\ModeSid} constants.
+     * {@link \WlSdk\Wl\Mode\ModeSid} for a review written before the source of a review was saved.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
      * `true` if review is featured, `false` otherwise.
      *
      * @var bool|null
@@ -176,6 +185,7 @@ class ReviewListGetResponseReview
         $this->dl_reply = isset($data['dl_reply']) ? (string)$data['dl_reply'] : null;
         $this->dt_add = isset($data['dt_add']) ? (string)$data['dt_add'] : null;
         $this->f_rate = isset($data['f_rate']) ? (float)$data['f_rate'] : null;
+        $this->id_mode = isset($data['id_mode']) ? (int)$data['id_mode'] : null;
         $this->is_featured = isset($data['is_featured']) ? (bool)$data['is_featured'] : null;
         $this->is_verify = isset($data['is_verify']) ? (bool)$data['is_verify'] : null;
         $this->k_class = isset($data['k_class']) ? (string)$data['k_class'] : null;

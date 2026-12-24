@@ -86,8 +86,10 @@ class CouponEditorPostRequest
      * is
      * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is
      * bounded. A
-     * command is 56 characters at most, of the form of `IMAGE_COMMAND_PATTERN`. An empty command
-     * leaves the image as it is.
+     * command is 56 characters at most: `copy`, `delete`, `save`, or `upload` with five whole numbers (the left,
+     * the
+     * top, the width, the height and the turn of the crop).
+     * An empty command leaves the image as it is.
      *
      * `null` if it is not sent: the images stay as they are.
      *

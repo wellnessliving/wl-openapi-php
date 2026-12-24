@@ -28,6 +28,15 @@ class ReviewElementGetResponseReview
     public ?float $f_rate = null;
 
     /**
+     * The source the review was written from. One of {@link \WlSdk\Wl\Mode\ModeSid} constants.
+     * {@link \WlSdk\Wl\Mode\ModeSid} for a review written before the source of a review was saved.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
      * Status of the Review. One of {@link \WlSdk\RsReviewStatusSid} constants.
      *
      * @var int|null
@@ -133,6 +142,7 @@ class ReviewElementGetResponseReview
         $this->a_review_staff = isset($data['a_review_staff']) ? new ReviewElementGetResponseReviewReviewStaff((array)$data['a_review_staff']) : null;
         $this->dt_add = isset($data['dt_add']) ? (string)$data['dt_add'] : null;
         $this->f_rate = isset($data['f_rate']) ? (float)$data['f_rate'] : null;
+        $this->id_mode = isset($data['id_mode']) ? (int)$data['id_mode'] : null;
         $this->id_review_status = isset($data['id_review_status']) ? (int)$data['id_review_status'] : null;
         $this->is_featured = isset($data['is_featured']) ? (bool)$data['is_featured'] : null;
         $this->is_verify = isset($data['is_verify']) ? (bool)$data['is_verify'] : null;

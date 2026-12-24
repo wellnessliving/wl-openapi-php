@@ -27,6 +27,19 @@ class ReviewPostRequest
     public ?int $i_rate = null;
 
     /**
+     * The source the review is written from.
+     *
+     * One of {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid},
+     * {@link \WlSdk\Wl\Mode\ModeSid}, {@link \WlSdk\Wl\Mode\ModeSid} and {@link \WlSdk\Wl\Mode\ModeSid}. Any other
+     * value is
+     * refused with the error `mode-invalid`. `0` or not sent to take the mode of the current request.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
      * The key of a location.
      *
      * This will be `null` if not loaded yet.
@@ -58,6 +71,7 @@ class ReviewPostRequest
             [
             'a_uid_staff' => $this->a_uid_staff,
             'i_rate' => $this->i_rate,
+            'id_mode' => $this->id_mode,
             'k_location' => $this->k_location,
             'k_visit' => $this->k_visit,
             's_text' => $this->s_text,
