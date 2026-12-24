@@ -28,11 +28,11 @@ The difference is as follows:
      * requests and the browser refuse to send the request (situations with long class ID, event ID or staff ID
      * lists).
      *
-     *  - Added generation of a separate 'Quick filter'.
+     * - Added generation of a separate 'Quick filter'.
      * This generation is enabled using the flag {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
      *
-     *  - Added a filter list of events {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
-     *  - Added a filter ID of tab {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
+     * - Added a filter list of events {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
+     * - Added a filter ID of tab {@link \WlSdk\Wl\Schedule\ClassList\ClassList68}.
      *
      * @return ClassList68PostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

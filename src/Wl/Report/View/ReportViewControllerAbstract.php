@@ -104,8 +104,8 @@ namespace WlSdk\Wl\Report\View;
  * - 1503 (`Wl\Login\Franchise\Detail\DetailListReportController`): Franchise client detail report controller.
  *   Table representation.
  * - 1618 (`Wl\Login\Rank\Report\LoginRankReportController`): "Belts" report controller. Table representation.
- * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Membership Details by Location" report
- * of a franchisor on the Next-Gen Dashboard.
+ * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Memberships by Location" report of a
+ * franchisor on the Next-Gen Dashboard.
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 2623 (`Wl\Purchase\Franchise\Membership\FranchiseSummaryReportController`): "Memberships Summary by Location"
  * report of a franchisor on the Next-Gen Dashboard.
@@ -381,7 +381,7 @@ class ReportViewControllerAbstract
     /** "Belts" report controller. Table representation. */
     public const LoginRankReportController = 1618;
 
-    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    /** "Memberships by Location" report of a franchisor on the Next-Gen Dashboard. */
     public const FranchiseDetailReportController = 2626;
 
     /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
