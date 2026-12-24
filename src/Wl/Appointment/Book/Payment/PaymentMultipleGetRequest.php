@@ -45,6 +45,31 @@ class PaymentMultipleGetRequest
     public ?string $k_location = null;
 
     /**
+     * The key of an appointment visit that is already booked, to price the payment for this visit.
+     * Empty to price the payment for a new booking.
+     *
+     * When it is passed, the payment is priced as {@link \WlSdk\Wl\Catalog\Payment\Payment} charges this visit:
+     * * The drop-in of the service is the appointment of the visit. It is listed in
+     *   {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_purchase} and {@link
+     * \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_purchase_provider} under the key
+     *   in the format `id_purchase_item-k_id`, where `id_purchase_item` is {@link \WlSdk\RsPurchaseItemSid}
+     *   and `k_id` is the key of the appointment of the visit. Its price is the price of the appointment, minus
+     * the
+     *   deposit paid for it.
+     * * The add-ons are charged at booking and listed at their price.
+     * * Nothing is due at the visit.
+     *
+     * The visit must belong to the client of {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}, and its
+     * appointment must be of the
+     * service of the only item of `a_provider` of {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}. A
+     * service that is paid only
+     * at the visit can be paid this way in a backend mode only.
+     *
+     * @var string|null
+     */
+    public ?string $k_visit = null;
+
+    /**
      * The gift card code.
      *
      * @var string|null
@@ -81,6 +106,7 @@ class PaymentMultipleGetRequest
             'id_mode' => $this->id_mode,
             'is_walk_in' => $this->is_walk_in,
             'k_location' => $this->k_location,
+            'k_visit' => $this->k_visit,
             'text_coupon_code' => $this->text_coupon_code,
             'text_discount_code' => $this->text_discount_code,
             'uid' => $this->uid,
