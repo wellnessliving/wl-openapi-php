@@ -62,20 +62,28 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1504 (`Wl\Login\Franchise\Detail\DetailListReport`): Franchise client detail report generator.
  * - 1385 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReport`): "All Transactions" report.
  * - 1450 (`Wl\Login\Franchise\Status\StatusListReport`): Franchise client status report.
- * - 2625 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReport`): "Membership Details by Location" report of a
- * franchisor on the Next-Gen Dashboard.
+ * - 2625 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReport`): "Memberships by Location" report of a franchisor
+ * on the Next-Gen Dashboard.
  *
  *   Is developed as microservice. This class only provides access validation and URL generation.
- *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
- * is not changed and stays in the list of
- *   reports beside this one, and the access to each of them is set by the role separately.
+ *   The report replaces the new reports "Memberships Summary by Location" ({@link
+ * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}) and
+ *   "Membership Details by Location" and is their merge. Its CIDs stay the same, because the privileges of the roles,
+ *   the saved reports, the favorites and the widgets of the dashboard refer to them.
+ *   The old report "Membership Details by Location" is {@link
+ * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it is not changed and stays in
+ *   the list of reports beside this one, and the access to each of them is set by the role separately.
  * - 2622 (`Wl\Purchase\Franchise\Membership\FranchiseSummaryReport`): "Memberships Summary by Location" report of a
  * franchisor on the Next-Gen Dashboard.
  *
  *   Is developed as microservice. This class only provides access validation and URL generation.
+ *   The report is merged into "Memberships by Location" ({@link
+ * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}) and is hidden from the list of
+ *   reports, from the menu and from the privileges of a role (WL-98124). The class stays, so that the saved reports,
+ *   the favorites and the widgets of the dashboard that refer to its CID do not break.
  *   The old report with the same title is {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}: it
  * is not changed and stays in the list of
- *   reports beside this one, and the access to each of them is set by the role separately.
+ *   reports, and the access to each of them is set by the role separately.
  * - 1666 (`Wl\Purchase\Tip\Sum\PurchaseTipSumReport`): Report to show sum of the earned tips by staff members.
  * - 1684 (`Wl\Purchase\Tip\FilterLimiter\FilterLimiterReport`): Supporting report which used for purchase tip filter
  * limiter.
@@ -349,7 +357,7 @@ class ReportGeneratorReportAbstract
     /** Franchise client status report. */
     public const StatusListReport = 1450;
 
-    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    /** "Memberships by Location" report of a franchisor on the Next-Gen Dashboard. */
     public const FranchiseDetailReport = 2625;
 
     /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */

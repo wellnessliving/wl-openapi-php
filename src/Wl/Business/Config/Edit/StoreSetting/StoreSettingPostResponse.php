@@ -425,8 +425,8 @@ class StoreSettingPostResponse
     /**
      * Whether the prices of the business include tax, the setting "Tax on prices" (WL-91296).
      *
-     * In a POST request: the card the staff member picked, `true` for "Prices include tax", `false` for "Tax is
-     * added at
+     * In a POST request: the card the staff member picked, `true` for "Tax is included in prices", `false` for
+     * "Tax is added at
      * checkout". It is saved only where it differs from the mode of the business and the setting is available
      * ({@link \WlSdk\Wl\Business\Config\Edit\StoreSetting\StoreSettingGetResponse::$is_tax_include_available}), so
      * a save that leaves the card as shown keeps the business
@@ -625,7 +625,7 @@ class StoreSettingPostResponse
     /**
      * The current date and time in the timezone of the batch report, in the format of the locale of the business,
      * with
-     * the abbreviation of the timezone, for example `12/10/2026 1:30 PM EST`. Empty if the business has no such
+     * the abbreviation of the timezone, for example `Dec 10, 2026, 1:30 PM EST`. Empty if the business has no such
      * timezone.
      *
      * @var string|null

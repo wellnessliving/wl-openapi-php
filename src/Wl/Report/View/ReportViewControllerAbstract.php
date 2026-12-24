@@ -104,8 +104,8 @@ namespace WlSdk\Wl\Report\View;
  * - 1386 (`Wl\Login\Franchise\Coupon\LoginFranchiseCouponReportController`): "Gift cards by location report" view
  * controller. Table representation.
  * - 1449 (`Wl\Login\Franchise\Status\StatusListReportController`): Controller for "Enterprise Status" report.
- * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Membership Details by Location" report
- * of a franchisor on the Next-Gen Dashboard.
+ * - 2626 (`Wl\Purchase\Franchise\Membership\FranchiseDetailReportController`): "Memberships by Location" report of a
+ * franchisor on the Next-Gen Dashboard.
  *   Is developed as microservice. This class only provides access validation and URL generation.
  * - 2623 (`Wl\Purchase\Franchise\Membership\FranchiseSummaryReportController`): "Memberships Summary by Location"
  * report of a franchisor on the Next-Gen Dashboard.
@@ -390,7 +390,7 @@ class ReportViewControllerAbstract
     /** Controller for "Enterprise Status" report. */
     public const StatusListReportController = 1449;
 
-    /** "Membership Details by Location" report of a franchisor on the Next-Gen Dashboard. */
+    /** "Memberships by Location" report of a franchisor on the Next-Gen Dashboard. */
     public const FranchiseDetailReportController = 2626;
 
     /** "Memberships Summary by Location" report of a franchisor on the Next-Gen Dashboard. */
