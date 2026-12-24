@@ -31,6 +31,10 @@ class FinishMultiple
      * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$i_provider_error} gives the position of that
      * entry with
      * the error.
+     * With {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} a new series without an end that overlaps
+     * another recurring
+     * appointment of its client is not booked, and {@link
+     * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$a_recurring_clash} holds the warnings.
      *
      * @return FinishMultiplePostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

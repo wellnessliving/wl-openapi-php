@@ -181,6 +181,18 @@ class FinishMultiplePostRequest
     public ?bool $is_back_to_back = null;
 
     /**
+     * `true` to check a new series without an end against the other recurring appointments of its client before
+     * anything
+     * is booked. If they overlap, nothing is booked, and `a_recurring_clash` holds the warnings.
+     * `false` to book without the check.
+     *
+     * Works only in the staff modes: in another mode the request is refused with the error `clash-check-access`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_clash_check = null;
+
+    /**
      * This will be `true` when trying to make a test booking and rollback should be applied.
      * Otherwise, this will be `false`.
      *
@@ -240,6 +252,7 @@ class FinishMultiplePostRequest
             'a_quiz_response' => $this->a_quiz_response,
             'id_mode' => $this->id_mode,
             'is_back_to_back' => $this->is_back_to_back,
+            'is_clash_check' => $this->is_clash_check,
             'is_try' => $this->is_try,
             'k_skip' => $this->k_skip,
             's_id' => $this->s_id,

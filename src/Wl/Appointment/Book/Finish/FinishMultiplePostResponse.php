@@ -24,6 +24,20 @@ class FinishMultiplePostResponse
     public ?array $a_login_activity_visit = null;
 
     /**
+     * The clients of the booking who already have a recurring appointment at the time of a new series without an
+     * end. The
+     * staff member is asked whether to book anyway.
+     *
+     * Filled only if `is_clash_check` is `true`. If it is not empty, nothing is booked and no client is created.
+     * To book
+     * anyway, the same request is sent without `is_clash_check`.
+     * Every element has the keys:
+     *
+     * @var FinishMultiplePostResponseRecurringClash[]|null
+     */
+    public ?array $a_recurring_clash = null;
+
+    /**
      * The visit IDs.
      *
      * @var string[]|null
@@ -60,6 +74,7 @@ class FinishMultiplePostResponse
     {
         $this->a_appointment = isset($data['a_appointment']) ? array_map(static fn ($item) => new FinishMultiplePostResponseAppointment((array)$item), (array)$data['a_appointment']) : null;
         $this->a_login_activity_visit = isset($data['a_login_activity_visit']) ? (array)$data['a_login_activity_visit'] : null;
+        $this->a_recurring_clash = isset($data['a_recurring_clash']) ? array_map(static fn ($item) => new FinishMultiplePostResponseRecurringClash((array)$item), (array)$data['a_recurring_clash']) : null;
         $this->a_visit = isset($data['a_visit']) ? (array)$data['a_visit'] : null;
         $this->a_visit_provider = isset($data['a_visit_provider']) ? (array)$data['a_visit_provider'] : null;
         $this->i_provider_error = isset($data['i_provider_error']) ? (int)$data['i_provider_error'] : null;
