@@ -91,6 +91,21 @@ class Conflict78GetRequest
     public ?int $id_edit_range = null;
 
     /**
+     * The mode type. One of the {@link \WlSdk\Wl\Mode\ModeSid} constants.
+     *
+     * Send the same mode as the booking gets. A mode of the backend needs the access to the backend of the
+     * business
+     * and allows a new recurring series that ends after a number of sessions to have up to 255 of them.
+     *
+     * `0` if the mode is not given. In this and in any other mode such a series has up to 104 sessions, also for a
+     * staff member. The mode does not limit a series that ends on a date.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Mode\ModeSid
+     */
+    public ?int $id_mode = null;
+
+    /**
      * If `true`, the client is a walk-in. Otherwise, this will be `false`.
      *
      * @var bool|null
@@ -180,6 +195,7 @@ class Conflict78GetRequest
             'dt_date' => $this->dt_date,
             'i_duration' => $this->i_duration,
             'id_edit_range' => $this->id_edit_range,
+            'id_mode' => $this->id_mode,
             'is_walk_in' => $this->is_walk_in,
             'json_service_addon' => $this->json_service_addon,
             'k_appointment' => $this->k_appointment,
