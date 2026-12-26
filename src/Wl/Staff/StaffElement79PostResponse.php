@@ -24,6 +24,9 @@ class StaffElement79PostResponse
      * This property is populated from {@link \WlSdk\Wl\Staff\StaffElementPostResponse::$uid_staff} in `post()` and
      * returned in API result for compatibility.
      *
+     * Deprecated: returned only for a limited list of applications to keep backward compatibility, the others get
+     * `null`. Use {@link \WlSdk\Wl\Staff\StaffElementPostResponse::$uid_staff} instead.
+     *
      * Passing `k_staff` in request payload is not supported and causes an error.
      *
      * @var string|null

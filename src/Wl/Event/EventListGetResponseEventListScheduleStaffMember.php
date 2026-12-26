@@ -7,6 +7,9 @@ class EventListGetResponseEventListScheduleStaffMember
     /**
      * Staff member key.
      *
+     * Deprecated: returned only for a limited list of applications to keep backward compatibility. Use
+     * `uid` instead.
+     *
      * @var string|null
      */
     public ?string $k_staff_member = null;

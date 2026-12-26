@@ -63,6 +63,30 @@ class ListGetRequest
     public ?bool $is_credit_card_check = true;
 
     /**
+     * Whether to return all the items of the business at once, in the fast mode.
+     *
+     * `true` returns all the items of the business at once in {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpointGetResponse::$a_product}, from a list cached per
+     * business and language for 10 minutes and filtered for the requester: the items for some client types or
+     * groups, the private events and the events with an age limit that is not public are left out when the
+     * requester may not see them. {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} choose the requester as in
+     * the other modes and keep their validation. {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is ignored.
+     * The request is
+     * refused when it also has {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, a non-empty {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or
+     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, a non-empty {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, a
+     * non-empty {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or a non-empty {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}.
+     *
+     * `false` to use the full mode or the paged mode.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_fast = null;
+
+    /**
      * Whether to return the events as the store shows them to a visitor who is not signed in.
      *
      * `true` to not check the events against the signed-in user: the card on file, the booking rules, the flag of
@@ -108,6 +132,7 @@ class ListGetRequest
             'i_last' => $this->i_last,
             'i_limit' => $this->i_limit,
             'is_credit_card_check' => $this->is_credit_card_check,
+            'is_fast' => $this->is_fast,
             'is_visitor' => $this->is_visitor,
             'k_business' => $this->k_business,
             'k_location' => $this->k_location,

@@ -21,7 +21,7 @@ class Finish47
      * Loads data to prepare client side to complete booking.
      *
      * Returns notification settings (email, push, SMS) for the appointment creation confirmation
-     *  so the client side can display the appropriate notification options before finalizing the booking.
+     * so the client side can display the appropriate notification options before finalizing the booking.
      *
      * @return Finish47GetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

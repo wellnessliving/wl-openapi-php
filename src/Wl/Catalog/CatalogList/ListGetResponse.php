@@ -10,7 +10,10 @@ class ListGetResponse
     /**
      * The list of all sale items (de-duplicated). In the paged mode, only the items of the page or the found
      * items, see {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
-     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}. Each element has the following keys:
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}. In the fast mode
+     * ({@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}), every item that the requester may see comes once, in
+     * the order of the custom sort.
+     * Each element has the following keys:
      *
      * @var ListGetResponseProduct[]|null
      */
@@ -22,7 +25,8 @@ class ListGetResponse
      * Products have their own order within every shop category, and they can be related to several categories.
      * As a design decision, products are sorted in the backend using duplicates for every category.
      * Empty in the paged mode, see {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} and {@link
-     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}.
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, and in the fast mode, see
+     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}.
      *
      * @var ListGetResponseProductDuplicate|null
      */
@@ -33,7 +37,10 @@ class ListGetResponse
      * after the filters `a_sale_id`, `a_schema`, `a_settings`, `is_application_hide` and `k_location` of
      * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, with the category `0` when there are items without a
      * category. Returned only
-     * when {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is `0`, empty otherwise.
+     * when {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} is `0`, empty otherwise. Also returned in the fast
+     * mode
+     * ({@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}): the categories of the items of {@link
+     * \WlSdk\Wl\Catalog\CatalogList\ListEndpointGetResponse::$a_product}.
      *
      * Each element has the following keys:
      *
@@ -47,7 +54,7 @@ class ListGetResponse
      * `true` if no item is left after the filters `a_sale_id`, `a_schema`, `a_settings` and `is_application_hide`
      * of {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint}, `false` otherwise. The category, the search and
      * `k_location` of the filter
-     * do not change it. Always `false` when the paged mode is not used.
+     * do not change it. Always `false` when the paged mode is not used: in the full mode and in the fast mode.
      *
      * @var bool|null
      */
@@ -57,7 +64,8 @@ class ListGetResponse
      * Whether there are more items after the page of the paged mode.
      *
      * `true` if more items follow the page, `false` if the page is the last one, if the items were looked up by
-     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or if the paged mode is not used.
+     * {@link \WlSdk\Wl\Catalog\CatalogList\ListEndpoint} or if the paged mode is not used (the full mode and the
+     * fast mode).
      *
      * @var bool|null
      */

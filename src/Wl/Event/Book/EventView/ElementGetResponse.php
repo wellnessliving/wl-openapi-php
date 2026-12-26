@@ -33,7 +33,7 @@ class ElementGetResponse
      * \WlSdk\Wl\Business\Config\BusinessConfigGetResponse::$a_business_policy}.
      *
      * If the event has custom overrides, those policies are used; otherwise, the default
-     *  business policies are returned.
+     * business policies are returned.
      *
      * @var ElementGetResponseBusinessPolicy|null
      */
@@ -96,7 +96,10 @@ class ElementGetResponse
     public ?array $a_shop_category = null;
 
     /**
-     * Photos of staff members. Keys are the keys of staff members. The values are the following:
+     * Photos of staff members. Keys are the user keys of staff members, as `uid_staff` of a staff member in
+     * `a_schedule`; only applications from allow-list get the legacy staff keys as the keys instead
+     * (**DEPRECATED**).
+     * The values are the following:
      *
      * @var ElementGetResponseStaffLogo|null
      */
@@ -243,7 +246,7 @@ class ElementGetResponse
 
     /**
      * Default required value for {@link \WlSdk\Wl\Classes\RequirePaySid} payment mode,
-     *  one of {@link \WlSdk\Wl\Classes\RequirePaySid} or {@link \WlSdk\Wl\Classes\RequirePaySid}.
+     * one of {@link \WlSdk\Wl\Classes\RequirePaySid} or {@link \WlSdk\Wl\Classes\RequirePaySid}.
      *
      * `null` means default value not selected.
      *
@@ -272,7 +275,7 @@ class ElementGetResponse
 
     /**
      * `true` if the event availability was checked; `false` if the event has too many sessions, and calculating
-     *  the availability of each one takes a lot of time.
+     * the availability of each one takes a lot of time.
      *
      * @var bool|null
      */

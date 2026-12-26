@@ -13,6 +13,8 @@ class ElementGetResponseClassListSchedule
 
     /**
      * A list of staff member keys that provide sessions for this schedule.
+     * Deprecated: returned only for a limited list of applications to keep backward compatibility.
+     * Use `a_uid_staff_key` instead.
      *
      * @var string[]|null
      */

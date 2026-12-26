@@ -5,11 +5,33 @@ namespace WlSdk\Wl\Catalog\CatalogList;
 class ListPostResponseProduct
 {
     /**
+     * Dates of an event. Returned for items with `id_sale` equal to {@link \WlSdk\RsSaleSid} only.
+     *
+     * @var ListPostResponseProductData|null
+     */
+    public ?ListPostResponseProductData $a_data = null;
+
+    /**
+     * Image of the item. The keys that every type of the items has are below; a type may have more.
+     *
+     * @var ListPostResponseProductImage|null
+     */
+    public ?ListPostResponseProductImage $a_image = null;
+
+    /**
      * The list of location keys where the sale item is available.
      *
      * @var string[]|null
      */
     public ?array $a_location = null;
+
+    /**
+     * Keys of the options of a product. Returned for items with `id_sale` equal to {@link \WlSdk\RsSaleSid}
+     * only.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_option_keys = null;
 
     /**
      * Shop category keys the item belongs to.
@@ -51,11 +73,46 @@ class ListPostResponseProduct
     public ?string $f_price = null;
 
     /**
+     * The lowest price of a product whose options have different prices, instead of `f_price`. In the fast mode,
+     * also the lowest ticket price of a ticketed event whose ticket prices differ.
+     *
+     * @var string|null
+     */
+    public ?string $f_price_from = null;
+
+    /**
+     * The highest price of a product whose options have different prices, instead of `f_price`. In the fast
+     * mode, also the highest ticket price of a ticketed event whose ticket prices differ.
+     *
+     * @var string|null
+     */
+    public ?string $f_price_to = null;
+
+    /**
      * `true` if the item should be hidden from the application, `false` otherwise.
      *
      * @var bool|null
      */
     public ?bool $hide_application = null;
+
+    /**
+     * Kind of a purchase option. One of {@link \WlSdk\RsProgramSid} constants. Returned only in the fast mode, for
+     * the purchase options.
+     *
+     * @var int|null
+     * @see \WlSdk\RsProgramSid
+     */
+    public ?int $id_program = null;
+
+    /**
+     * Type of the kind of a purchase option: a membership, a pass and so on. One of {@link
+     * \WlSdk\RsProgramTypeSid}
+     * constants. Returned only in the fast mode, for the purchase options.
+     *
+     * @var int|null
+     * @see \WlSdk\RsProgramTypeSid
+     */
+    public ?int $id_program_type = null;
 
     /**
      * The sale category ID. One of the {@link \WlSdk\RsSaleSid} constants.
@@ -133,13 +190,20 @@ class ListPostResponseProduct
 
     public function __construct(array $data)
     {
+        $this->a_data = isset($data['a_data']) ? new ListPostResponseProductData((array)$data['a_data']) : null;
+        $this->a_image = isset($data['a_image']) ? new ListPostResponseProductImage((array)$data['a_image']) : null;
         $this->a_location = isset($data['a_location']) ? (array)$data['a_location'] : null;
+        $this->a_option_keys = isset($data['a_option_keys']) ? (array)$data['a_option_keys'] : null;
         $this->a_shop_category = isset($data['a_shop_category']) ? (array)$data['a_shop_category'] : null;
         $this->a_ticket_inventory = isset($data['a_ticket_inventory']) ? new ListPostResponseProductTicketInventory((array)$data['a_ticket_inventory']) : null;
         $this->a_tickets = isset($data['a_tickets']) ? new ListPostResponseProductTickets((array)$data['a_tickets']) : null;
         $this->dtu_create = isset($data['dtu_create']) ? (string)$data['dtu_create'] : null;
         $this->f_price = isset($data['f_price']) ? (string)$data['f_price'] : null;
+        $this->f_price_from = isset($data['f_price_from']) ? (string)$data['f_price_from'] : null;
+        $this->f_price_to = isset($data['f_price_to']) ? (string)$data['f_price_to'] : null;
         $this->hide_application = isset($data['hide_application']) ? (bool)$data['hide_application'] : null;
+        $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
+        $this->id_program_type = isset($data['id_program_type']) ? (int)$data['id_program_type'] : null;
         $this->id_sale = isset($data['id_sale']) ? (int)$data['id_sale'] : null;
         $this->is_direct = isset($data['is_direct']) ? (bool)$data['is_direct'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;

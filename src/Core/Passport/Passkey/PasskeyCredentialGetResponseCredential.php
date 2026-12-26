@@ -5,6 +5,15 @@ namespace WlSdk\Core\Passport\Passkey;
 class PasskeyCredentialGetResponseCredential
 {
     /**
+     * Origins of the other addresses of the site where this credential works too, for example
+     * `https://www.example.com`.
+     *  Empty if the site has one address.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_origin = null;
+
+    /**
      * Date and time when this credential was registered.
      *
      * @var string|null
@@ -67,6 +76,13 @@ class PasskeyCredentialGetResponseCredential
     public ?string $s_user_handle = null;
 
     /**
+     * Relying Party ID of this credential: the address of the site that it belongs to.
+     *
+     * @var string|null
+     */
+    public ?string $s_rp_id = null;
+
+    /**
      * Name of this credential, assigned at registration and changed by `put()`.
      *
      * @var string|null
@@ -100,6 +116,7 @@ class PasskeyCredentialGetResponseCredential
 
     public function __construct(array $data)
     {
+        $this->a_origin = isset($data['a_origin']) ? (array)$data['a_origin'] : null;
         $this->dtu_create = isset($data['dtu_create']) ? (string)$data['dtu_create'] : null;
         $this->dtu_last_use = isset($data['dtu_last_use']) ? (string)$data['dtu_last_use'] : null;
         $this->id_device_type = isset($data['id_device_type']) ? (int)$data['id_device_type'] : null;
@@ -108,6 +125,7 @@ class PasskeyCredentialGetResponseCredential
         $this->k_passkey_credential = isset($data['k_passkey_credential']) ? (string)$data['k_passkey_credential'] : null;
         $this->s_credential_id = isset($data['s_credential_id']) ? (string)$data['s_credential_id'] : null;
         $this->s_user_handle = isset($data['s_user_handle']) ? (string)$data['s_user_handle'] : null;
+        $this->s_rp_id = isset($data['s_rp_id']) ? (string)$data['s_rp_id'] : null;
         $this->text_device = isset($data['text_device']) ? (string)$data['text_device'] : null;
         $this->text_provider = isset($data['text_provider']) ? (string)$data['text_provider'] : null;
         $this->url_icon_dark = isset($data['url_icon_dark']) ? (string)$data['url_icon_dark'] : null;
