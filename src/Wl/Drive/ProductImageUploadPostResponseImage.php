@@ -26,6 +26,22 @@ class ProductImageUploadPostResponseImage
     public ?int $i_height_min = null;
 
     /**
+     * The actual height of the thumbnail of the uploaded image.
+     * `null` if no image is uploaded.
+     *
+     * @var int|null
+     */
+    public ?int $i_image_height = null;
+
+    /**
+     * The actual width of the thumbnail of the uploaded image.
+     * `null` if no image is uploaded.
+     *
+     * @var int|null
+     */
+    public ?int $i_image_width = null;
+
+    /**
      * The height of the thumbnail image.
      *
      * @var int|null
@@ -107,6 +123,8 @@ class ProductImageUploadPostResponseImage
         $this->a_text_empty = isset($data['a_text_empty']) ? new ProductImageUploadPostResponseImageTextEmpty((array)$data['a_text_empty']) : null;
         $this->i_height_max = isset($data['i_height_max']) ? (int)$data['i_height_max'] : null;
         $this->i_height_min = isset($data['i_height_min']) ? (int)$data['i_height_min'] : null;
+        $this->i_image_height = isset($data['i_image_height']) ? (int)$data['i_image_height'] : null;
+        $this->i_image_width = isset($data['i_image_width']) ? (int)$data['i_image_width'] : null;
         $this->i_thumbnail_height = isset($data['i_thumbnail_height']) ? (int)$data['i_thumbnail_height'] : null;
         $this->i_thumbnail_width = isset($data['i_thumbnail_width']) ? (int)$data['i_thumbnail_width'] : null;
         $this->i_width_max = isset($data['i_width_max']) ? (int)$data['i_width_max'] : null;

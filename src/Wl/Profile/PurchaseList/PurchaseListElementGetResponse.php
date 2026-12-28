@@ -420,12 +420,12 @@ class PurchaseListElementGetResponse
      * it.
      *
      * `null` if the item is not a purchase option (a pass, a membership, a package or a purchase option inside a
-     * package), if {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} is not given or is not the business
-     * of the purchase, or
-     * if the current user is not a staff member of that business with the privilege {@link
-     * \WlSdk\Wl\Privilege\PrivilegeSid}
-     * and access to the profile of the client there. In these cases {@link
-     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$dtu_edit},
+     * package), if the purchase option has no client, if {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} is not given or is
+     * not the business of the purchase, or if the current user is not a staff member of that business with the
+     * privilege
+     * {@link \WlSdk\Wl\Privilege\PrivilegeSid} and access to the profile of the client there. In these cases
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$dtu_edit},
      * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion}, {@link
      * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion_base} and
      * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$uid_edit} are `null` too.
