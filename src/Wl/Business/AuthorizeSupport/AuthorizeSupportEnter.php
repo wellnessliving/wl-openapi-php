@@ -21,7 +21,7 @@ class AuthorizeSupportEnter
      * Logs current user into business backend.
      *
      * Refreshes the access cache for the current user and, once the location's business is
-     *  resolved, signs the user into that business backend as an authorized support session.
+     * resolved, signs the user into that business backend as an authorized support session.
      *
      * @return AuthorizeSupportEnterGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

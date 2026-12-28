@@ -34,7 +34,7 @@ class NotificationSend
      *     is a lost customer, or no delivery channel works);</li>
      *   <li>`recipient-empty`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty and the business or
      * location has no active
-     *     clients;</li>
+     *     clients, or no active staff members for a notification that is meant for staff members;</li>
      *   <li>`recipient-invalid`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not an active
      * client of the business;
      *   </li>

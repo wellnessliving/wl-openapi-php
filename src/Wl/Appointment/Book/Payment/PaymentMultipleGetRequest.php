@@ -56,6 +56,8 @@ class PaymentMultipleGetRequest
      *   and `k_id` is the key of the appointment of the visit. Its price is the price of the appointment, minus
      * the
      *   deposit paid for it.
+     * * The deposit ({@link \WlSdk\RsPurchaseItemSid}) is the deposit of the appointment of the visit. It
+     *   is listed in the same way, `k_id` is the key of the appointment.
      * * The add-ons are charged at booking and listed at their price.
      * * Nothing is due at the visit.
      *
@@ -63,7 +65,16 @@ class PaymentMultipleGetRequest
      * appointment must be of the
      * service of the only item of `a_provider` of {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple}. A
      * service that is paid only
-     * at the visit can be paid this way in a backend mode only.
+     * at the visit can be paid this way in a backend mode only. An item {@link \WlSdk\RsPurchaseItemSid} must be
+     * the appointment of the visit.
+     *
+     * The current user must have the access to the client that the store requires: be this client or a relative,
+     * have
+     * the access to the profile, or have the privilege to sell in the store.
+     *
+     * {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$k_location} may be any location of
+     * the business, not only the one of the visit: the
+     * store takes the payment for an appointment in any of them, by the taxes of the location of the payment.
      *
      * @var string|null
      */
