@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Login\Promotion\GuestPass;
 use WlSdk\WlSdkClient;
 
 /**
- * Retrieves guest pass information for a client's membership.
+ * Retrieves guest pass information for a client's membership or session pass.
  */
 class GuestPass
 {
@@ -18,7 +18,7 @@ class GuestPass
     }
 
     /**
-     * Retrieves guest pass information for a client's membership.
+     * Retrieves guest pass information for a client's membership or session pass.
      *
      * Returns the guest pass configuration and remaining usage count for the specified login promotion.
      *
@@ -32,10 +32,10 @@ class GuestPass
     }
 
     /**
-     * Updates the guest pass remaining usages for a client's membership.
+     * Updates the guest pass remaining usages for a client's membership or session pass.
      *
      * Adjusts the remaining guest pass count to the specified value and logs the change. Requires
-     *  staff-level edit access for the login promotion.
+     * staff-level edit access for the login promotion.
      *
      * @return GuestPassPutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

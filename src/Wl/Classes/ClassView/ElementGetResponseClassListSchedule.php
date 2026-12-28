@@ -21,7 +21,10 @@ class ElementGetResponseClassListSchedule
     public ?array $a_staff_key = null;
 
     /**
-     * A list of staff member keys UID that provide sessions for this schedule.
+     * User keys of the staff members that provide sessions for this schedule.
+     *
+     * The keys of the array are the same user keys. A limited list of applications gets the staff keys there
+     * to keep backward compatibility. Read the values, not the keys.
      *
      * @var string[]|null
      */

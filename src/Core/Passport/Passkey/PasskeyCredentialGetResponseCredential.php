@@ -76,7 +76,8 @@ class PasskeyCredentialGetResponseCredential
     public ?string $s_user_handle = null;
 
     /**
-     * Relying Party ID of this credential: the address of the site that it belongs to.
+     * Relying Party ID of this credential: the address of the site that it belongs to, for example
+     * `www.example.com`.
      *
      * @var string|null
      */

@@ -25,6 +25,9 @@ class VideoElement
      * progress for the current user. In frontend mode, access is restricted to videos the current
      * user is allowed to watch based on their membership and login type.
      *
+     * The query of the video is old and holds a subquery that finds the last watch of the user, so the rule of the
+     * subqueries is off in this method alone.
+     *
      * @return VideoElementGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

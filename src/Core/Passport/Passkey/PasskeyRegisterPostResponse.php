@@ -7,8 +7,17 @@ namespace WlSdk\Core\Passport\Passkey;
  */
 class PasskeyRegisterPostResponse
 {
+    /**
+     * Key of the new passkey.
+     *
+     * Filled in when finishing the ceremony.
+     *
+     * @var string|null
+     */
+    public ?string $k_passkey_credential = null;
+
     public function __construct(array $data)
     {
-        // Empty response.
+        $this->k_passkey_credential = isset($data['k_passkey_credential']) ? (string)$data['k_passkey_credential'] : null;
     }
 }
