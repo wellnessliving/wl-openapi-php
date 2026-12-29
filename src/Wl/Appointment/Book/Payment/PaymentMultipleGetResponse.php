@@ -49,7 +49,8 @@ class PaymentMultipleGetResponse
      * * Values are `true` if the price of the service is hidden or varies, so
      * {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultipleGetResponse::$a_due_visit} has only the add-ons,
      * and the client pays the service at the visit
-     * as well. Otherwise, `false`.
+     * as well. Otherwise, `false`. When {@link \WlSdk\Wl\Appointment\Book\Payment\PaymentMultiple} is passed, the
+     * values are `false`.
      *
      * @var bool[]|null
      */

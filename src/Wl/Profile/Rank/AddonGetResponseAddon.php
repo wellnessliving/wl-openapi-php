@@ -47,13 +47,6 @@ class AddonGetResponseAddon
     public ?string $uid = null;
 
     /**
-     * Compressed and serialised list of addons, that client has.
-     *
-     * @var string|null
-     */
-    public ?string $z_addon = null;
-
-    /**
      * Colors for character and skill sections.
      *
      * @var string[]|null
@@ -96,7 +89,6 @@ class AddonGetResponseAddon
         $this->s_rank = isset($data['s_rank']) ? (string)$data['s_rank'] : null;
         $this->s_rank_category = isset($data['s_rank_category']) ? (string)$data['s_rank_category'] : null;
         $this->uid = isset($data['uid']) ? (string)$data['uid'] : null;
-        $this->z_addon = isset($data['z_addon']) ? (string)$data['z_addon'] : null;
         $this->a_addon = isset($data['a_addon']) ? (array)$data['a_addon'] : null;
         $this->s_date = isset($data['s_date']) ? (string)$data['s_date'] : null;
         $this->i_days_left = isset($data['i_days_left']) ? (int)$data['i_days_left'] : null;
