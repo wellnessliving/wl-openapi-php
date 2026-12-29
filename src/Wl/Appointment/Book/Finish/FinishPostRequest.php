@@ -104,6 +104,12 @@ class FinishPostRequest
     /**
      * Information for sending an appointment notification.
      *
+     * The staff application sends every key of this list; a request of a client sends the channels of the
+     * notification - `is_mail`, `is_push` and `is_sms` - and every other key is refused with the error
+     * `notification-backend-only`, because the text of a notification, the file of the calendar and the tracking
+     * of
+     * a campaign are set in the staff application only.
+     *
      * @var array|null
      */
     public ?array $a_notification = null;

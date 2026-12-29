@@ -28,9 +28,9 @@ class FinishMultiplePostResponse
      * end. The
      * staff member is asked whether to book anyway.
      *
-     * Filled only if `is_clash_check` is `true`. If it is not empty, nothing is booked and no client is created.
-     * To book
-     * anyway, the same request is sent without `is_clash_check`.
+     * Filled only if {@link \WlSdk\Wl\Appointment\Book\Finish\FinishMultiple} is `true`. If it is not empty,
+     * nothing is booked and no client is created. To book
+     * anyway, the same request is sent without this flag.
      * Every element has the keys:
      *
      * @var FinishMultiplePostResponseRecurringClash[]|null

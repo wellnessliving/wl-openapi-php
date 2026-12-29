@@ -57,7 +57,7 @@ class PaymentMultipleGetRequest
      *   . Its price is the price of the appointment, minus
      *   the deposit paid for it.
      * * The deposit ({@link \WlSdk\RsPurchaseItemSid}) is the deposit of the appointment of the visit. It
-     *   is listed in the same way, `k_id` is the key of the appointment.
+     * is listed in the same way, `k_id` is the key of the appointment.
      * * The add-ons are charged at booking and listed at their price.
      * * Nothing is due at the visit.
      *

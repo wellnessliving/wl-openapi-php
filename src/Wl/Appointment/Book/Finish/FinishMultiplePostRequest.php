@@ -97,6 +97,12 @@ class FinishMultiplePostRequest
     /**
      * Information for sending an appointment notification.
      *
+     * The staff application sends every key of this list; a request of a client sends the channels of the
+     * notification - `is_mail`, `is_push` and `is_sms` - and every other key is refused with the error
+     * `notification-backend-only`, because the text of a notification, the file of the calendar and the tracking
+     * of
+     * a campaign are set in the staff application only.
+     *
      * @var array|null
      */
     public ?array $a_notification = null;
@@ -183,7 +189,8 @@ class FinishMultiplePostRequest
     /**
      * `true` to check a new series without an end against the other recurring appointments of its client before
      * anything
-     * is booked. If they overlap, nothing is booked, and `a_recurring_clash` holds the warnings.
+     * is booked. If they overlap, nothing is booked, and {@link
+     * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$a_recurring_clash} holds the warnings.
      * `false` to book without the check.
      *
      * Works only in the staff modes: in another mode the request is refused with the error `clash-check-access`.
