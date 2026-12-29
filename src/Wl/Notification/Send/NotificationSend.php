@@ -5,7 +5,8 @@ namespace WlSdk\Wl\Notification\Send;
 use WlSdk\WlSdkClient;
 
 /**
- * Schedules or immediately sends a notification to clients of the specified business or location.
+ * Schedules or immediately sends a notification to clients of the specified business or location, or to its staff
+ * members when the notification is meant for them and {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty.
  */
 class NotificationSend
 {
@@ -18,7 +19,8 @@ class NotificationSend
     }
 
     /**
-     * Schedules or immediately sends a notification to clients of the specified business or location.
+     * Schedules or immediately sends a notification to clients of the specified business or location, or to its staff
+members when the notification is meant for them and {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty.
      *
      * Validates the business, optional location, and notification ID, then either dispatches the notification
      * immediately or schedules it at the UTC date and time provided in `$dtu_send` (must be within 7 days).
@@ -34,7 +36,7 @@ class NotificationSend
      *     is a lost customer, or no delivery channel works);</li>
      *   <li>`recipient-empty`: {@link \WlSdk\Wl\Notification\Send\NotificationSend} is empty and the business or
      * location has no active
-     *     clients;</li>
+     *     clients, or no active staff members for a notification that is meant for staff members;</li>
      *   <li>`recipient-invalid`: a UID of {@link \WlSdk\Wl\Notification\Send\NotificationSend} is not an active
      * client of the business;
      *   </li>

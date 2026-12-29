@@ -44,7 +44,9 @@ class NotificationSendPostRequest
 
     /**
      * Key of the location.
-     * If it's not empty, only clients from this location will get notification.
+     * If it's not empty, only clients from this location will get notification. A notification that is meant for
+     * staff
+     * members is sent only to staff members who have access to this location.
      * `null` to not limit recipients with a certain location.
      *
      * @var string|null
@@ -53,7 +55,9 @@ class NotificationSendPostRequest
 
     /**
      * List of UIDs joined with comma, if notification should be sent to certain recipients.
-     * Empty string means to send to all clients of the business or location with proper subscription level.
+     * Empty string means to send to all clients of the business or location with proper subscription level. For a
+     * notification that is meant for staff members it means to send to all active staff members of the business or
+     * location.
      *
      * Every UID must be an active client of the business, otherwise API returns an error.
      * No more than 1000 UIDs are allowed (`RECIPIENT_MAX`).

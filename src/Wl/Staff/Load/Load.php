@@ -21,8 +21,10 @@ class Load
      * Checks if staff member is clocked in.
      *
      * Resolves the staff identifier, checks access, and returns the current open clock-in record
-     *  for the staff member, if any, together with its resolved location and localized start time
-     *  and start message. Also returns the hourly pay rates available to the staff member.
+     * for the staff member, if any, together with its resolved location and localized start time
+     * and start message. A record of another business is returned only to the staff member and to a
+     * user who may clock staff members in there. Also returns the hourly pay rates available to the
+     * staff member.
      *
      * @deprecated Use {@link \Wl\Staff\Load\Load74Api} instead. This class will be removed in future versions.
      *
@@ -39,9 +41,9 @@ class Load
      * Clocks staff member in (if he is clocked out) or out (if he is clocked in).
      *
      * When clocking out, closes the open work session, computes the pay rate to apply, records
-     *  the completed period in the staff load history and logs the change. When clocking in,
-     *  opens a new work session at the given location with the selected pay rate. Sets `is_start`
-     *  to reflect whether the staff member is now clocked in or out.
+     * the completed period in the staff load history and logs the change. When clocking in,
+     * opens a new work session at the given location with the selected pay rate. Sets `is_start`
+     * to reflect whether the staff member is now clocked in or out.
      *
      * @deprecated Use {@link \Wl\Staff\Load\Load74Api} instead. This class will be removed in future versions.
      *
