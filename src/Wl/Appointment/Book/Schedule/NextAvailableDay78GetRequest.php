@@ -222,7 +222,7 @@ class NextAvailableDay78GetRequest
     /**
      * Key of timezone.
      *
-     * `null` if not set then use default timezone client.
+     * `null` if not set then use default timezone client. An empty string and `0` mean the same.
      *
      * @var string|null
      */

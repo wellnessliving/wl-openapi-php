@@ -22,8 +22,9 @@ class ListEndpoint
      *
      * Used to populate the gift card picker in the store and booking flows. Returns all gift card types
      * offered by the business. In franchise mode, gift cards from all franchise locations are included.
-     * With `is_setup`, also returns the setup of each gift card and the gift card images of the business, as the
-     * Gift Cards page of the backend shows them.
+     * With `is_setup`, also returns the setup of each gift card with its images, as the page of the gift card in
+     * the
+     * backend shows it.
      *
      * @return ListEndpointGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

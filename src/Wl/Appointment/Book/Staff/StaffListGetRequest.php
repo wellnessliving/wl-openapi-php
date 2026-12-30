@@ -93,7 +93,7 @@ class StaffListGetRequest
     /**
      * User's timezone.
      *
-     * `null` until initialized or to use location timezone.
+     * `null` until initialized or to use location timezone. An empty string and `0` mean the same.
      *
      * @var string|null
      */

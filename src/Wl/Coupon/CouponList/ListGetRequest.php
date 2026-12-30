@@ -27,10 +27,9 @@ class ListGetRequest
     public ?bool $is_inactive_include = null;
 
     /**
-     * `true` to add the setup of each gift card to {@link
-     * \WlSdk\Wl\Coupon\CouponList\ListEndpointGetResponse::$a_coupon} and to return the gift card images of
-     * the business in {@link \WlSdk\Wl\Coupon\CouponList\ListEndpointGetResponse::$a_image}. `false` to return the
-     * list without them.
+     * `true` to add the setup of each gift card, with its images, to {@link
+     * \WlSdk\Wl\Coupon\CouponList\ListEndpointGetResponse::$a_coupon}. `false` to return the
+     * list without it.
      *
      * For staff members only: `true` is refused together with {@link \WlSdk\Wl\Coupon\CouponList\ListEndpoint} and
      * with

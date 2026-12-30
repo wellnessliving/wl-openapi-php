@@ -63,10 +63,11 @@ class CouponEditorGetResponse
     public $a_franchise_region = null;
 
     /**
-     * The images of the gallery of the Gift Cards of the business, in the order of their places.
+     * The images of the Gift Card that a client chooses from, in their order. The first one is the default image.
      *
-     * The gallery belongs to the business and is shared by all its Gift Cards.  Each image has the following
-     * structure:
+     * An empty list for a new Gift Card. A Gift Card whose images were never changed shows the old gallery of the
+     * business,
+     * which all its Gift Cards shared.  Each image has the following structure:
      *
      * @var CouponEditorGetResponseImage[]|null
      */

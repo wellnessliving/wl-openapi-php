@@ -14,7 +14,7 @@ class Finish47PostRequest
 
     /**
      * Data to create new user.
-     * Specify this if `uid` is empty.
+     * Specify this if {@link \WlSdk\Wl\Appointment\Book\Finish\Finish} is empty.
      * Must contain the following keys:
      *
      * @var array|null
@@ -65,7 +65,7 @@ class Finish47PostRequest
     /**
      * Key of timezone.
      *
-     * `null` if not set then use default timezone client.
+     * `null` if not set then use default timezone client. An empty string and `0` mean the same.
      *
      * @var string|null
      */

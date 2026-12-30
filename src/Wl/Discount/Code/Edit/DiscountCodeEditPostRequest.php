@@ -101,6 +101,21 @@ class DiscountCodeEditPostRequest
     public ?string $f_value = null;
 
     /**
+     * Count of payments that the discount applies to, for the choice "Discount a set number of payments".
+     *
+     * Set only together with {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_auto_renew} on
+     * and
+     * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_first_payment} off, from
+     * DiscountCodePaymentRule::COUNT_MIN to DiscountCodePaymentRule::COUNT_MAX; other values are
+     * refused. `null` on an edit keeps the stored count when neither of the two flags is sent, and clears it
+     * otherwise (the flags of any other choice come with no count). `null` on a create means that the code has
+     * none.
+     *
+     * @var int|null
+     */
+    public ?int $i_discount_payment = null;
+
+    /**
      * Count of calendar periods from `id_duration` before expiration.
      *
      * Required when {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$id_duration_type} is {@link
@@ -306,6 +321,7 @@ class DiscountCodeEditPostRequest
             'dl_take_place_from' => $this->dl_take_place_from,
             'dl_take_place_to' => $this->dl_take_place_to,
             'f_value' => $this->f_value,
+            'i_discount_payment' => $this->i_discount_payment,
             'i_duration' => $this->i_duration,
             'i_limit' => $this->i_limit,
             'id_duration' => $this->id_duration,

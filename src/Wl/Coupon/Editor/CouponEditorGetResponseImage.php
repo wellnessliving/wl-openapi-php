@@ -5,15 +5,16 @@ namespace WlSdk\Wl\Coupon\Editor;
 class CouponEditorGetResponseImage
 {
     /**
-     * The place of the image in the gallery, from `0`. The places may have gaps.
+     * The index of the image in its ID for the image upload control, `<k_coupon>-<index>`. It is not the place of
+     * the
+     * image in the order.
      *
      * @var int|null
      */
     public ?int $i_index = null;
 
     /**
-     * The link of the image on the drive, which the image upload control of the page takes, for example
-     * `rs.coupon.image.list::123-0`.
+     * The link of the image on the drive, for example `wl.coupon.image::123-0`.
      *
      * @var string|null
      */

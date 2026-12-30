@@ -57,10 +57,10 @@ class GuestPassGetResponseGuestPass
     public ?bool $has_service = null;
 
     /**
-     * `true` if the row belongs to a session pass whose guest passes were turned off: its link to the guest pass
-     * is gone,
-     * the client keeps the rest, and it is not renewed. Such a row has no period and no reset date, and `i_limit`
-     * is its own remaining count.
+     * `true` if the client keeps the guest passes that are left of a session pass whose guest passes were turned
+     * off. They
+     * are not renewed. Such a guest pass has no period and no reset date, and `i_limit` is the number that is
+     * left.
      *
      * @var bool|null
      */

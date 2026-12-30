@@ -23,6 +23,16 @@ class ListGetResponseCoupon
     public ?ListGetResponseCouponComponent $a_component = null;
 
     /**
+     * The images from which a client chooses one when buying the gift card, in their order: the first one is
+     * chosen by
+     * default. They are the original images. An empty list when the gift card has no images. Every element has the
+     * following keys:
+     *
+     * @var ListGetResponseCouponImage|null
+     */
+    public ?ListGetResponseCouponImage $a_image = null;
+
+    /**
      * The keys of the client types that may buy the gift card when `id_restriction` is
      * {@link \WlSdk\Wl\Coupon\PurchaseRestrictionSid}.
      *
@@ -174,6 +184,7 @@ class ListGetResponseCoupon
     {
         $this->a_amount = isset($data['a_amount']) ? new ListGetResponseCouponAmount((array)$data['a_amount']) : null;
         $this->a_component = isset($data['a_component']) ? new ListGetResponseCouponComponent((array)$data['a_component']) : null;
+        $this->a_image = isset($data['a_image']) ? new ListGetResponseCouponImage((array)$data['a_image']) : null;
         $this->a_login_type = isset($data['a_login_type']) ? (array)$data['a_login_type'] : null;
         $this->a_member_group = isset($data['a_member_group']) ? (array)$data['a_member_group'] : null;
         $this->a_shop_category = isset($data['a_shop_category']) ? (array)$data['a_shop_category'] : null;

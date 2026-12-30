@@ -98,6 +98,21 @@ class DiscountCodeEditGetResponse
     public ?string $f_value = null;
 
     /**
+     * Count of payments that the discount applies to, for the choice "Discount a set number of payments".
+     *
+     * Set only together with {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_auto_renew} on
+     * and
+     * {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$is_first_payment} off, from
+     * DiscountCodePaymentRule::COUNT_MIN to DiscountCodePaymentRule::COUNT_MAX; other values are
+     * refused. `null` on an edit keeps the stored count when neither of the two flags is sent, and clears it
+     * otherwise (the flags of any other choice come with no count). `null` on a create means that the code has
+     * none.
+     *
+     * @var int|null
+     */
+    public ?int $i_discount_payment = null;
+
+    /**
      * Count of calendar periods from `id_duration` before expiration.
      *
      * Required when {@link \WlSdk\Wl\Discount\Code\Edit\DiscountCodeEditGetResponse::$id_duration_type} is {@link
@@ -300,6 +315,7 @@ class DiscountCodeEditGetResponse
         $this->dl_take_place_from = isset($data['dl_take_place_from']) ? (string)$data['dl_take_place_from'] : null;
         $this->dl_take_place_to = isset($data['dl_take_place_to']) ? (string)$data['dl_take_place_to'] : null;
         $this->f_value = isset($data['f_value']) ? (string)$data['f_value'] : null;
+        $this->i_discount_payment = isset($data['i_discount_payment']) ? (int)$data['i_discount_payment'] : null;
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;
         $this->id_duration = isset($data['id_duration']) ? (int)$data['id_duration'] : null;

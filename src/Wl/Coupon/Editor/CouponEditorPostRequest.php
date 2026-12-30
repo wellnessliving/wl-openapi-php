@@ -77,15 +77,14 @@ class CouponEditorPostRequest
     public $a_franchise_region = null;
 
     /**
-     * The commands of the image upload controls of the images of the gallery, applied after the Gift Card is
-     * saved.
+     * The commands of the image upload controls of the images, applied after the Gift Card is saved.
      *
-     * Keys are the places of the images in the gallery (`i_index` of {@link
-     * \WlSdk\Wl\Coupon\Editor\CouponEditorGetResponse::$a_image}, or a new place
-     * after them), values are the commands of the image upload control (`delete`, `upload 0 0 200 122 0`). A key
-     * is
-     * smaller than the last taken place of the gallery plus one plus the size of a gallery, so the list is
-     * bounded. A
+     * Keys are the indexes of the images (`i_index` of {@link
+     * \WlSdk\Wl\Coupon\Editor\CouponEditorGetResponse::$a_image}, or a new index), values are the
+     * commands of the image upload control (`delete`, `upload 0 0 200 122 0`). For a new Gift Card with
+     * {@link \WlSdk\Wl\Coupon\Editor\CouponEditor}, the image number `n` of the source has the index `n`. A key is
+     * smaller than the
+     * last taken index plus seven, so the list is bounded. A
      * command is 56 characters at most: `copy`, `delete`, `save`, or `upload` with five whole numbers (the left,
      * the
      * top, the width, the height and the turn of the crop).
@@ -96,6 +95,17 @@ class CouponEditorPostRequest
      * @var string[]|null
      */
     public ?array $a_image_command = null;
+
+    /**
+     * The order of the images: the indexes of all the images that the Gift Card has after the commands of
+     * {@link \WlSdk\Wl\Coupon\Editor\CouponEditor}, the new ones too. The first one is the default image.
+     *
+     * `null` if it is not sent: the order is kept, and new images go to the end.
+     * An empty string is an empty list: the post of a form of a page drops an empty array.
+     *
+     * @var int[]|string|mixed|null
+     */
+    public $a_image_order = null;
 
     /**
      * Keys of the login types that may buy the Gift Card. An empty list if any login type may buy it.
@@ -261,6 +271,18 @@ class CouponEditorPostRequest
     public ?bool $is_online_sell = null;
 
     /**
+     * Key of the Gift Card that the new one is a copy of (Duplicate): the new Gift Card gets its images and their
+     * order.
+     *  It is a Gift Card of the same business that is not removed. The other
+     * settings are not copied from it: they come with the request.
+     *
+     * `null` if the Gift Card is not a copy, always for a saved Gift Card.
+     *
+     * @var string|null
+     */
+    public ?string $k_coupon_source = null;
+
+    /**
      * The title of the Gift Card, at most 127 characters. It must not be empty.
      *
      * `null` if it is not sent: the saved title is kept.
@@ -304,6 +326,7 @@ class CouponEditorPostRequest
             'a_component' => $this->a_component,
             'a_franchise_region' => $this->a_franchise_region,
             'a_image_command' => $this->a_image_command,
+            'a_image_order' => $this->a_image_order,
             'a_login_type' => $this->a_login_type,
             'a_member_group' => $this->a_member_group,
             'a_shop_category' => $this->a_shop_category,
@@ -318,6 +341,7 @@ class CouponEditorPostRequest
             'is_active' => $this->is_active,
             'is_custom' => $this->is_custom,
             'is_online_sell' => $this->is_online_sell,
+            'k_coupon_source' => $this->k_coupon_source,
             'text_title' => $this->text_title,
             'xml_advertisement' => $this->xml_advertisement,
             'xml_description' => $this->xml_description,
