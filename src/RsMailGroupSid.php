@@ -16,6 +16,9 @@ namespace WlSdk;
  * - 4 (`ATTENDANCE`): Attendance list notification mail.
  * - 5 (`AUTOMATION`): Automation mails.
  * - 50 (`BELT_STAFF`): Belt notification mails for staff.
+ *
+ *   The title says "Belts", never "Levels": the custom terms turn it into the word of the business, "Levels" by
+ *   default.
  * - 7 (`BILLING_CLIENT`): Billing mails fo client.
  * - 40 (`BILLING_MEMBERSHIP`): Billing memberships mails for staff.
  * - 8 (`BILLING_STAFF`): Billing mails for staff.
