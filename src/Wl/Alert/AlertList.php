@@ -21,8 +21,8 @@ class AlertList
      * Returns all alerts for the user.
      *
      * Validates that the user has access to the business, then loads the alert list for the current
-     *  user. Additional alert data needed to make alerts tappable is included only when the request
-     *  comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
+     * user. Additional alert data needed to make alerts tappable is included only when the request
+     * comes from the staff backend. The pinned overdue tasks are loaded only when the client asks for them.
      *
      * @return AlertListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -37,8 +37,8 @@ class AlertList
      * Sets alerts as already read.
      *
      * Validates that the user has access to the business and that any provided alert keys are valid,
-     *  marks the specified alerts (or all alerts when none are specified) as read, and sends the
-     *  updated unread alert count to the client.
+     * marks the specified alerts (or all alerts when none are specified) as read, and sends the
+     * updated unread alert count to the client.
      *
      * @return AlertListPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

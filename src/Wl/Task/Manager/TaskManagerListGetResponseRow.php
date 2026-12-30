@@ -212,6 +212,14 @@ class TaskManagerListGetResponseRow
      */
     public ?string $url_staff = null;
 
+    /**
+     * The address of the panel "Task details" of the task, which changes the status only: the name of the task
+     * opens it for a staff member who may not edit tasks.
+     *
+     * @var string|null
+     */
+    public ?string $url_view = null;
+
     public function __construct(array $data)
     {
         $this->can_edit = isset($data['can_edit']) ? (bool)$data['can_edit'] : null;
@@ -241,5 +249,6 @@ class TaskManagerListGetResponseRow
         $this->url_duplicate = isset($data['url_duplicate']) ? (string)$data['url_duplicate'] : null;
         $this->url_edit = isset($data['url_edit']) ? (string)$data['url_edit'] : null;
         $this->url_staff = isset($data['url_staff']) ? (string)$data['url_staff'] : null;
+        $this->url_view = isset($data['url_view']) ? (string)$data['url_view'] : null;
     }
 }

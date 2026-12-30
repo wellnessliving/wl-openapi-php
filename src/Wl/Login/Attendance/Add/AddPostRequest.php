@@ -16,9 +16,9 @@ class AddPostRequest
      *
      * `true` Only current session of the block event will be booked in a case if staff event has appropriate
      * setting to do this action.
-     *   In this case this session will be considered as session out of event block.
+     * In this case this session will be considered as session out of event block.
      * `false` all available event sessions will be booked.
-     *   In this case session will be considered as part of event block.
+     * In this case session will be considered as part of event block.
      *
      * @var bool|null
      */

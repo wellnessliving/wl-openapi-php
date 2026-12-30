@@ -5,7 +5,7 @@ namespace WlSdk;
 /**
  * Manages mails groups.
  *
- * Last used ID: 49.
+ * Last used ID: 50.
  *
  * Values:
  * - 45 (`ABANDONED_CHECKOUT`): Abandoned checkout automation mails.
@@ -15,6 +15,10 @@ namespace WlSdk;
  * - 3 (`APPOINTMENT_STAFF`): Appointment notification mails for staff.
  * - 4 (`ATTENDANCE`): Attendance list notification mail.
  * - 5 (`AUTOMATION`): Automation mails.
+ * - 50 (`BELT_STAFF`): Belt notification mails for staff.
+ *
+ *   The title says "Belts", never "Levels": the custom terms turn it into the word of the business, "Levels" by
+ *   default.
  * - 7 (`BILLING_CLIENT`): Billing mails fo client.
  * - 40 (`BILLING_MEMBERSHIP`): Billing memberships mails for staff.
  * - 8 (`BILLING_STAFF`): Billing mails for staff.
@@ -87,6 +91,9 @@ class RsMailGroupSid
 
     /** Automation mails. */
     public const AUTOMATION = 5;
+
+    /** Belt notification mails for staff. */
+    public const BELT_STAFF = 50;
 
     /** Billing mails fo client. */
     public const BILLING_CLIENT = 7;

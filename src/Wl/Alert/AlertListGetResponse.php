@@ -17,9 +17,9 @@ class AlertListGetResponse
     /**
      * The tasks that are pinned to the top of the Alert Center: the open tasks that are overdue by 24 hours or
      * more, the
-     * oldest due date first, at most 5. Empty unless {@link \WlSdk\Wl\Alert\AlertList} is set, and for a user who
-     * gets no
-     * "Task due" alert.
+     * oldest due date first, at most 5. Empty when {@link \WlSdk\Wl\Alert\AlertList} is not set, when the user has
+     * turned
+     * the alert "Task due" off, or when the business has no task alerts.
      *
      * @var AlertListGetResponsePinned[]|null
      */

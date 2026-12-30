@@ -52,6 +52,9 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  *
  *   The constants of this class are left untyped on purpose: typing them is a fatal error until the constants of all
  *   the descendant reports in all the projects (SAL and the monolith) are typed in the same deployment.
+ *
+ *   The documentation of All Sales: `Thoth/Report/SalesReport/Transaction/doc/README.md`; Total Net Sales of the sales
+ *   made with "Prices include tax": `Thoth/Report/SalesReport/Transaction/doc/tax-include-net-sales-intro.md`.
  * - 1350 (`Thoth\Report\SalesReport\Transaction\TransactionFailReport`): "Failed Transactions" report.
  * - 900 (`Thoth\Report\SalesReport\Product\ProductCostItemReport`): "Cost of Goods Sold" report.
  * - 1324 (`Thoth\Report\SalesReport\Client\TransactionAllItemStaffClientReport`): Client's 'Purchases' report.
