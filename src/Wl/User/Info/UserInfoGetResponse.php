@@ -109,6 +109,19 @@ class UserInfoGetResponse
     public ?bool $is_customer_new = null;
 
     /**
+     * This will be `true` if the user takes part in the rewards program (earns points and appears on the
+     * leaderboard).
+     * This will be `false` if the switch of the rewards program on the client profile of the user is turned off.
+     *
+     * The switch belongs to the user, not to a business, so the value is the same for every `k_business`. It is
+     * not
+     * combined with the rewards settings of the business.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_reward = null;
+
+    /**
      * This will be `true` if the user is a traveler. A traveler is someone whose home location isn't the current
      * location
      * in the Enterprise business.
@@ -247,6 +260,7 @@ class UserInfoGetResponse
         $this->is_calendar_google = isset($data['is_calendar_google']) ? (bool)$data['is_calendar_google'] : null;
         $this->is_calendar_microsoft = isset($data['is_calendar_microsoft']) ? (bool)$data['is_calendar_microsoft'] : null;
         $this->is_customer_new = isset($data['is_customer_new']) ? (bool)$data['is_customer_new'] : null;
+        $this->is_reward = isset($data['is_reward']) ? (bool)$data['is_reward'] : null;
         $this->is_traveller = isset($data['is_traveller']) ? (bool)$data['is_traveller'] : null;
         $this->k_city = isset($data['k_city']) ? (string)$data['k_city'] : null;
         $this->k_login_type = isset($data['k_login_type']) ? (string)$data['k_login_type'] : null;

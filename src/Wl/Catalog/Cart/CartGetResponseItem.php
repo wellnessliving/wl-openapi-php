@@ -46,6 +46,14 @@ class CartGetResponseItem
     public ?CartGetResponseItemConfig $a_config = null;
 
     /**
+     * Date of the service in the format `Y-m-d`, the date at the location of the service.
+     *   Used to check a discount code limited to the service dates. Optional.
+     *
+     * @var string|null
+     */
+    public ?string $dl_service = null;
+
+    /**
      * Key of login prize used on item.
      *
      * @var string|null
@@ -68,6 +76,7 @@ class CartGetResponseItem
         $this->id_sale = isset($data['id_sale']) ? (int)$data['id_sale'] : null;
         $this->k_id = isset($data['k_id']) ? (string)$data['k_id'] : null;
         $this->a_config = isset($data['a_config']) ? new CartGetResponseItemConfig((array)$data['a_config']) : null;
+        $this->dl_service = isset($data['dl_service']) ? (string)$data['dl_service'] : null;
         $this->k_login_prize = isset($data['k_login_prize']) ? (string)$data['k_login_prize'] : null;
         $this->k_shop_product_option = isset($data['k_shop_product_option']) ? (string)$data['k_shop_product_option'] : null;
     }

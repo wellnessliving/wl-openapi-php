@@ -15,9 +15,12 @@ class PasskeyCredentialGetResponse
     public ?array $a_credential = null;
 
     /**
-     * Relying Party ID of the passkeys, the `rpId` the `WebAuthn` signal methods need.
+     * Relying Party ID of the main address of the site, the `rpId` the `WebAuthn` signal methods need.
      *
-     * Filled when listing the credentials. The same for every credential and for every client of the environment.
+     * Filled when listing the credentials. The same for every client of the environment. Where the site has
+     * several addresses,
+     * every credential has its own one, `s_rp_id` of {@link
+     * \WlSdk\Core\Passport\Passkey\PasskeyCredentialGetResponse::$a_credential}.
      *
      * @var string|null
      */

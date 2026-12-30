@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Promotion\Index;
 class PromotionIndexGetResponsePromotionVisitLimit
 {
     /**
-     * The quantity of sessions every `i_period`.
+     * The quantity of sessions every `i_period`. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -19,7 +19,7 @@ class PromotionIndexGetResponsePromotionVisitLimit
     public ?int $i_period = null;
 
     /**
-     * The limit number of rollover sessions.
+     * The limit number of rollover sessions. Minutes where `id_limit_unit` counts time.
      *
      * @var int|null
      */
@@ -54,6 +54,20 @@ class PromotionIndexGetResponsePromotionVisitLimit
      * @see \WlSdk\Wl\Promotion\Edit\Limit\Cycle\Sid
      */
     public ?int $id_limit_cycle = null;
+
+    /**
+     * The unit of the restriction (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts visits, {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where it counts time (the unit in which its limit is
+     * set; `i_limit` and
+     * `i_roll_over_cap` are minutes in both).
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
 
     /**
      * Determines whether to reconcile unpaid sessions on restrictions reset.
@@ -98,6 +112,7 @@ class PromotionIndexGetResponsePromotionVisitLimit
         $this->i_roll_over_expire = isset($data['i_roll_over_expire']) ? (int)$data['i_roll_over_expire'] : null;
         $this->id_roll_over_expire = isset($data['id_roll_over_expire']) ? (int)$data['id_roll_over_expire'] : null;
         $this->id_limit_cycle = isset($data['id_limit_cycle']) ? (int)$data['id_limit_cycle'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->is_reconcile_visit = isset($data['is_reconcile_visit']) ? (bool)$data['is_reconcile_visit'] : null;
         $this->is_roll_over_expire = isset($data['is_roll_over_expire']) ? (bool)$data['is_roll_over_expire'] : null;
         $this->is_roll_over_renew = isset($data['is_roll_over_renew']) ? (bool)$data['is_roll_over_renew'] : null;

@@ -36,6 +36,30 @@ class ProductImageUploadPutResponse
     public ?int $i_height_min = null;
 
     /**
+     * The actual height of the thumbnail of the uploaded image, in pixels. An image of another shape is fitted
+     * into the
+     * thumbnail, so it may be less than {@link
+     * \WlSdk\Core\Drive\ImageUpload\ImageUploadGetResponse::$i_thumbnail_height}.
+     *
+     * This will be `null` if no image is uploaded.
+     *
+     * @var int|null
+     */
+    public ?int $i_image_height = null;
+
+    /**
+     * The actual width of the thumbnail of the uploaded image, in pixels. An image of another shape is fitted into
+     * the
+     * thumbnail, so it may be less than {@link
+     * \WlSdk\Core\Drive\ImageUpload\ImageUploadGetResponse::$i_thumbnail_width}.
+     *
+     * This will be `null` if no image is uploaded.
+     *
+     * @var int|null
+     */
+    public ?int $i_image_width = null;
+
+    /**
      * The height of the thumbnail image.
      * This will be `null` until it's loaded from the server.
      *
@@ -131,6 +155,8 @@ class ProductImageUploadPutResponse
         $this->html_image_hint = isset($data['html_image_hint']) ? (string)$data['html_image_hint'] : null;
         $this->i_height_max = isset($data['i_height_max']) ? (int)$data['i_height_max'] : null;
         $this->i_height_min = isset($data['i_height_min']) ? (int)$data['i_height_min'] : null;
+        $this->i_image_height = isset($data['i_image_height']) ? (int)$data['i_image_height'] : null;
+        $this->i_image_width = isset($data['i_image_width']) ? (int)$data['i_image_width'] : null;
         $this->i_thumbnail_height = isset($data['i_thumbnail_height']) ? (int)$data['i_thumbnail_height'] : null;
         $this->i_thumbnail_width = isset($data['i_thumbnail_width']) ? (int)$data['i_thumbnail_width'] : null;
         $this->i_width_max = isset($data['i_width_max']) ? (int)$data['i_width_max'] : null;

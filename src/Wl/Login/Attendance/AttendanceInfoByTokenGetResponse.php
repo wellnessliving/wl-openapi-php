@@ -116,6 +116,31 @@ class AttendanceInfoByTokenGetResponse
     public ?int $id_service = null;
 
     /**
+     * Whether the schedule of this class or event session is offered on `ClassPass`.
+     *
+     * `true` if the schedule is offered on `ClassPass`, `false` if it is not. The value is the setting of the
+     * schedule
+     * and does not depend on the `ClassPass` integration of the business: whether the integration is active is
+     * told by
+     * {@link \WlSdk\Wl\Login\Attendance\AttendanceInfoGetResponse::$is_class_pass_available}.
+     * `null` for an appointment or an asset booking.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_class_pass = null;
+
+    /**
+     * Whether the `ClassPass` integration of the business is active now.
+     *
+     * `true` if the integration is active, `false` if the business has no `ClassPass` integration or it is turned
+     * off.
+     * `null` for an appointment or an asset booking.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_class_pass_available = null;
+
+    /**
      * Whether the booking was made as a Phone Call.
      *
      * This is the type of the service at the time of booking. It stays `true` after the service is switched to
@@ -238,6 +263,8 @@ class AttendanceInfoByTokenGetResponse
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
         $this->id_note = isset($data['id_note']) ? (int)$data['id_note'] : null;
         $this->id_service = isset($data['id_service']) ? (int)$data['id_service'] : null;
+        $this->is_class_pass = isset($data['is_class_pass']) ? (bool)$data['is_class_pass'] : null;
+        $this->is_class_pass_available = isset($data['is_class_pass_available']) ? (bool)$data['is_class_pass_available'] : null;
         $this->is_phone_call = isset($data['is_phone_call']) ? (bool)$data['is_phone_call'] : null;
         $this->is_start_virtual_service = isset($data['is_start_virtual_service']) ? (bool)$data['is_start_virtual_service'] : null;
         $this->is_ticket = isset($data['is_ticket']) ? (bool)$data['is_ticket'] : null;

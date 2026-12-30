@@ -26,6 +26,10 @@ class ScheduleListFilterEdit
      *  corresponding schedule config data, and saves it inside a transaction. Also updates the
      *  filter's default flag for the user and logs the change.
      *
+     * The selected staff members are taken from `a_uid_staff` of the filter configuration, or from its
+     *  deprecated `a_staff`, and are saved by their user keys. A request that sends both lists, or a
+     *  staff member of `a_uid_staff` who does not belong to the business of the filter, is refused.
+     *
      * @return ScheduleListFilterEditPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

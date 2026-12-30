@@ -112,6 +112,23 @@ class AttendanceListGetResponseListWait
     public ?string $dt_register = null;
 
     /**
+     * The date and time in UTC when the last offer of a spot from the wait list (the confirmation email) was sent
+     * for the visit, for example `2026-12-10 14:30:00`. An empty string if none is stored: a booking from the wait
+     * list and a session that becomes full clear it.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_wait_confirm = null;
+
+    /**
+     * The date and time in UTC when the visit moved from the wait list to the active list, for example
+     * `2026-12-10 14:30:00`. An empty string if the visit did not come from the wait list.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_wait_promote = null;
+
+    /**
      * The client age.
      *
      * @var string|null
@@ -154,7 +171,8 @@ class AttendanceListGetResponseListWait
     public ?int $i = null;
 
     /**
-     * The number of visits left on this Purchase Option. This will be `NULL` if there's no limit.
+     * The number of visits left on this Purchase Option. This will be `NULL` if there's no limit. Minutes where
+     * the attendance restriction of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
      *
      * @var int|null
      */
@@ -168,7 +186,8 @@ class AttendanceListGetResponseListWait
     public ?int $i_order = null;
 
     /**
-     * The total visits available from this Purchase Option.
+     * The total visits available from this Purchase Option. The limit in minutes where the attendance restriction
+     * of the Purchase Option that leaves the least counts time; see `id_limit_unit`.
      *
      * @var int|null
      */
@@ -188,6 +207,24 @@ class AttendanceListGetResponseListWait
      * @see \WlSdk\AGenderSid
      */
     public ?int $id_gender = null;
+
+    /**
+     * The unit of `i_left` and `i_total` (WL-97026), one of {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum}
+     * constants:
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where they count visits; {@link
+     * \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} or
+     * {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} where the attendance restriction of the Purchase
+     * Option counts time, the unit in
+     * which its limit is set, and {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} for a time pass
+     * (`is_duration_pass`); in both
+     * cases `i_left` and `i_total` are minutes. {@link \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum} for a visit
+     * not paid with a Purchase
+     * Option.
+     *
+     * @var int|null
+     * @see \WlSdk\Wl\Promotion\Restriction\LimitUnitEnum
+     */
+    public ?int $id_limit_unit = null;
 
     /**
      * If this visit was paid for by an external system, this ID will be set. Otherwise, it will be `0`. One of
@@ -342,6 +379,14 @@ class AttendanceListGetResponseListWait
     public ?bool $is_wait_confirm = null;
 
     /**
+     * `true` if an offer of a spot to this visit expired and the record of that spot is still stored, `false`
+     * otherwise.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_wait_confirm_expire = null;
+
+    /**
      * This will be `true` if the visit has priority on the wait list.
      *
      * @var bool|null
@@ -455,6 +500,16 @@ class AttendanceListGetResponseListWait
      * @var string|null
      */
     public ?string $text_lastname = null;
+
+    /**
+     * The time left on the Purchase Option, or of its attendance restriction counting time, in hours and minutes,
+     * for example `2 h 25 min`. An empty string if the Purchase Option is not of type
+     * {@link \WlSdk\RsProgramTypeSid} and its attendance restrictions do not count time, or if it has no
+     * time limit.
+     *
+     * @var string|null
+     */
+    public ?string $text_left = null;
 
     /**
      * The sentence of the Make-up pass section of an early cancel, for example "Jane will receive 1 Make-up Class
@@ -622,6 +677,8 @@ class AttendanceListGetResponseListWait
         $this->dt_date = isset($data['dt_date']) ? (string)$data['dt_date'] : null;
         $this->dt_expire = isset($data['dt_expire']) ? (string)$data['dt_expire'] : null;
         $this->dt_register = isset($data['dt_register']) ? (string)$data['dt_register'] : null;
+        $this->dtu_wait_confirm = isset($data['dtu_wait_confirm']) ? (string)$data['dtu_wait_confirm'] : null;
+        $this->dtu_wait_promote = isset($data['dtu_wait_promote']) ? (string)$data['dtu_wait_promote'] : null;
         $this->html_age = isset($data['html_age']) ? (string)$data['html_age'] : null;
         $this->html_book_by = isset($data['html_book_by']) ? (string)$data['html_book_by'] : null;
         $this->html_gender_class = isset($data['html_gender_class']) ? (string)$data['html_gender_class'] : null;
@@ -633,6 +690,7 @@ class AttendanceListGetResponseListWait
         $this->i_total = isset($data['i_total']) ? (int)$data['i_total'] : null;
         $this->i_visit_return = isset($data['i_visit_return']) ? (int)$data['i_visit_return'] : null;
         $this->id_gender = isset($data['id_gender']) ? (int)$data['id_gender'] : null;
+        $this->id_limit_unit = isset($data['id_limit_unit']) ? (int)$data['id_limit_unit'] : null;
         $this->id_pass_prospect = isset($data['id_pass_prospect']) ? (int)$data['id_pass_prospect'] : null;
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
         $this->id_visit = isset($data['id_visit']) ? (int)$data['id_visit'] : null;
@@ -653,6 +711,7 @@ class AttendanceListGetResponseListWait
         $this->is_visit = isset($data['is_visit']) ? (bool)$data['is_visit'] : null;
         $this->is_wait = isset($data['is_wait']) ? (bool)$data['is_wait'] : null;
         $this->is_wait_confirm = isset($data['is_wait_confirm']) ? (bool)$data['is_wait_confirm'] : null;
+        $this->is_wait_confirm_expire = isset($data['is_wait_confirm_expire']) ? (bool)$data['is_wait_confirm_expire'] : null;
         $this->is_wait_priority = isset($data['is_wait_priority']) ? (bool)$data['is_wait_priority'] : null;
         $this->k_location = isset($data['k_location']) ? (string)$data['k_location'] : null;
         $this->k_login_promotion = isset($data['k_login_promotion']) ? (string)$data['k_login_promotion'] : null;
@@ -668,6 +727,7 @@ class AttendanceListGetResponseListWait
         $this->text_expire = isset($data['text_expire']) ? (string)$data['text_expire'] : null;
         $this->text_firstname = isset($data['text_firstname']) ? (string)$data['text_firstname'] : null;
         $this->text_lastname = isset($data['text_lastname']) ? (string)$data['text_lastname'] : null;
+        $this->text_left = isset($data['text_left']) ? (string)$data['text_left'] : null;
         $this->text_makeup_pass = isset($data['text_makeup_pass']) ? (string)$data['text_makeup_pass'] : null;
         $this->text_makeup_status = isset($data['text_makeup_status']) ? (string)$data['text_makeup_status'] : null;
         $this->text_note = isset($data['text_note']) ? (string)$data['text_note'] : null;

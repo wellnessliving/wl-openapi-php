@@ -74,6 +74,9 @@ class EditPutRequest
     /**
      * Shape of icon. One of {@link \WlSdk\Wl\Member\Group\ShapeSid} constants.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored shape, and a new group gets
+     * `0`.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Member\Group\ShapeSid
      */
@@ -91,6 +94,9 @@ class EditPutRequest
     /**
      * `true` to enable group icon. `false` to disable.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored icon, and a new group gets no
+     * icon.
+     *
      * @var bool|null
      */
     public ?bool $is_icon = null;
@@ -106,6 +112,10 @@ class EditPutRequest
     /**
      * Hexadecimal color of icon background.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets
+     * an
+     * empty string.
+     *
      * @var string|null
      */
     public ?string $s_color_background = null;
@@ -113,12 +123,20 @@ class EditPutRequest
     /**
      * Hexadecimal color of icon foreground.
      *
+     * `null` in a request if the value is not sent: an edited group keeps the stored color, and a new group gets
+     * an
+     * empty string.
+     *
      * @var string|null
      */
     public ?string $s_color_foreground = null;
 
     /**
      * Characters on icon.
+     *
+     * `null` in a request if the value is not sent: an edited group keeps the stored characters, and a new group
+     * gets
+     * an empty string.
      *
      * @var string|null
      */

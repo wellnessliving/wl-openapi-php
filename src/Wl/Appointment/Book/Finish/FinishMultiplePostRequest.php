@@ -97,6 +97,12 @@ class FinishMultiplePostRequest
     /**
      * Information for sending an appointment notification.
      *
+     * The staff application sends every key of this list; a request of a client sends the channels of the
+     * notification - `is_mail`, `is_push` and `is_sms` - and every other key is refused with the error
+     * `notification-backend-only`, because the text of a notification, the file of the calendar and the tracking
+     * of
+     * a campaign are set in the staff application only.
+     *
      * @var array|null
      */
     public ?array $a_notification = null;
@@ -181,6 +187,19 @@ class FinishMultiplePostRequest
     public ?bool $is_back_to_back = null;
 
     /**
+     * `true` to check a new series without an end against the other recurring appointments of its client before
+     * anything
+     * is booked. If they overlap, nothing is booked, and {@link
+     * \WlSdk\Wl\Appointment\Book\Finish\FinishMultiplePostResponse::$a_recurring_clash} holds the warnings.
+     * `false` to book without the check.
+     *
+     * Works only in the staff modes: in another mode the request is refused with the error `clash-check-access`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_clash_check = null;
+
+    /**
      * This will be `true` when trying to make a test booking and rollback should be applied.
      * Otherwise, this will be `false`.
      *
@@ -189,6 +208,27 @@ class FinishMultiplePostRequest
      * @var bool|null
      */
     public ?bool $is_try = null;
+
+    /**
+     * The date that was not booked, which this booking books again: a key of the list "Dates not booked".
+     *
+     * When the booking is made, the row is resolved with the new appointment, whatever its date, time or staff
+     * member.
+     * A booking of one appointment resolves only a row of a date: the row that became the stop of its series
+     * meanwhile stays
+     * as it is. A recurring booking (`a_repeat`) is a new series and resolves the row of a stop as well; the
+     * extend of a series
+     * (`k_appointment_extend`) is not a new series and resolves only a row of a date.
+     * A row that is not waiting for action, or is not a row of the business, stays as it is, and the booking is
+     * made
+     * all the same.
+     * Works only in the staff modes: in another mode the request is refused with the error `skip-access`.
+     * Not used for a test booking (`is_try`).
+     * Omitted or empty if the booking does not book a date again.
+     *
+     * @var string|null
+     */
+    public ?string $k_skip = null;
 
     /**
      * Unique identifier of the wizard.
@@ -219,7 +259,9 @@ class FinishMultiplePostRequest
             'a_quiz_response' => $this->a_quiz_response,
             'id_mode' => $this->id_mode,
             'is_back_to_back' => $this->is_back_to_back,
+            'is_clash_check' => $this->is_clash_check,
             'is_try' => $this->is_try,
+            'k_skip' => $this->k_skip,
             's_id' => $this->s_id,
             ],
             static fn ($v) => $v !== null

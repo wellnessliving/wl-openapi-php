@@ -41,7 +41,7 @@ class StaffViewGetResponseStaffPhoto
     public ?bool $is_empty = null;
 
     /**
-     * Staff key.
+     * Staff key. Only the applications that still use the staff key get it in an answer of an API.
      *
      * @var string|null
      */

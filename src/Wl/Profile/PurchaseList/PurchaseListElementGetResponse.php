@@ -34,6 +34,27 @@ class PurchaseListElementGetResponse
     public ?array $a_restrict = null;
 
     /**
+     * The detailed calculation log of the visit limits of the purchase option: the same numbers as the "Detailed
+     * calculation log" of the passes and memberships of the client profile. The log is computed as of today's date
+     * in
+     * the time zone of the purchase option. There is one element for every visit limit of the purchase option, and
+     * every element has the following keys:
+     *
+     * This is an empty array if the item is not a purchase option, if the purchase option has no visit limit, or
+     * if
+     * the current user is not a staff member of {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with
+     * the privilege to view
+     * the purchases of the clients ({@link \WlSdk\Wl\Privilege\PrivilegeSid}) and access to the profile of the
+     * client there.
+     * So it is empty as well if {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} is not given or is not
+     * the business of the
+     * purchase.
+     *
+     * @var PurchaseListElementGetResponseRestrictLog[]|null
+     */
+    public ?array $a_restrict_log = null;
+
+    /**
      * The list of taxes paid for the purchased item. Every element has the following fields:
      *
      * @var PurchaseListElementGetResponseTax[]|null
@@ -149,6 +170,23 @@ class PurchaseListElementGetResponse
      * @var string|null
      */
     public ?string $dt_redeem = null;
+
+    /**
+     * The date and time of the last edit of the edited copy of the purchase option, in UTC in MySQL format, for
+     * example
+     * `2026-12-09 20:28:07`.
+     *
+     * `null` if the purchase option is not an edited copy ({@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited} is not `true`),
+     * or if the time of the edit is not known. Also `null` if the item is not a purchase option, or if the current
+     * user
+     * is not a staff member of {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with the privilege
+     * {@link \WlSdk\Wl\Privilege\PrivilegeSid} (see {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited}).
+     *
+     * @var string|null
+     */
+    public ?string $dtu_edit = null;
 
     /**
      * The percentage value of the discount for the client type. This will be empty if a discount wasn't applied.
@@ -373,6 +411,30 @@ class PurchaseListElementGetResponse
     public ?bool $is_convert = null;
 
     /**
+     * `true` if the purchase option of the client is an edited copy: its settings were changed for this client
+     * alone,
+     * and {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion_base} is the purchase
+     * option of the business it was copied from.
+     * `false` if the client holds the purchase option of the business as it is, also after an edited copy was
+     * reset to
+     * it.
+     *
+     * `null` if the item is not a purchase option (a pass, a membership, a package or a purchase option inside a
+     * package), if the purchase option has no client, if {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} is not given or is
+     * not the business of the purchase, or if the current user is not a staff member of that business with the
+     * privilege
+     * {@link \WlSdk\Wl\Privilege\PrivilegeSid} and access to the profile of the client there. In these cases
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$dtu_edit},
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion}, {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion_base} and
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$uid_edit} are `null` too.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_edited = null;
+
+    /**
      * `true` if the purchase item is an event; `false` otherwise.
      *
      * @var bool|null
@@ -488,6 +550,36 @@ class PurchaseListElementGetResponse
      * @var string|null
      */
     public ?string $k_login_promotion_result = null;
+
+    /**
+     * The key of the purchase option that the client holds in this purchase. If the purchase option was edited for
+     * this client alone, this is the key of the edited copy.
+     *
+     *
+     * `null` if the item is not a purchase option, or if the current user is not a staff member of
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with the privilege {@link
+     * \WlSdk\Wl\Privilege\PrivilegeSid}
+     * (see {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited}).
+     *
+     * @var string|null
+     */
+    public ?string $k_promotion = null;
+
+    /**
+     * The key of the purchase option of the business that the edited copy
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$k_promotion} was made from.
+     *
+     *
+     * `null` if the purchase option is not an edited copy ({@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited} is not `true`).
+     * Also `null` if the item is not a purchase option, or if the current user is not a staff member of
+     * {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with the privilege {@link
+     * \WlSdk\Wl\Privilege\PrivilegeSid}
+     * (see {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited}).
+     *
+     * @var string|null
+     */
+    public ?string $k_promotion_base = null;
 
     /**
      * The key of the whole purchase, including the given purchased item.
@@ -685,6 +777,22 @@ class PurchaseListElementGetResponse
     public ?string $text_promotion_payer = null;
 
     /**
+     * The key of the user who made the last edit of the edited copy of the purchase option.
+     *
+     *
+     * `null` if the purchase option is not an edited copy ({@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited} is not `true`),
+     * or if the user of the edit is not known. Also `null` if the item is not a purchase option, or if the current
+     * user
+     * is not a staff member of {@link \WlSdk\Wl\Profile\PurchaseList\PurchaseListElement} with the privilege
+     * {@link \WlSdk\Wl\Privilege\PrivilegeSid} (see {@link
+     * \WlSdk\Wl\Profile\PurchaseList\PurchaseListElementGetResponse::$is_edited}).
+     *
+     * @var string|null
+     */
+    public ?string $uid_edit = null;
+
+    /**
      * The key of the user who paid for this purchase.
      * `null` in a case when there was no money transaction.
      *
@@ -713,6 +821,7 @@ class PurchaseListElementGetResponse
         $this->a_component = $data['a_component'] ?? null;
         $this->a_logo = isset($data['a_logo']) ? new PurchaseListElementGetResponseLogo((array)$data['a_logo']) : null;
         $this->a_restrict = isset($data['a_restrict']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseRestrict((array)$item), (array)$data['a_restrict']) : null;
+        $this->a_restrict_log = isset($data['a_restrict_log']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseRestrictLog((array)$item), (array)$data['a_restrict_log']) : null;
         $this->a_tax = isset($data['a_tax']) ? array_map(static fn ($item) => new PurchaseListElementGetResponseTax((array)$item), (array)$data['a_tax']) : null;
         $this->can_renew = isset($data['can_renew']) ? (bool)$data['can_renew'] : null;
         $this->dl_cancel = isset($data['dl_cancel']) ? (string)$data['dl_cancel'] : null;
@@ -727,6 +836,7 @@ class PurchaseListElementGetResponse
         $this->dt_hold_start = isset($data['dt_hold_start']) ? (string)$data['dt_hold_start'] : null;
         $this->dt_purchase = isset($data['dt_purchase']) ? (string)$data['dt_purchase'] : null;
         $this->dt_redeem = isset($data['dt_redeem']) ? (string)$data['dt_redeem'] : null;
+        $this->dtu_edit = isset($data['dtu_edit']) ? (string)$data['dtu_edit'] : null;
         $this->f_discount_login_type_percent = isset($data['f_discount_login_type_percent']) ? (float)$data['f_discount_login_type_percent'] : null;
         $this->html_description = isset($data['html_description']) ? (string)$data['html_description'] : null;
         $this->i_book = isset($data['i_book']) ? (int)$data['i_book'] : null;
@@ -755,6 +865,7 @@ class PurchaseListElementGetResponse
         $this->is_client_cancel_allow = isset($data['is_client_cancel_allow']) ? (bool)$data['is_client_cancel_allow'] : null;
         $this->is_component = isset($data['is_component']) ? (bool)$data['is_component'] : null;
         $this->is_convert = isset($data['is_convert']) ? (bool)$data['is_convert'] : null;
+        $this->is_edited = isset($data['is_edited']) ? (bool)$data['is_edited'] : null;
         $this->is_event = isset($data['is_event']) ? (bool)$data['is_event'] : null;
         $this->is_expire = isset($data['is_expire']) ? (bool)$data['is_expire'] : null;
         $this->is_hold = isset($data['is_hold']) ? (bool)$data['is_hold'] : null;
@@ -769,6 +880,8 @@ class PurchaseListElementGetResponse
         $this->k_currency = isset($data['k_currency']) ? (string)$data['k_currency'] : null;
         $this->k_id = isset($data['k_id']) ? (string)$data['k_id'] : null;
         $this->k_login_promotion_result = isset($data['k_login_promotion_result']) ? (string)$data['k_login_promotion_result'] : null;
+        $this->k_promotion = isset($data['k_promotion']) ? (string)$data['k_promotion'] : null;
+        $this->k_promotion_base = isset($data['k_promotion_base']) ? (string)$data['k_promotion_base'] : null;
         $this->k_purchase_result = isset($data['k_purchase_result']) ? (string)$data['k_purchase_result'] : null;
         $this->m_cost_item = isset($data['m_cost_item']) ? (string)$data['m_cost_item'] : null;
         $this->m_cost_total = isset($data['m_cost_total']) ? (string)$data['m_cost_total'] : null;
@@ -795,6 +908,7 @@ class PurchaseListElementGetResponse
         $this->text_expire = isset($data['text_expire']) ? (string)$data['text_expire'] : null;
         $this->text_guest_pass = isset($data['text_guest_pass']) ? (string)$data['text_guest_pass'] : null;
         $this->text_promotion_payer = isset($data['text_promotion_payer']) ? (string)$data['text_promotion_payer'] : null;
+        $this->uid_edit = isset($data['uid_edit']) ? (string)$data['uid_edit'] : null;
         $this->uid_payer = isset($data['uid_payer']) ? (string)$data['uid_payer'] : null;
         $this->uid_promotion_payer = isset($data['uid_promotion_payer']) ? (string)$data['uid_promotion_payer'] : null;
         $this->uid_recipient = isset($data['uid_recipient']) ? (string)$data['uid_recipient'] : null;

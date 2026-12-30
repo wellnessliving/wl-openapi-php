@@ -12,6 +12,17 @@ class ConflictGetResponseConflict
     public ?array $a_resource = null;
 
     /**
+     * The appointment session that makes the staff member busy: an appointment of the same service, staff
+     * member, location and start time that other clients already hold, and that has no room for the clients of
+     * the request. Given only for a conflict of the staff member of a service booking, and only to a user who
+     * may book appointments for other clients in the business. Absent for every other conflict and for the other
+     * users.
+     *
+     * @var ConflictGetResponseConflictSession|null
+     */
+    public ?ConflictGetResponseConflictSession $a_session = null;
+
+    /**
      * Date and time of the conflict in UTC, in MySQL format.
      *
      * @var string|null
@@ -84,6 +95,7 @@ class ConflictGetResponseConflict
     public function __construct(array $data)
     {
         $this->a_resource = isset($data['a_resource']) ? (array)$data['a_resource'] : null;
+        $this->a_session = isset($data['a_session']) ? new ConflictGetResponseConflictSession((array)$data['a_session']) : null;
         $this->dt_date_global = isset($data['dt_date_global']) ? (string)$data['dt_date_global'] : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
         $this->html_title = isset($data['html_title']) ? (string)$data['html_title'] : null;

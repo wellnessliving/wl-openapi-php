@@ -25,6 +25,9 @@ class ScheduleListFilter
      *  "mirror" format (deselected elements); this method converts them into the actual list of
      *  selected classes, events, locations, assets, services, and staff members expected by the client.
      *
+     * The selected staff members are returned in `a_uid_staff` by their user keys, and only those who
+     *  are staff members of the business. The deprecated `a_staff` repeats them by their staff keys.
+     *
      * @return ScheduleListFilterGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

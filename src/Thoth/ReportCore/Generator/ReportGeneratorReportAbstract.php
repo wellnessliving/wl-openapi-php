@@ -93,6 +93,25 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * - 1522 (`Wl\Attendance\Report\Appointment\DetailReport`): Controls detailed appointment analysis report in list
  * format.
  * - 1523 (`Wl\Attendance\Report\Appointment\SummaryReport`): Controls appointment summary report in list format.
+ * - 2645 (`Wl\Appointment\Repeat\Report\RepeatReport`): The report "Recurring Appointments": every recurring series of
+ * the business with its next session and its end.
+ *
+ *   The rows are built by the class : the series that are not cancelled and have a session in the range of the
+ *   report, or that ended in the 30 days before today. Which tile a series is in, and how the filters take the series,
+ * is
+ *   decision 7 of the design document of the report; the overview of the report is its intro document (both are in the
+ *   `@see` below).
+ *
+ *   The page of the report is the class , and the SPA of the page is `RepeatReportSpa.js`, which a class can not link.
+ * - 2667 (`Wl\Business\Account\History\BillingHistoryReport`): Report of Billing History: the bills of WellnessLiving
+ * that a business was charged (WL-97155).
+ *
+ *   It replaces the Payment History report. A row is one bill,  so
+ *   the list and the invoice agree. A stored report is at most 10 minutes old when it is opened, see
+ *   {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}. The report works in the backend of the
+ * business alone: the
+ *   bills are the business's own (decision 9 of
+ * `namespace.Wl/Business/Account/doc/billing-invoice-and-history-design.md`).
  * - 1744 (`Wl\Staff\Pay\Report\StaffPayDetailReport`): Report to show detailed list of instructor's classes and
  * payments for these classes.
  * - 1751 (`Wl\Staff\Pay\Report\StaffPaySummaryReport`): "Payroll Summary" report.
@@ -187,6 +206,10 @@ namespace WlSdk\Thoth\ReportCore\Generator;
  * limiter.
  * - 1261 (`Wl\Purchase\Item\Report\FilterLimiterClient\FilterLimiterReport`): Supporting report which used for filter
  * limiter of client reports.
+ * - 2657 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReport`): Report of the page "Dates not booked": the dates that
+ * were not booked.
+ * - 2659 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReport`): Report of the page "Dates not booked": the series that
+ * stopped booking.
  * - 1161 (`Wl\Business\Account\Revenue\Processing\RevenueProcessingReport`): Report with total processing amounts by
  * customers.
  *
@@ -357,6 +380,12 @@ class ReportGeneratorReportAbstract
     /** Controls appointment summary report in list format. */
     public const Appointment_SummaryReport = 1523;
 
+    /** The report "Recurring Appointments": every recurring series of the business with its next session and its end. */
+    public const RepeatReport = 2645;
+
+    /** Report of Billing History: the bills of WellnessLiving that a business was charged (WL-97155). */
+    public const BillingHistoryReport = 2667;
+
     /** Report to show detailed list of instructor's classes and payments for these classes. */
     public const StaffPayDetailReport = 1744;
 
@@ -449,6 +478,12 @@ class ReportGeneratorReportAbstract
 
     /** Supporting report which used for filter limiter of client reports. */
     public const FilterLimiterClient_FilterLimiterReport = 1261;
+
+    /** Report of the page "Dates not booked": the dates that were not booked. */
+    public const SkipDateReport = 2657;
+
+    /** Report of the page "Dates not booked": the series that stopped booking. */
+    public const SkipStopReport = 2659;
 
     /** Report with total processing amounts by customers. */
     public const RevenueProcessingReport = 1161;

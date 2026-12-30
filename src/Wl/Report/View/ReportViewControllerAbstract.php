@@ -42,6 +42,7 @@ namespace WlSdk\Wl\Report\View;
  * report page controller.
  * - 1044 (`Thoth\Report\SalesReport\Location\Summary\PurchaseLocationSummaryReportPageController`): "Sales Summary By
  * Location" report page controller. Table representation.
+ * - 2655 (`Wl\Appointment\Repeat\Skip\Report\SkipReportPageController`): Controller of the page "Dates not booked".
  * - 1563 (`Thoth\Report\SalesReport\Transaction\Batch\Summary\SummaryReportPageController`): "Batch Reconciliation
  * Summary" report page controller. Table representation.
  * - 1036 (`Thoth\Report\SalesReport\Franchise\Location\Detail\PurchaseFranchiseLocationReportPageController`): "Sales
@@ -115,6 +116,10 @@ namespace WlSdk\Wl\Report\View;
  * list format.
  * - 1520 (`Wl\Attendance\Report\Appointment\SummaryReportController`): Controls appointment summary report in list
  * format.
+ * - 2646 (`Wl\Appointment\Repeat\Report\RepeatReportController`): Page of the report "Recurring Appointments". The
+ * table of the series of the business.
+ * - 2668 (`Wl\Business\Account\History\BillingHistoryReportController`): Controller of the page "Billing History"
+ * (WL-97155): the list of the bills of WellnessLiving of the business.
  * - 1745 (`Wl\Staff\Pay\Report\StaffPayDetailReportController`): Controller for "Payroll Details".
  * - 1752 (`Wl\Staff\Pay\Report\StaffPaySummaryReportController`): Controller for "Payroll Summary".
  * - 1607 (`Wl\Visit\Revenue\Report\VisitRevenueDetailReportController`): Controller for "Revenue by Service" report.
@@ -163,6 +168,10 @@ namespace WlSdk\Wl\Report\View;
  * Payout Reconciliation" report controller. Table representation.
  * - 2217 (`Wl\Login\Promotion\GuestPass\Report\GuestPassHistoryReportController`): Controller for the "Guest Pass
  * History" report shown on the client profile under Account.
+ * - 2660 (`Wl\Appointment\Repeat\Skip\Report\SkipStopReportController`): Controller of the report "Series that stopped
+ * booking" of the page "Dates not booked".
+ * - 2658 (`Wl\Appointment\Repeat\Skip\Report\SkipDateReportController`): Controller of the report "Dates not booked"
+ * of the page "Dates not booked".
  * - 1162 (`Wl\Business\Account\Revenue\Processing\RevenueProcessingReportController`): Controller for {@link
  * \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}.
  * - 2238 (`Wl\Business\Franchise\Location\Asset\LocationAssetReportController`): "Location Assets" franchise report
@@ -278,6 +287,9 @@ class ReportViewControllerAbstract
 
     /** "Sales Summary By Location" report page controller. Table representation. */
     public const PurchaseLocationSummaryReportPageController = 1044;
+
+    /** Controller of the page "Dates not booked". */
+    public const SkipReportPageController = 2655;
 
     /** "Batch Reconciliation Summary" report page controller. Table representation. */
     public const SummaryReportPageController = 1563;
@@ -396,6 +408,12 @@ class ReportViewControllerAbstract
     /** Controls appointment summary report in list format. */
     public const Appointment_SummaryReportController = 1520;
 
+    /** Page of the report "Recurring Appointments". The table of the series of the business. */
+    public const RepeatReportController = 2646;
+
+    /** Controller of the page "Billing History" (WL-97155): the list of the bills of WellnessLiving of the business. */
+    public const BillingHistoryReportController = 2668;
+
     /** Controller for "Payroll Details". */
     public const StaffPayDetailReportController = 1745;
 
@@ -473,6 +491,12 @@ class ReportViewControllerAbstract
 
     /** Controller for the "Guest Pass History" report shown on the client profile under Account. */
     public const GuestPassHistoryReportController = 2217;
+
+    /** Controller of the report "Series that stopped booking" of the page "Dates not booked". */
+    public const SkipStopReportController = 2660;
+
+    /** Controller of the report "Dates not booked" of the page "Dates not booked". */
+    public const SkipDateReportController = 2658;
 
     /** Controller for {@link \WlSdk\Thoth\ReportCore\Generator\ReportGeneratorReportAbstract}. */
     public const RevenueProcessingReportController = 1162;

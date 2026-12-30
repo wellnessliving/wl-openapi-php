@@ -27,6 +27,21 @@ class ListGetRequest
     public ?bool $is_inactive_include = null;
 
     /**
+     * `true` to add the setup of each gift card, with its images, to {@link
+     * \WlSdk\Wl\Coupon\CouponList\ListEndpointGetResponse::$a_coupon}. `false` to return the
+     * list without it.
+     *
+     * For staff members only: `true` is refused together with {@link \WlSdk\Wl\Coupon\CouponList\ListEndpoint} and
+     * with
+     * {@link \WlSdk\Wl\Coupon\CouponList\ListEndpoint}, and needs the privilege to manage the gift cards of the
+     * business and an account
+     * of the business that includes gift cards.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_setup = null;
+
+    /**
      * The business key to retrieve a list of all the gift cards in a business.
      *
      * @var string|null
@@ -40,6 +55,7 @@ class ListGetRequest
             'is_franchise' => $this->is_franchise,
             'is_frontend' => $this->is_frontend,
             'is_inactive_include' => $this->is_inactive_include,
+            'is_setup' => $this->is_setup,
             'k_business' => $this->k_business,
             ],
             static fn ($v) => $v !== null

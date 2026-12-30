@@ -21,9 +21,9 @@ class Change
      * Changes an asset occupied by specified visit.
      *
      * Validates that the specified resource and visit belong to the same business and that the
-     *  resource is available for the visit's session, then checks that the current user has
-     *  attendance privileges for the class location. When the visit belongs to a block event, the
-     *  new asset is applied to all sessions of that event for the same visitor.
+     * resource is available for the visit's session, then checks that the current user has
+     * attendance privileges for the class location. When the visit belongs to a block event, the
+     * new asset is applied to all sessions of that event for the same visitor.
      *
      * @return ChangePutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

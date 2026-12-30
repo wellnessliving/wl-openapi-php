@@ -9,7 +9,7 @@ class ReviewListGetResponse
 {
     /**
      * List of reviews. If passed {@link \WlSdk\Wl\Review\ReviewList\ReviewList} then the result will be full,
-     * otherwise in result will be keys: `k_review`, `uid`.
+     * otherwise in result will be keys: `id_mode`, `k_review`, `uid`.
      *
      * @var ReviewListGetResponseReview[]|null
      */

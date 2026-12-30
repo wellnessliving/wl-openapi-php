@@ -5,7 +5,7 @@ namespace WlSdk\Wl\Mode;
 /**
  * The source of a visit.
  *
- * Last used ID: 35.
+ * Last used ID: 36.
  *
  * Values:
  * - 28 (`API`): Action made via Api Endpoint. Default for leads created via API, unless overridden.
@@ -18,6 +18,10 @@ namespace WlSdk\Wl\Mode;
  * - 26 (`COLLECTIONS_FUTURE`): Debt paid via collections.
  * - 27 (`CONCERTO`): Action from Concerto.
  * - 18 (`EMAIL`): Action made via email.
+ * - 36 (`EXPLORER`): The booking is made by the application of Explorer.
+ *
+ *   The mode is not sent by the application: it is told by the application itself, see
+ *   {@link \WlSdk\Wl\Mode\ModeSid}: the application of Explorer is in {@link \WlSdk\Wl\Mode\ModeSid} with this mode.
  * - 20 (`FACEBOOK`): Indicating that the source is Facebook.
  * - 30 (`GO_HIGH_LEVEL`): Action from Go High Level.
  * - 19 (`GOOGLE`): Indicating that the source is Google.
@@ -75,6 +79,9 @@ class ModeSid
 
     /** Action made via email. */
     public const EMAIL = 18;
+
+    /** The booking is made by the application of Explorer. */
+    public const EXPLORER = 36;
 
     /** Indicating that the source is Facebook. */
     public const FACEBOOK = 20;

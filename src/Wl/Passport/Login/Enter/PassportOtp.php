@@ -78,8 +78,11 @@ class PassportOtp
     /**
      * Verifies the submitted OTP code and establishes an authorized session for the user.
      *
-     * Validates the OTP code for the given user, signs in the session, fires the post-login event,
-     * completes business registration if applicable, and returns the redirect URL for the business frontend.
+     * Validates the OTP code for the given user, takes the mode of the page where the client signs in, signs in
+     * the
+     * session, fires the post-login event, completes business registration if applicable, and returns the redirect
+     * URL
+     * for the business frontend.
      *
      * The user is given by {@link \WlSdk\Wl\Passport\Login\Enter\PassportOtp} or by {@link
      * \WlSdk\Wl\Passport\Login\Enter\PassportOtp}. With the email, the

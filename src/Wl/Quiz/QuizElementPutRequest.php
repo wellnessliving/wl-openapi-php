@@ -30,10 +30,14 @@ class QuizElementPutRequest
      *
      * `true` if quiz is active.
      * `false` if quiz is not active.
+     * `null` if it is not sent in a POST or a PUT request. A POST request then keeps the stored status on an edit
+     * of a
+     * quiz (`k_quiz` is given) and makes a new quiz active; a PUT request makes the quiz active.
+     * A GET request always returns `true` or `false`.
      *
      * @var bool|null
      */
-    public ?bool $is_active = true;
+    public ?bool $is_active = null;
 
     public function params(): array
     {

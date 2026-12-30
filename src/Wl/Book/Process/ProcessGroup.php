@@ -24,6 +24,10 @@ class ProcessGroup
      * capacity and eligibility, processes payment for all clients at once, creates booking records, and dispatches
      * confirmation emails. Returns visit keys, activity keys, and purchase activity key upon success.
      *
+     * The group is booked all or nothing. If the booking fails after the payment, the whole purchase is taken back
+     * by
+     * {@link \WlSdk\Core\Task\CoreTaskNormal}.
+     *
      * @return ProcessGroupPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
      * @throws \RuntimeException On network or cURL error.

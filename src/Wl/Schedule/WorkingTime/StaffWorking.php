@@ -21,9 +21,9 @@ class StaffWorking
      * Gets working hours for some staff.
      *
      * Returns the working and break periods, with time already occupied cut out, for the requested
-     *  staff within the given date range at the given location. When no staff identifier is given,
-     *  the periods are returned for all staff of the business. Exactly one of `k_staff` or
-     *  `uid_staff` may be provided.
+     * staff within the given date range at the given location. When no staff identifier is given,
+     * the periods are returned for all staff of the business. Exactly one of `k_staff` or
+     * `uid_staff` may be provided.
      *
      * @return StaffWorkingGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

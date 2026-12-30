@@ -11,7 +11,11 @@ class FieldPostResponse
      * Field title.
      * Only titles of the custom progress fields can be changed.
      *
-     * `null` If default title should be used.
+     * When the field is saved and the title is sent for a custom field, it is required and must not be empty. A
+     * title
+     * sent for a standard measurement is ignored.
+     *
+     * `null` if the title is not sent: the saved title is kept.
      *
      * @var string|null
      */

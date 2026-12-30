@@ -27,6 +27,14 @@ class CatalogCartGetResponseItem
     public ?float $f_discount_percent = null;
 
     /**
+     * Date of the service in the format `Y-m-d`, the date at the location of the service.
+     * Used to check a discount code limited to the service dates. Optional.
+     *
+     * @var string|null
+     */
+    public ?string $dl_service = null;
+
+    /**
      * The quantity of sale items.
      *
      * @var int|null
@@ -74,6 +82,7 @@ class CatalogCartGetResponseItem
         $this->a_config = isset($data['a_config']) ? new CatalogCartGetResponseItemConfig((array)$data['a_config']) : null;
         $this->a_tax_custom = isset($data['a_tax_custom']) ? new CatalogCartGetResponseItemTaxCustom((array)$data['a_tax_custom']) : null;
         $this->f_discount_percent = isset($data['f_discount_percent']) ? (float)$data['f_discount_percent'] : null;
+        $this->dl_service = isset($data['dl_service']) ? (string)$data['dl_service'] : null;
         $this->i_quantity = isset($data['i_quantity']) ? (int)$data['i_quantity'] : null;
         $this->id_sale = isset($data['id_sale']) ? (int)$data['id_sale'] : null;
         $this->k_id = isset($data['k_id']) ? (string)$data['k_id'] : null;

@@ -40,6 +40,13 @@ class PurchaseItemListGetResponseAdditionalInfo
     public ?string $html_receipt = null;
 
     /**
+     * Disclosure of the card surcharge, an empty string if there is nothing to disclose.
+     *
+     * @var string|null
+     */
+    public ?string $html_surcharge_disclosure = null;
+
+    /**
      * Customer address.
      *
      * @var string|null
@@ -74,6 +81,7 @@ class PurchaseItemListGetResponseAdditionalInfo
         $this->html_business_phone = isset($data['html_business_phone']) ? (string)$data['html_business_phone'] : null;
         $this->html_business_title = isset($data['html_business_title']) ? (string)$data['html_business_title'] : null;
         $this->html_receipt = isset($data['html_receipt']) ? (string)$data['html_receipt'] : null;
+        $this->html_surcharge_disclosure = isset($data['html_surcharge_disclosure']) ? (string)$data['html_surcharge_disclosure'] : null;
         $this->html_user_address = isset($data['html_user_address']) ? (string)$data['html_user_address'] : null;
         $this->html_user_mail = isset($data['html_user_mail']) ? (string)$data['html_user_mail'] : null;
         $this->html_user_name = isset($data['html_user_name']) ? (string)$data['html_user_name'] : null;

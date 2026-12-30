@@ -40,6 +40,27 @@ class Conflict78GetRequest
     public ?array $a_uid = null;
 
     /**
+     * The staff members who conduct the appointment together, in their order, the main one first.
+     *
+     *
+     * For an appointment type with several staff members on one appointment. Every staff member of the list is
+     * checked, and every one who is not free is a conflict of his own, which names him by `uid_staff` and
+     * `text_staff`, so one date may have several conflicts. A holiday and the assets do not depend on the staff
+     * member, and come once, in the conflict of the main staff member. If {@link
+     * \WlSdk\Wl\Appointment\Book\Conflict\Conflict78} is given
+     * too, it must be the first of the list.
+     *
+     * Every staff member of the list must provide the appointment type, otherwise the request is refused with the
+     * error `staff-not-service`. A list of 2 or more staff members is refused with the error `staff-multiple-off`
+     * while the business cannot book several staff members on one appointment yet.
+     *
+     * Not for an asset booking. Empty to search for {@link \WlSdk\Wl\Appointment\Book\Conflict\Conflict78} alone.
+     *
+     * @var string[]|null
+     */
+    public ?array $a_uid_staff_list = null;
+
+    /**
      * New weekdays for a weekly forward reschedule, constants of {@link \WlSdk\ADateWeekSid}.
      * Empty to keep the current weekdays.
      *
@@ -133,6 +154,15 @@ class Conflict78GetRequest
     public ?string $k_appointment = null;
 
     /**
+     * A session of a recurring series to extend. Empty for a booking that does not extend a series.
+     *
+     * Given, the request checks the new sessions of the series as the booking with  makes them.
+     *
+     * @var string|null
+     */
+    public ?string $k_appointment_extend = null;
+
+    /**
      * Location to show available appointment booking schedule.
      *
      * @var string|null
@@ -189,6 +219,7 @@ class Conflict78GetRequest
             'a_repeat' => $this->a_repeat,
             'a_resource' => $this->a_resource,
             'a_uid' => $this->a_uid,
+            'a_uid_staff_list' => $this->a_uid_staff_list,
             'a_week' => $this->a_week,
             'dl_edit_from' => $this->dl_edit_from,
             'dl_edit_to' => $this->dl_edit_to,
@@ -199,6 +230,7 @@ class Conflict78GetRequest
             'is_walk_in' => $this->is_walk_in,
             'json_service_addon' => $this->json_service_addon,
             'k_appointment' => $this->k_appointment,
+            'k_appointment_extend' => $this->k_appointment_extend,
             'k_location' => $this->k_location,
             'k_resource' => $this->k_resource,
             'k_service' => $this->k_service,

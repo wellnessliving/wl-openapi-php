@@ -9,7 +9,9 @@ class LoadPutResponse
 {
     /**
      * Staff work information.
-     * Empty array if the staff member is currently clocked out.
+     * Empty array if the staff member is currently clocked out, or if another person is clocked in at another
+     * business
+     * where the current user may not clock the staff members in. The own open shift is always returned.
      *
      * @var LoadPutResponseWork|null
      */

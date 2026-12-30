@@ -22,6 +22,15 @@ class EditGetRequest
      * * If the client is not authorized and no value is set, {@link \WlSdk\Wl\Profile\RegisterSourceSid} will be
      * used.
      *
+     * {@link \WlSdk\Wl\Profile\RegisterSourceSid} is the Self Registration Kiosk. It is used also when a staff
+     * member or an
+     * administrator is signed in: the fields, their order and whether they are required follow the sign-up
+     * settings
+     * for every role, and the Email is always asked. When nobody is signed in and a new main contact is registered
+     * (no relative and no existing account is given), the Email and {@link \WlSdk\Wl\Profile\Edit\Edit} are
+     * required.
+     * A staff member is asked for no password, and the GET method returns no short form for a staff member.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Profile\RegisterSourceSid
      */

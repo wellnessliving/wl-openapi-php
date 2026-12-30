@@ -78,7 +78,8 @@ class Calendar73GetResponseTime
      * A staff member who is free at this time is suggested before one who can take the client only into a wait
      * list; the latter is suggested only when no staff member is free at this time.
      *
-     * `'0'` when not applicable or for asset bookings.
+     * `'0'` when not applicable or for asset bookings, and for an appointment type with several staff members
+     * on one appointment, which one staff member does not describe.
      *
      * @var string|null
      */

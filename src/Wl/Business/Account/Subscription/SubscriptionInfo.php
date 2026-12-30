@@ -21,8 +21,8 @@ class SubscriptionInfo
      * Gets information about subscription.
      *
      * Used in the backend settings UI to read the current state of a business subscription (e.g., Achieve or
-     * another product). Returns whether the subscription is active, the current plan tier, and the business
-     * locale. Requires backend access to the business.
+     * another product). Returns whether the subscription is active, the current plan tier, the date since which
+     * the current plan is active, and the business locale. Requires backend access to the business.
      *
      * @return SubscriptionInfoGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

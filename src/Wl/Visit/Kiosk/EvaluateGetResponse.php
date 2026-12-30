@@ -74,48 +74,6 @@ class EvaluateGetResponse
     public ?bool $is_attend = null;
 
     /**
-     * Whether the balance of the account of the client (or of the payer of the client) is negative.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_balance_owing = null;
-
-    /**
-     * Whether the client has only expired credit cards.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_card_expired = null;
-
-    /**
-     * Whether a credit card of the client expires in less than a month.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_card_expiring = null;
-
-    /**
-     * Whether the client has a purchase whose contract is not signed.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_contract = null;
-
-    /**
-     * Whether the client is flagged for booking at the location.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_flag = null;
-
-    /**
-     * Whether the client has a required form that is not completed.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_form_mandatory = null;
-
-    /**
      * Whether the pass that the check-in would take has 2 or fewer visits left.
      *
      * `false` when no pass would be taken or the pass is unlimited.
@@ -139,20 +97,6 @@ class EvaluateGetResponse
     public ?bool $is_promotion_hold = null;
 
     /**
-     * Whether the client has unpaid visits.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_unpaid_visit = null;
-
-    /**
-     * Whether the business requires a waiver that the client has not signed.
-     *
-     * @var bool|null
-     */
-    public ?bool $is_waiver = null;
-
-    /**
      * Location of the gym visit of the day; it may be another location of the business.
      *
      * `null` if the client has no gym visit on the day.
@@ -170,15 +114,6 @@ class EvaluateGetResponse
      */
     public ?string $k_visit = null;
 
-    /**
-     * Balance of the account of the client (or of the payer of the client), for example `-25.00`.
-     *
-     * `null` if the staff member may not see the balances of the clients.
-     *
-     * @var string|null
-     */
-    public ?string $m_balance = null;
-
     public function __construct(array $data)
     {
         $this->a_deny_reason = isset($data['a_deny_reason']) ? (array)$data['a_deny_reason'] : null;
@@ -187,19 +122,10 @@ class EvaluateGetResponse
         $this->id_deny_reason = isset($data['id_deny_reason']) ? (int)$data['id_deny_reason'] : null;
         $this->id_unpaid_reason = isset($data['id_unpaid_reason']) ? (int)$data['id_unpaid_reason'] : null;
         $this->is_attend = isset($data['is_attend']) ? (bool)$data['is_attend'] : null;
-        $this->is_balance_owing = isset($data['is_balance_owing']) ? (bool)$data['is_balance_owing'] : null;
-        $this->is_card_expired = isset($data['is_card_expired']) ? (bool)$data['is_card_expired'] : null;
-        $this->is_card_expiring = isset($data['is_card_expiring']) ? (bool)$data['is_card_expiring'] : null;
-        $this->is_contract = isset($data['is_contract']) ? (bool)$data['is_contract'] : null;
-        $this->is_flag = isset($data['is_flag']) ? (bool)$data['is_flag'] : null;
-        $this->is_form_mandatory = isset($data['is_form_mandatory']) ? (bool)$data['is_form_mandatory'] : null;
         $this->is_pass_last_visit = isset($data['is_pass_last_visit']) ? (bool)$data['is_pass_last_visit'] : null;
         $this->is_promotion_expired = isset($data['is_promotion_expired']) ? (bool)$data['is_promotion_expired'] : null;
         $this->is_promotion_hold = isset($data['is_promotion_hold']) ? (bool)$data['is_promotion_hold'] : null;
-        $this->is_unpaid_visit = isset($data['is_unpaid_visit']) ? (bool)$data['is_unpaid_visit'] : null;
-        $this->is_waiver = isset($data['is_waiver']) ? (bool)$data['is_waiver'] : null;
         $this->k_location_visit = isset($data['k_location_visit']) ? (string)$data['k_location_visit'] : null;
         $this->k_visit = isset($data['k_visit']) ? (string)$data['k_visit'] : null;
-        $this->m_balance = isset($data['m_balance']) ? (string)$data['m_balance'] : null;
     }
 }

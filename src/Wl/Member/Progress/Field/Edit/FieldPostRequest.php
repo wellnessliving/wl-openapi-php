@@ -23,6 +23,8 @@ class FieldPostRequest
      *
      * One of the {@link \WlSdk\Wl\Member\Progress\Field\MeasurementSid} constants.
      *
+     * When the field is saved, a unit that is not sent or is empty keeps the saved unit.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Member\Progress\Field\MeasurementSid
      */
@@ -33,6 +35,8 @@ class FieldPostRequest
      *
      * One of the {@link \WlSdk\Wl\Member\Progress\Field\TypeSid} constants.
      *
+     * When the field is saved, a type that is not sent or is empty keeps the saved type.
+     *
      * @var int|null
      * @see \WlSdk\Wl\Member\Progress\Field\TypeSid
      */
@@ -41,12 +45,16 @@ class FieldPostRequest
     /**
      * Whether field is active and should be displayed on page.
      *
+     * When the field is saved, a value that is not sent keeps the saved value.
+     *
      * @var bool|null
      */
     public ?bool $is_active = null;
 
     /**
      * Whether this field is public. If this field is set to `false`, this field is not visible to clients.
+     *
+     * When the field is saved, a value that is not sent keeps the saved value.
      *
      * @var bool|null
      */
@@ -55,12 +63,16 @@ class FieldPostRequest
     /**
      * Whether field value is required for clients.
      *
+     * When the field is saved, a value that is not sent keeps the saved value.
+     *
      * @var bool|null
      */
     public ?bool $is_require = null;
 
     /**
      * Whether field value is required for staffs.
+     *
+     * When the field is saved, a value that is not sent keeps the saved value.
      *
      * @var bool|null
      */
@@ -70,7 +82,11 @@ class FieldPostRequest
      * Field title.
      * Only titles of the custom progress fields can be changed.
      *
-     * `null` If default title should be used.
+     * When the field is saved and the title is sent for a custom field, it is required and must not be empty. A
+     * title
+     * sent for a standard measurement is ignored.
+     *
+     * `null` if the title is not sent: the saved title is kept.
      *
      * @var string|null
      */

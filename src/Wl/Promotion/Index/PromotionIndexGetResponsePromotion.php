@@ -147,6 +147,15 @@ class PromotionIndexGetResponsePromotion
     public ?int $id_program_type = null;
 
     /**
+     * If `true`, clients can buy the pricing option only while booking a service that it pays for. This means it
+     * shouldn't be shown in the store or explorer, but it is offered during booking. Otherwise, this will be
+     * `false`.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_booking_only = null;
+
+    /**
      * If `true`, the pricing option can be sold only by direct link. This means it shouldn't be shown in the store
      * or
      * explorer. Otherwise, this will be `false`.
@@ -228,6 +237,7 @@ class PromotionIndexGetResponsePromotion
         $this->id_program = isset($data['id_program']) ? (int)$data['id_program'] : null;
         $this->id_program_category = isset($data['id_program_category']) ? (int)$data['id_program_category'] : null;
         $this->id_program_type = isset($data['id_program_type']) ? (int)$data['id_program_type'] : null;
+        $this->is_booking_only = isset($data['is_booking_only']) ? (bool)$data['is_booking_only'] : null;
         $this->is_direct_buy_only = isset($data['is_direct_buy_only']) ? (bool)$data['is_direct_buy_only'] : null;
         $this->is_introductory = isset($data['is_introductory']) ? (bool)$data['is_introductory'] : null;
         $this->is_online = isset($data['is_online']) ? (bool)$data['is_online'] : null;

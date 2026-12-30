@@ -55,6 +55,17 @@ class QuizGetRequest
     public ?string $k_service = null;
 
     /**
+     * Key of the service bundle the service is booked in. `null` if the service is booked on its own.
+     *
+     * A bundle that asks its own forms  gives them in place of the forms of the
+     * service, and marks them as a repeat for every service of the bundle but the first (`is_repeat` of
+     * {@link \WlSdk\Wl\Appointment\Book\Quiz\QuizGetResponse::$a_quiz}).
+     *
+     * @var string|null
+     */
+    public ?string $k_service_bundle = null;
+
+    /**
      * User key.
      * Empty if guest.
      *
@@ -73,6 +84,7 @@ class QuizGetRequest
             'k_id' => $this->k_id,
             'k_resource' => $this->k_resource,
             'k_service' => $this->k_service,
+            'k_service_bundle' => $this->k_service_bundle,
             'uid' => $this->uid,
             ],
             static fn ($v) => $v !== null

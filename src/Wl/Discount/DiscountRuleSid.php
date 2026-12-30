@@ -5,9 +5,10 @@ namespace WlSdk\Wl\Discount;
 /**
  * Discount types.
  *
- * Last used ID: 6.
+ * Last used ID: 7.
  *
  * Values:
+ * - 7 (`BUNDLE`): Discount of the service bundle a service is booked as a part of.
  * - 5 (`CART`): Discount for catalog cart.
  * - 4 (`CODE`): Discount by discount code.
  * - 6 (`CUSTOM`): Group of custom discounts applied individually to a purchase item.
@@ -17,6 +18,9 @@ namespace WlSdk\Wl\Discount;
  */
 class DiscountRuleSid
 {
+    /** Discount of the service bundle a service is booked as a part of. */
+    public const BUNDLE = 7;
+
     /** Discount for catalog cart. */
     public const CART = 5;
 

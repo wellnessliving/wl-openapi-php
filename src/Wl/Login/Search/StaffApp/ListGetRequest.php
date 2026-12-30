@@ -25,6 +25,15 @@ class ListGetRequest
     public ?bool $is_franchisee_search_wide = null;
 
     /**
+     * `true` - deactivated clients of the business are found together with the active ones.
+     *
+     * `false` - only active clients of the business are found.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_inactive = null;
+
+    /**
      * The business key number used internally by WellnessLiving.
      *
      * @var string|null
@@ -32,7 +41,7 @@ class ListGetRequest
     public ?string $k_business = null;
 
     /**
-     * The search string. Clients can be matched by name or email.
+     * The search string. Clients can be matched by name, email or phone.
      *
      * At a business with Dynamic ID the live dynamic barcode of a client is still matched first, see
      * {@link \WlSdk\Wl\Login\Search\StaffApp\ListEndpoint}.
@@ -47,6 +56,7 @@ class ListGetRequest
             [
             'is_auto_check_in_ignore' => $this->is_auto_check_in_ignore,
             'is_franchisee_search_wide' => $this->is_franchisee_search_wide,
+            'is_inactive' => $this->is_inactive,
             'k_business' => $this->k_business,
             'text_search' => $this->text_search,
             ],

@@ -81,6 +81,10 @@ class StaffList78GetRequest
     /**
      * Key of appointment which must be ignored when searches available staff.
      *
+     * The appointment that is rescheduled. A staff member who sees the own appointments only gets the list of the
+     * staff member alone, except for an appointment of several staff members where the staff member is one of them
+     * (WL-27036): then every staff member can be picked for every row of the Reschedule drawer.
+     *
      * @var string|null
      */
     public ?string $k_appointment_ignore = null;
@@ -102,7 +106,7 @@ class StaffList78GetRequest
     /**
      * User's timezone.
      *
-     * `null` until initialized or to use location timezone.
+     * `null` until initialized or to use location timezone. An empty string and `0` mean the same.
      *
      * @var string|null
      */

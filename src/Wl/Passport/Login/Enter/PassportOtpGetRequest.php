@@ -23,8 +23,8 @@ class PassportOtpGetRequest
 
     /**
      * Whether OTP code will be sending to user via email.
-     *  `true` if OTP code is sending through phone number,
-     *  `false` if OTP code is sending through email.
+     * `true` if OTP code is sending through phone number,
+     * `false` if OTP code is sending through email.
      *
      * @var bool|null
      */

@@ -36,8 +36,10 @@ class AddonUpdate
      * Replaces the add-ons for the appointment with the provided list, optionally updating the appointment duration.
      *
      * Removes all existing add-ons from the appointment and attaches the provided set in their place.
-     * When add-ons with a duration are included, the appointment end time is recalculated accordingly.
-     * The operation runs inside a database transaction to ensure consistency.
+     *  When add-ons with a duration are included, the appointment end time is recalculated accordingly, and every
+     * staff
+     *  member of the appointment is busy for the new time.
+     *  The operation runs inside a database transaction to ensure consistency.
      *
      * @return AddonUpdatePutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

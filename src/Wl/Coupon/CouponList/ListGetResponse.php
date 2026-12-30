@@ -8,7 +8,9 @@ namespace WlSdk\Wl\Coupon\CouponList;
 class ListGetResponse
 {
     /**
-     * A list of gift cards. Every element has the following keys:
+     * A list of gift cards. The keys in brackets are returned only when {@link
+     * \WlSdk\Wl\Coupon\CouponList\ListEndpoint} is `true`: they
+     * are the setup of the gift card. Every element has the following keys:
      *
      * @var ListGetResponseCoupon[]|null
      */

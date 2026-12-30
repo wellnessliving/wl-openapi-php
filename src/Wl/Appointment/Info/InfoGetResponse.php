@@ -40,6 +40,19 @@ class InfoGetResponse
     public ?InfoGetResponseRepeat $a_repeat = null;
 
     /**
+     * How the request of the appointment was answered and who answered it, or `null` if the appointment was not
+     * requested or its request is not answered yet:
+     *
+     * The first answer counts for every staff member of an appointment of several staff members, so this tells a
+     * staff member who answers later that the request was answered already, by whom and how. It is given to a
+     * staff
+     * member of the business or an administrator only, `null` for a client.
+     *
+     * @var InfoGetResponseRequestAnswer|null
+     */
+    public ?InfoGetResponseRequestAnswer $a_request_answer = null;
+
+    /**
      * List of assets used by this appointment. Each element contains:
      *
      * @var InfoGetResponseResource[]|null
@@ -52,6 +65,14 @@ class InfoGetResponse
      * @var InfoGetResponseShopProductOption[]|null
      */
     public ?array $a_shop_product_option = null;
+
+    /**
+     * Staff members who conduct this appointment: the main staff member first (the one of `uid_staff`), then the
+     * others in their order. Empty if no staff member conducts it (an asset is booked).
+     *
+     * @var string[]|null
+     */
+    public ?array $a_uid_staff_list = null;
 
     /**
      * Preview of the note of the visit of this appointment, as the staff see it when they hover over the
@@ -73,6 +94,28 @@ class InfoGetResponse
      * @var string|null
      */
     public ?string $dt_date_local = null;
+
+    /**
+     * Date and time when the booking was made, in UTC, in MySQL format.
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user, or when the date of the booking is not known.
+     *
+     * @var string|null
+     */
+    public ?string $dtu_book = null;
+
+    /**
+     * The date and time when the appointment was cancelled, in UTC in MySQL format, for example `2026-03-06
+     * 09:00:00`.
+     *
+     * An empty string if the appointment is not cancelled (also if it is marked as a no-show and was not
+     * cancelled),
+     * and if the current user has no staff access to the appointment (a client who reads their own appointment).
+     *
+     * @var string|null
+     */
+    public ?string $dtu_cancel = null;
 
     /**
      * Background color of the appointment on the schedule (RGB).
@@ -129,8 +172,12 @@ class InfoGetResponse
      *
      * `true` if a user marked it: a staff member, or a user who is not an active staff member of the business
      * (then
-     * `text_cancel_name` is `Admin`). `false` if no user marked it, and the automatic attendance tracking did. The
-     * schedule shows the first case as "Marked as ... by ..." and the second one as "Marked as ... via ...".
+     * `text_cancel_name` is `Admin`). `false` if no user marked it: the automatic attendance tracking did, or the
+     * system removed a request of the appointment that was neither approved nor denied (then `text_cancel_name`
+     * says
+     * that the request was not paid or approved in time). The schedule shows the first case as "Marked as ... by
+     * ..."
+     * and the second one as "Marked as ... via ...".
      *
      * Also `false` if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
      * current
@@ -220,11 +267,29 @@ class InfoGetResponse
     public ?string $k_staff = null;
 
     /**
+     * Who made the booking, as plain text, the same as the class roster shows it.
+     *
+     * The full name of the staff member, the client or the relative who booked, or a label such as `AI`,
+     * `GymPass`,
+     * `System` or `Admin`. The labels are translated into the language of the user.
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user.
+     *
+     * @var string|null
+     */
+    public ?string $text_book_by = null;
+
+    /**
      * Who marked the appointment as cancelled or as a no-show, translated to the language of the current user.
      *
      * The full name of the staff member who marked it. `Admin` if the user who marked it is not an active staff
      * member
-     * of the business. `automatic attendance tracking` if no user marked it (see `is_cancel_staff`).
+     * of the business. If no user marked it (see `is_cancel_staff`): `automatic removal of a request that was not
+     * paid
+     * or approved in time` if the system removed a request of the appointment that was neither approved nor
+     * denied,
+     * and `automatic attendance tracking` otherwise.
      *
      * An empty string if the appointment is not marked as cancelled (early or late) or as a no-show, and if the
      * current user has no staff access to the appointment (a client who reads their own appointment).
@@ -271,6 +336,17 @@ class InfoGetResponse
     public ?string $uid_appointment = null;
 
     /**
+     * User who made the booking.
+     *
+     *
+     * Returned only to staff with the privilege to view the appointment.
+     * `null` for every other user, or when the booking has no author (a booking of the system or an import).
+     *
+     * @var string|null
+     */
+    public ?string $uid_book = null;
+
+    /**
      * Staff member who conducts this appointment.
      *
      * @var string|null
@@ -279,7 +355,7 @@ class InfoGetResponse
 
     /**
      * The absolute URL of the profile of the staff member named in `text_cancel_name`, for example
-     * `https://example.com/rs/staff-edit.html?k_staff=12345`.
+     * `https://example.com/rs/staff-edit.html?uid_staff=12345`.
      *
      * An empty string if `text_cancel_name` is not the name of an active staff member of the business, if the
      * appointment is not marked as cancelled (early or late) or as a no-show, and if the current user has no staff
@@ -295,10 +371,14 @@ class InfoGetResponse
         $this->a_previous = isset($data['a_previous']) ? new InfoGetResponsePrevious((array)$data['a_previous']) : null;
         $this->a_question = isset($data['a_question']) ? array_map(static fn ($item) => new InfoGetResponseQuestion((array)$item), (array)$data['a_question']) : null;
         $this->a_repeat = isset($data['a_repeat']) ? new InfoGetResponseRepeat((array)$data['a_repeat']) : null;
+        $this->a_request_answer = isset($data['a_request_answer']) ? new InfoGetResponseRequestAnswer((array)$data['a_request_answer']) : null;
         $this->a_resource = isset($data['a_resource']) ? array_map(static fn ($item) => new InfoGetResponseResource((array)$item), (array)$data['a_resource']) : null;
         $this->a_shop_product_option = isset($data['a_shop_product_option']) ? array_map(static fn ($item) => new InfoGetResponseShopProductOption((array)$item), (array)$data['a_shop_product_option']) : null;
+        $this->a_uid_staff_list = isset($data['a_uid_staff_list']) ? (array)$data['a_uid_staff_list'] : null;
         $this->a_visit_note = isset($data['a_visit_note']) ? new InfoGetResponseVisitNote((array)$data['a_visit_note']) : null;
         $this->dt_date_local = isset($data['dt_date_local']) ? (string)$data['dt_date_local'] : null;
+        $this->dtu_book = isset($data['dtu_book']) ? (string)$data['dtu_book'] : null;
+        $this->dtu_cancel = isset($data['dtu_cancel']) ? (string)$data['dtu_cancel'] : null;
         $this->i_color_background = isset($data['i_color_background']) ? (int)$data['i_color_background'] : null;
         $this->i_color_border = isset($data['i_color_border']) ? (int)$data['i_color_border'] : null;
         $this->i_duration = isset($data['i_duration']) ? (int)$data['i_duration'] : null;
@@ -316,11 +396,13 @@ class InfoGetResponse
         $this->k_service_category = isset($data['k_service_category']) ? (string)$data['k_service_category'] : null;
         $this->k_session_pass = isset($data['k_session_pass']) ? (string)$data['k_session_pass'] : null;
         $this->k_staff = isset($data['k_staff']) ? (string)$data['k_staff'] : null;
+        $this->text_book_by = isset($data['text_book_by']) ? (string)$data['text_book_by'] : null;
         $this->text_cancel_name = isset($data['text_cancel_name']) ? (string)$data['text_cancel_name'] : null;
         $this->text_cancel_reason = isset($data['text_cancel_reason']) ? (string)$data['text_cancel_reason'] : null;
         $this->text_phone = isset($data['text_phone']) ? (string)$data['text_phone'] : null;
         $this->text_title = isset($data['text_title']) ? (string)$data['text_title'] : null;
         $this->uid_appointment = isset($data['uid_appointment']) ? (string)$data['uid_appointment'] : null;
+        $this->uid_book = isset($data['uid_book']) ? (string)$data['uid_book'] : null;
         $this->uid_staff = isset($data['uid_staff']) ? (string)$data['uid_staff'] : null;
         $this->url_cancel_staff = isset($data['url_cancel_staff']) ? (string)$data['url_cancel_staff'] : null;
     }

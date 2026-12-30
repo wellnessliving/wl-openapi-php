@@ -109,7 +109,7 @@ class TicketListGetResponseOrder
      * Amount refunded for the tickets of the order, with the currency {@link
      * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}.
      * The refunds include their taxes, see `m_tax_refund`. A refunded surcharge and a refunded tip are not
-     * included. Decimal string.
+     * included: the refunded surcharge is `m_surcharge_refund`. Decimal string.
      *
      * @var string|null
      */
@@ -131,12 +131,23 @@ class TicketListGetResponseOrder
 
     /**
      * Surcharge taken for the purchase of the order. `0` if there is none. Decimal string. It is the surcharge
-     * taken at the sale, and a refund of the surcharge does not change it: whether it is left to refund is told by
-     * `is_refundable`.
+     * taken at the sale, and a refund of the surcharge does not change it: the refunded surcharge is told by
+     * `m_surcharge_refund`, and whether anything is left to refund is told by `is_refundable`.
      *
      * @var string|null
      */
     public ?string $m_surcharge = null;
+
+    /**
+     * Surcharge refunded so far for the purchase of the order, the card and the ACH surcharge together: the sum
+     * of all refunds of the purchase, with the currency {@link
+     * \WlSdk\Wl\Ticket\TicketListGetResponse::$k_currency}. `0.00` if none. Never
+     * more than `m_surcharge`, because a refund does not allow refunding more surcharge than is left. A refunded
+     * tip is not included. Decimal string.
+     *
+     * @var string|null
+     */
+    public ?string $m_surcharge_refund = null;
 
     /**
      * Taxes of the tickets of the order, with the currency {@link
@@ -253,6 +264,7 @@ class TicketListGetResponseOrder
         $this->m_refund = isset($data['m_refund']) ? (string)$data['m_refund'] : null;
         $this->m_subtotal = isset($data['m_subtotal']) ? (string)$data['m_subtotal'] : null;
         $this->m_surcharge = isset($data['m_surcharge']) ? (string)$data['m_surcharge'] : null;
+        $this->m_surcharge_refund = isset($data['m_surcharge_refund']) ? (string)$data['m_surcharge_refund'] : null;
         $this->m_tax = isset($data['m_tax']) ? (string)$data['m_tax'] : null;
         $this->m_tax_refund = isset($data['m_tax_refund']) ? (string)$data['m_tax_refund'] : null;
         $this->m_total = isset($data['m_total']) ? (string)$data['m_total'] : null;

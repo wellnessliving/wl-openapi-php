@@ -5,7 +5,7 @@ namespace WlSdk;
 /**
  * Manages identifiers of user activity.
  *
- * Last ID: 64.
+ * Last ID: 71. The IDs 6 and 9 belonged to the types "favorite staff" removed in wl-88041 and are not given again.
  *
  * Values:
  * - 27 (`APPOINTMENT_BOOK`): Client books an appointment.
@@ -36,11 +36,33 @@ namespace WlSdk;
  * - 19 (`FACEBOOK_DISCONNECT`): Client disconnected his Facebook account.
  * - 4 (`FAVORITE_ADD_CLASS`): Client added a class to favorites.
  * - 5 (`FAVORITE_ADD_LOCATION`): Client added a location to favorites.
- * - 6 (`FAVORITE_ADD_STAFF`): Client added a staff member to favorites.
  * - 7 (`FAVORITE_REMOVE_CLASS`): Client removed a class from favorites.
  * - 8 (`FAVORITE_REMOVE_LOCATION`): Client removed a location from favorites.
- * - 9 (`FAVORITE_REMOVE_STAFF`): Client removed a staff member from favorites.
  * - 10 (`FRIEND_ADD`): Client added a friend.
+ * - 70 (`GUEST_PASS_EXPIRE`): A guest pass invitation sent by the client expired: the guest did not claim it, or
+ * claimed it and did not visit
+ *   before the expiration.
+ *
+ *   Written on the feed of the owner of the guest pass.
+ * - 69 (`GUEST_PASS_REDEEM_GUEST`): The client redeemed a guest pass sent by another client.
+ *
+ *   Written on the feed of the guest.
+ * - 68 (`GUEST_PASS_REDEEM_HOST`): The guest redeemed a guest pass sent by the client.
+ *
+ *   Written on the feed of the owner of the guest pass.
+ * - 66 (`GUEST_PASS_REVOKE_MANUAL`): A guest pass invitation sent by the client was revoked by a person: a staff
+ * member or the client.
+ *
+ *   Written on the feed of the owner of the guest pass.
+ * - 67 (`GUEST_PASS_REVOKE_SYSTEM`): A guest pass invitation sent by the client was revoked by the system: a renewal,
+ * a hold, a transfer or another
+ *   change of the membership, a change of the purchase option, a cancellation of the visit.
+ *
+ *   Written on the feed of the owner of the guest pass.
+ * - 65 (`GUEST_PASS_SEND`): The client sent a guest pass invitation, or a staff member sent it on behalf of the
+ * client.
+ *
+ *   Written on the feed of the owner of the guest pass.
  * - 32 (`GYM_VISIT`): Client made a gym visit.
  * - 14 (`INVITE_SEND`): Client sent an invite.
  * - 57 (`LEAD_STAGE_AUTOMATION`): Lead stage was changed by an automation step.
@@ -158,20 +180,32 @@ class RsLoginActivityTypeSid
     /** Client added a location to favorites. */
     public const FAVORITE_ADD_LOCATION = 5;
 
-    /** Client added a staff member to favorites. */
-    public const FAVORITE_ADD_STAFF = 6;
-
     /** Client removed a class from favorites. */
     public const FAVORITE_REMOVE_CLASS = 7;
 
     /** Client removed a location from favorites. */
     public const FAVORITE_REMOVE_LOCATION = 8;
 
-    /** Client removed a staff member from favorites. */
-    public const FAVORITE_REMOVE_STAFF = 9;
-
     /** Client added a friend. */
     public const FRIEND_ADD = 10;
+
+    /** A guest pass invitation sent by the client expired: the guest did not claim it, or claimed it and did not visit */
+    public const GUEST_PASS_EXPIRE = 70;
+
+    /** The client redeemed a guest pass sent by another client. */
+    public const GUEST_PASS_REDEEM_GUEST = 69;
+
+    /** The guest redeemed a guest pass sent by the client. */
+    public const GUEST_PASS_REDEEM_HOST = 68;
+
+    /** A guest pass invitation sent by the client was revoked by a person: a staff member or the client. */
+    public const GUEST_PASS_REVOKE_MANUAL = 66;
+
+    /** A guest pass invitation sent by the client was revoked by the system: a renewal, a hold, a transfer or another */
+    public const GUEST_PASS_REVOKE_SYSTEM = 67;
+
+    /** The client sent a guest pass invitation, or a staff member sent it on behalf of the client. */
+    public const GUEST_PASS_SEND = 65;
 
     /** Client made a gym visit. */
     public const GYM_VISIT = 32;

@@ -34,6 +34,32 @@ class Skin
     }
 
     /**
+     * Saves the given values of the client application skin of the business.
+     *
+     * Changes the given elements of the White Label Achieve app customization of the business and keeps the other
+     * elements as they are. The answer is the answer of `get()`, except that {@link
+     * \WlSdk\Wl\Skin\Application\SkinGetResponse::$a_skin}
+     * is the skin of the business just saved.
+     *
+     * The values of the sign-in screen and the URLs of the application in the stores may be changed by a
+     * `WellnessLiving` administrator only. Images are not saved here: they are uploaded by their own APIs.
+     *
+     * Where the business has a White Label plan and the URLs of its application in both stores are set, a change
+     * of
+     * the name, the icon or the splash screen of the application bills the customization fee. Such a change is
+     * refused
+     * unless {@link \WlSdk\Wl\Skin\Application\Skin} is `true`; the error names the fee.
+     *
+     * @return SkinPostResponse
+     * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
+     * @throws \RuntimeException On network or cURL error.
+     */
+    public function post(SkinPostRequest $request): SkinPostResponse
+    {
+        return new SkinPostResponse($this->client->request('/Wl/Skin/Application/Skin.json', $request->params(), 'POST'));
+    }
+
+    /**
      * Reset customisation form of client application.
      *
      * Resets the Achieve app customization skin to default values for the given business.

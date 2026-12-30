@@ -21,8 +21,8 @@ class AppointmentRequest
      * Confirms or denies the appointment.
      *
      * When `is_repeat` is `true`, applies the same confirmation or denial to every not yet
-     *  answered instance of the recurring appointment, otherwise only the given appointment is
-     *  affected. When `id_place` is the backend, the current user must have access to the business.
+     * answered instance of the recurring appointment, otherwise only the given appointment is
+     * affected. When `id_place` is the backend, the current user must have access to the business.
      *
      * @return AppointmentRequestPostResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.

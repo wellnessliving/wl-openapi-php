@@ -16,6 +16,12 @@ class SkinPostRequest
      * Key is full name of the skin field, it is separated string containing field name and element name.
      *
      * Value is new field value.
+     * The keys that a skin accepts, with their stored values, are listed by `a_field` of
+     * `get()`.
+     *
+     * The deprecated option `a_staff` of the field `filter-show` of the skin of a schedule widget, by staff keys,
+     * is
+     * still taken: it is saved as the option `a_uid_staff`, by user keys.
      *
      * @var array|null
      */

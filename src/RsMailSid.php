@@ -13,7 +13,7 @@ namespace WlSdk;
  *
  * Pay attention that all `\MailPrioritySid` must start with backslash.
  *
- * Last used ID: 236.
+ * Last used ID: 240.
  *
  * Values:
  * - 220 (`ABANDONED_CHECKOUT`): Sent when a client abandons a checkout (used in automations).
@@ -45,6 +45,12 @@ namespace WlSdk;
  * - 131 (`APPOINTMENT_REPEAT_CANCEL_USER`): Sends one email to a client when several sessions of one or several
  * appointments or single session of recurring
  *   appointment were canceled by a client.
+ * - 240 (`APPOINTMENT_REPEAT_ENDING_STAFF`): Sends one email to a staff member with the recurring appointment series
+ * of clients whose last session comes within the
+ *   number of days set in Email Send Rules, once a day at 8:00 in the time zone of the business.
+ * - 239 (`APPOINTMENT_REPEAT_SKIP_STAFF`): Sends one email to a staff member with the dates of recurring appointments
+ * that could not be booked and the series that
+ *   stopped booking, once a day at 8:00 in the time zone of the business.
  * - 200 (`APPOINTMENT_REQUEST_AI`): Sent to staff when the AI Agent receives an appointment request.
  * - 88 (`APPOINTMENT_REQUEST_DENY`): Requested appointment has been denied.
  *
@@ -148,6 +154,11 @@ namespace WlSdk;
  * - 62 (`BOOK_REMIND_ENROLLMENT`): Enrollment Reminder.
  *
  *   Sent to the client reminding about an upcoming enrollment.
+ * - 234 (`BOOK_REMIND_SERVICE_LIST_USER`): Multiple Appointment Reminder (Client).
+ *
+ *   Sent to remind the client about all of their appointments on the same day, in one message. It is sent instead
+ *   of several appointment reminders, when the client has several appointments on the same day. It is off by
+ *   default. The time of sending comes from the schedule of {@link \WlSdk\RsMailSid}.
  * - 27 (`BOOK_REMIND_SERVICE_STAFF`): Appointment Reminder - Staff.
  *
  *   Sent to the staff member reminding them about an upcoming appointment.
@@ -260,6 +271,10 @@ namespace WlSdk;
  *   It is sent only when this staff is a substitution.
  * - 161 (`CLASSES_VIDEO_PUBLISH`): Sent to the client after a video uploaded to an attendance list is published.
  * - 221 (`CLIENT_BIRTHDAY`): Automated marketing email sent on the client's birthday.
+ * - 238 (`CLIENT_MADE_REFERRAL`): Sent to a client who referred another client (used in automations: the trigger
+ * "Client made a referral").
+ * - 237 (`CLIENT_REFERRED`): Sent to a client who was referred by another client (used in automations: the trigger
+ * "Client was referred").
  * - 98 (`CONTRACT_COPY`): Send a copy of contract.
  * - 84 (`COUPON_PURCHASE`): Sent after purchase of coupon.
  * - 129 (`EVENT_BOOK_SESSION_CLIENT`): Enrollment Session(s) Booking Confirmation.
@@ -318,6 +333,8 @@ namespace WlSdk;
  *   Sent if the client does not show up to an enrollment that they have reserved.
  * - 159 (`LOGIN_PURCHASE_ACCOUNT`): Billed to Account. Sent to the client when any purchase was billed to their
  * account balance.
+ * - 235 (`LOGIN_RANK_READY_STAFF`): Sent to a staff member when a client has met the criteria for promotion to the
+ * next belt.
  * - 50 (`LOGIN_RETENTION`): Sent to a client when they haven't visited in a set number of days,
  *   but still have an active pass or membership.
  *   Client Retention send only for active members {@link \WlSdk\Wl\Login\Type\SystemSid} and custom client types.
@@ -362,29 +379,19 @@ namespace WlSdk;
  *   US bank debit) fails after the purchase, so that the studio knows that the client owes the amount again.
  *
  *   The class of the email is `Thoth\WlPay\Bank\Fail\Studio\Mail` of SAL, see {@link \WlSdk\RsMailSid}. It is a
- *   text and not a `@see` link for the reason told at {@link \WlSdk\RsMailSid}.
+ *   text here and not a `@see` link: SAL is released after the monolith, and a link to a class that does not exist yet
+ *   fails the documentation check of this class.
  * - 228 (`PAY_DISPUTE_FUNDS_FAIL`): Funds of a Stripe dispute must be moved by hand.
  *
  *   Sent to Finance when the recovery of the amount from the studio (the transfer reversal) or the repayment to the
  *   studio after a won dispute failed.
- *
- *   The class of the email is `Thoth\WlPay\Dispute\Finance\Mail` of SAL, see {@link \WlSdk\RsMailSid}. It is a
- *   text here and not a `@see` link: SAL is released after the monolith, and a link to a class that does not exist yet
- *   fails the documentation check of this class. TODO WL-96921: replace the text with the links to this class and to
- *   its methods that load the data and the information of the email when SAL is on every production.
  * - 229 (`PAY_DISPUTE_STUDIO`): A client disputed a payment to the studio.
  *
  *   Sent to the owners of the studio when a client's bank takes back a payment (a chargeback).
- *
- *   The class of the email is `Thoth\WlPay\Dispute\Studio\Mail` of SAL, see {@link \WlSdk\RsMailSid}. TODO wl-86945:
- *   replace the text with the links when SAL is on every production, as in {@link \WlSdk\RsMailSid}.
  * - 230 (`PAY_DISPUTE_SUPPORT`): A chargeback that Smart Disputes does not take must be contested by Support.
  *
  *   Sent to the group mailbox of Support when a client's bank takes back a payment and Stripe does not submit the
  *   evidence itself, with the response deadline. The mail to the studio says that Support contests such a dispute.
- *
- *   The class of the email is `Thoth\WlPay\Dispute\Support\Mail` of SAL, see {@link \WlSdk\RsMailSid}. TODO wl-86945:
- *   replace the text with the links when SAL is on every production, as in {@link \WlSdk\RsMailSid}.
  * - 181 (`PAY_TRANSACTION_FAIL`): Transaction failed.
  *
  *   Sent to support whenever transaction fails.
@@ -473,7 +480,7 @@ namespace WlSdk;
  *   Sent to the client after they purchase an introductory offer.
  *
  *   Whether delay sending email after purchasing is set to 0 the introductory email will be delayed 5 - 10 minutes
- *    to allow for client group recalculation to occur .
+ *   to allow for client group recalculation to occur .
  * - 108 (`PURCHASE_REFUND`): Send refund receipt.
  * - 172 (`QUIZ_FORM_SUBMITTION`): Quiz form submission - Client.
  *
@@ -485,6 +492,8 @@ namespace WlSdk;
  * - 173 (`QUIZ_NOTIFICATION_REMIND`): Quiz submitted - Staff.
  *
  *   Send to a staff member informing them of a reminder.
+ * - 232 (`QUIZ_RESPONSE_SUBMIT`): Sent to a client after they submitted a form (used in automations: the trigger "Form
+ * submitted").
  * - 177 (`REPORT_EXPORT`): Email to wellnessliving team when businesses perform actions which is exporting data
  *   that indicate that they are making steps to cancel their WL account.
  * - 38 (`REVIEW_ADD`): New Customer Review - Staff.
@@ -504,6 +513,7 @@ namespace WlSdk;
  * - 196 (`STAFF_CALLBACK_REQUEST`): Notifies staff when CAASI captures a client request for a staff connect,
  *   including their contact details and any relevant notes from the conversation.
  * - 104 (`TASK_ASSIGN`): Sends when task assigned to staff.
+ * - 233 (`TASK_REMIND`): Sends to a staff member to remind them that a task is due soon.
  * - 99 (`TERM_COPY`): Send a copy of waiver.
  * - 225 (`TICKET_PURCHASE`): Sent after a ticketed event is purchased.
  *
@@ -583,6 +593,12 @@ class RsMailSid
 
     /** Sends one email to a client when several sessions of one or several appointments or single session of recurring */
     public const APPOINTMENT_REPEAT_CANCEL_USER = 131;
+
+    /** Sends one email to a staff member with the recurring appointment series of clients whose last session comes within the */
+    public const APPOINTMENT_REPEAT_ENDING_STAFF = 240;
+
+    /** Sends one email to a staff member with the dates of recurring appointments that could not be booked and the series that */
+    public const APPOINTMENT_REPEAT_SKIP_STAFF = 239;
 
     /** Sent to staff when the AI Agent receives an appointment request. */
     public const APPOINTMENT_REQUEST_AI = 200;
@@ -670,6 +686,9 @@ class RsMailSid
 
     /** Enrollment Reminder. */
     public const BOOK_REMIND_ENROLLMENT = 62;
+
+    /** Multiple Appointment Reminder (Client). */
+    public const BOOK_REMIND_SERVICE_LIST_USER = 234;
 
     /** Appointment Reminder - Staff. */
     public const BOOK_REMIND_SERVICE_STAFF = 27;
@@ -827,6 +846,12 @@ class RsMailSid
     /** Automated marketing email sent on the client's birthday. */
     public const CLIENT_BIRTHDAY = 221;
 
+    /** Sent to a client who referred another client (used in automations: the trigger "Client made a referral"). */
+    public const CLIENT_MADE_REFERRAL = 238;
+
+    /** Sent to a client who was referred by another client (used in automations: the trigger "Client was referred"). */
+    public const CLIENT_REFERRED = 237;
+
     /** Send a copy of contract. */
     public const CONTRACT_COPY = 98;
 
@@ -931,6 +956,9 @@ class RsMailSid
 
     /** Billed to Account. Sent to the client when any purchase was billed to their account balance. */
     public const LOGIN_PURCHASE_ACCOUNT = 159;
+
+    /** Sent to a staff member when a client has met the criteria for promotion to the next belt. */
+    public const LOGIN_RANK_READY_STAFF = 235;
 
     /** Sent to a client when they haven't visited in a set number of days, */
     public const LOGIN_RETENTION = 50;
@@ -1082,6 +1110,9 @@ class RsMailSid
     /** Quiz submitted - Staff. */
     public const QUIZ_NOTIFICATION_REMIND = 173;
 
+    /** Sent to a client after they submitted a form (used in automations: the trigger "Form submitted"). */
+    public const QUIZ_RESPONSE_SUBMIT = 232;
+
     /** Email to wellnessliving team when businesses perform actions which is exporting data */
     public const REPORT_EXPORT = 177;
 
@@ -1114,6 +1145,9 @@ class RsMailSid
 
     /** Sends when task assigned to staff. */
     public const TASK_ASSIGN = 104;
+
+    /** Sends to a staff member to remind them that a task is due soon. */
+    public const TASK_REMIND = 233;
 
     /** Send a copy of waiver. */
     public const TERM_COPY = 99;

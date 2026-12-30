@@ -16,8 +16,8 @@ namespace WlSdk\Wl\Design;
  * - 8 (`EARLY_CANCELED`): Early cancel activity list icon.
  * - 6 (`GYM_VISIT`): Signs that session or pass is a gym visit connected.
  * - 9 (`LATE_CANCELED`): Late cancel activity list icon.
- * - 2 (`NOTE`): Piece of paper with the curved end for different text notes.
  * - 10 (`NO_SHOW`): No show at visit activity list icon.
+ * - 2 (`NOTE`): Piece of paper with the curved end for different text notes.
  * - 1 (`SOAP`): Paper with medical symbolic for medical notes.
  * - 11 (`SPA_CLOCK`): Clock activity list icon in SPA application.
  */
@@ -44,11 +44,11 @@ class IconSid
     /** Late cancel activity list icon. */
     public const LATE_CANCELED = 9;
 
-    /** Piece of paper with the curved end for different text notes. */
-    public const NOTE = 2;
-
     /** No show at visit activity list icon. */
     public const NO_SHOW = 10;
+
+    /** Piece of paper with the curved end for different text notes. */
+    public const NOTE = 2;
 
     /** Paper with medical symbolic for medical notes. */
     public const SOAP = 1;

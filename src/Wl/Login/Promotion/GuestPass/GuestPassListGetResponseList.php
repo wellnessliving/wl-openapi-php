@@ -57,6 +57,16 @@ class GuestPassListGetResponseList
     public ?bool $has_service = null;
 
     /**
+     * `true` if the client keeps the guest passes that are left of a session pass whose guest passes were turned
+     * off. They
+     * are not renewed. Such a guest pass has no period and no reset date, and `i_limit` is the number that is
+     * left.
+     *
+     * @var bool|null
+     */
+    public ?bool $is_kept = null;
+
+    /**
      * `true` if regional access is enabled for the guest pass, i.e. it may be redeemed at other
      * businesses within the franchise region, not only the business that granted it.
      *
@@ -234,6 +244,7 @@ class GuestPassListGetResponseList
         $this->can_send = isset($data['can_send']) ? (bool)$data['can_send'] : null;
         $this->dl_reset = isset($data['dl_reset']) ? (string)$data['dl_reset'] : null;
         $this->has_service = isset($data['has_service']) ? (bool)$data['has_service'] : null;
+        $this->is_kept = isset($data['is_kept']) ? (bool)$data['is_kept'] : null;
         $this->is_regional = isset($data['is_regional']) ? (bool)$data['is_regional'] : null;
         $this->i_cap_day = isset($data['i_cap_day']) ? (int)$data['i_cap_day'] : null;
         $this->i_limit = isset($data['i_limit']) ? (int)$data['i_limit'] : null;

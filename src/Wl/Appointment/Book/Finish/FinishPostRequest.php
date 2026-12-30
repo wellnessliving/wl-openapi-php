@@ -21,7 +21,7 @@ class FinishPostRequest
 
     /**
      * Data to create new user.
-     * Specify this if `uid` is empty.
+     * Specify this if {@link \WlSdk\Wl\Appointment\Book\Finish\Finish} is empty.
      * Must contain the following keys:
      *
      * @var array|null
@@ -72,7 +72,7 @@ class FinishPostRequest
     /**
      * Key of timezone.
      *
-     * `null` if not set then use default timezone client.
+     * `null` if not set then use default timezone client. An empty string and `0` mean the same.
      *
      * @var string|null
      */
@@ -103,6 +103,12 @@ class FinishPostRequest
 
     /**
      * Information for sending an appointment notification.
+     *
+     * The staff application sends every key of this list; a request of a client sends the channels of the
+     * notification - `is_mail`, `is_push` and `is_sms` - and every other key is refused with the error
+     * `notification-backend-only`, because the text of a notification, the file of the calendar and the tracking
+     * of
+     * a campaign are set in the staff application only.
      *
      * @var array|null
      */

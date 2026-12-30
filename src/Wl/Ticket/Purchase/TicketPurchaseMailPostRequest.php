@@ -14,7 +14,9 @@ class TicketPurchaseMailPostRequest
     /**
      * Email to send the tickets to instead of the email of the buyer.
      *
-     * Empty to send the email to the buyer.
+     * Empty to send the email to the buyer. For a purchase of a guest, empty to send the email to the address that
+     * the
+     * guest gave when buying.
      *
      * @var string|null
      */

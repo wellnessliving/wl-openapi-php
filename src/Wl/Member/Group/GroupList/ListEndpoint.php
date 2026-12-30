@@ -38,6 +38,7 @@ otherwise filters result according to `$a_member_group_select`.
      *
      * Saves the display order of member groups for the business using the positions supplied in
      * `$a_member_group_order`, verifying that all specified group keys belong to the business before writing.
+     * Requires the privilege to manage client groups.
      *
      * @return ListEndpointPutResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
@@ -51,7 +52,8 @@ otherwise filters result according to `$a_member_group_select`.
     /**
      * Removes groups.
      *
-     * Deletes specified groups and associated search templates.
+     * Deletes specified groups and associated search templates, deletes the related groups on Brivo and writes the
+     * removal of each group into the group log. Requires the privilege to manage client groups.
      *
      * @return ListEndpointDeleteResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
