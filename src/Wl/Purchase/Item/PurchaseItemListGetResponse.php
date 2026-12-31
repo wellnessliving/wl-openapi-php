@@ -59,12 +59,33 @@ class PurchaseItemListGetResponse
     /**
      * Discount amount.
      *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false`, it is zero for a payment of a payment plan,
+     * because the
+     * subtotal of such a payment is given after the discount. The first payment taken at checkout is such a
+     * payment
+     * unless {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is {@link
+     * \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid}.
+     *
      * @var string|null
      */
     public ?string $m_discount = null;
 
     /**
      * Subtotal amount.
+     *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `true`, it is the sum of the prices of all items
+     * before the discount,
+     * with the appointment tips.
+     *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false`, it is the sum of the prices of the items
+     * before the discount
+     * and of the late payment fee. The appointment tips are in {@link
+     * \WlSdk\Wl\Purchase\Item\PurchaseItemListGetResponse::$m_tip}, the surcharge is in
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemListGetResponse::$m_surcharge}. For a payment of a payment plan
+     * it is the share of this payment: its
+     * amount without the surcharge, the tax and the tips. The first payment taken at checkout is such a payment
+     * unless
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is {@link \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid}.
      *
      * @var string|null
      */
@@ -82,6 +103,11 @@ class PurchaseItemListGetResponse
     /**
      * Tax amount.
      *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false`, for a payment of a payment plan it is the
+     * share of this
+     * payment in the taxes of the plan. The first payment taken at checkout is such a payment unless
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is {@link \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid}.
+     *
      * @var string|null
      */
     public ?string $m_tax = null;
@@ -89,12 +115,30 @@ class PurchaseItemListGetResponse
     /**
      * Tips amount.
      *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `true`, it has only the tip added to the purchase as
+     * a whole.
+     *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false`, it also has the tips purchased as items, the
+     * appointment
+     * tips. For a payment of a payment plan it is the share of this payment in the tip added to the purchase paid
+     * by
+     * the plan, and the tip added to this payment itself; an appointment tip paid by the plan stays in
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemListGetResponse::$m_subtotal}. The first payment taken at
+     * checkout is such a payment unless
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is {@link \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid}.
+     *
      * @var string|null
      */
     public ?string $m_tip = null;
 
     /**
      * Total amount.
+     *
+     * If {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false` and the first payment of a payment plan was
+     * taken at checkout,
+     * it is the amount of this payment with the surcharge, unless {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList}
+     * is
+     * {@link \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid}.
      *
      * @var string|null
      */

@@ -42,7 +42,10 @@ class GuestPassGetResponseGuestPass
     public ?bool $can_send = null;
 
     /**
-     * Date on which the pass resets or expires, in MySQL date format.
+     * Date on which the pass resets or expires, in MySQL date format. It is the nearest of the next reset, the end
+     * and the termination of the host. The reset of a renewal is shown on the day after the end of the host, and
+     * the
+     * reset of a payment on the day before the payment.
      * `null` if no expiry date is determined.
      *
      * @var string|null
@@ -155,7 +158,7 @@ class GuestPassGetResponseGuestPass
     public ?bool $is_expire_note = null;
 
     /**
-     * `true` if the remaining count resets on `dl_reset`;
+     * `true` if the remaining count resets on `dl_reset`, whatever the reset type is;
      * `false` if the pass expires on that date.
      *
      * @var bool|null
