@@ -7,11 +7,11 @@ class PurchaseItemListGetRequest
     /**
      * Accounting method selected in the All Sales report from which the purchase is opened.
      *
-     * It matters only when {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false` and the first payment of a
-     * payment plan was
-     * taken at checkout of the purchase: with {@link \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid} the amounts
-     * are those of the whole
-     * purchase, with any other method they are those of the first payment only.
+     * It matters only when {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `false` and the purchase has a
+     * payment plan and money
+     * was paid at its checkout, usually the first payment of the plan: with {@link
+     * \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid} the amounts
+     * are those of the whole purchase, with any other method they are those of the money paid at checkout only.
      *
      * @var int|null
      * @see \WlSdk\Wl\Report\Filter\Purchase\AccrualCashSid

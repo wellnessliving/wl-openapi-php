@@ -8,16 +8,16 @@ namespace WlSdk\Wl\Achieve\Eligibility\Api;
 class EligibilityGetResponse
 {
     /**
-     * The minimum age in years applied to the answer, or `null` if the age rule did not run.
+     * The facts about the client and the business, or `null` when the client does not pass the platform rules.
      *
-     * @var int|null
+     * @var EligibilityGetResponseFact|null
      */
-    public ?int $i_age_min = null;
+    public ?EligibilityGetResponseFact $a_fact = null;
 
     /**
-     * The reason the client is not eligible, the identifier of one {@link
-     * \WlSdk\Wl\Achieve\Eligibility\EligibilityReasonEnum} case, or `null` when
-     * the client is eligible.
+     * The reason the client does not pass the platform rules, the identifier of one {@link
+     * \WlSdk\Wl\Achieve\Eligibility\EligibilityReasonEnum} case,
+     * or `null` when the client passes it.
      *
      * @var int|null
      * @see \WlSdk\Wl\Achieve\Eligibility\EligibilityReasonEnum
@@ -25,24 +25,17 @@ class EligibilityGetResponse
     public ?int $id_reason = null;
 
     /**
-     * `true` if the offer may be shown to the client, `false` otherwise.
+     * `true` if the client passes the platform rules, `false` if no health offer may be shown to the client at
+     * all.
      *
      * @var bool|null
      */
     public ?bool $is_eligible = null;
 
-    /**
-     * The version of the offer policy's rule set used for the answer, or `null` if no policy could be loaded.
-     *
-     * @var string|null
-     */
-    public ?string $s_policy_version = null;
-
     public function __construct(array $data)
     {
-        $this->i_age_min = isset($data['i_age_min']) ? (int)$data['i_age_min'] : null;
+        $this->a_fact = isset($data['a_fact']) ? new EligibilityGetResponseFact((array)$data['a_fact']) : null;
         $this->id_reason = isset($data['id_reason']) ? (int)$data['id_reason'] : null;
         $this->is_eligible = isset($data['is_eligible']) ? (bool)$data['is_eligible'] : null;
-        $this->s_policy_version = isset($data['s_policy_version']) ? (string)$data['s_policy_version'] : null;
     }
 }

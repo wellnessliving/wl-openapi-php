@@ -12,7 +12,7 @@ class PurchaseItemListGetResponsePurchaseItem
     public ?string $m_price = null;
 
     /**
-     * Item title. For a later payment of a payment plan it is "Payment plan: " and
+     * Item title. For a later payment of a payment plan it is `Payment plan: ` and
      * the titles of the items paid by the plan, without their counts.
      * This key doesn't returned when {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} is `true`
      *

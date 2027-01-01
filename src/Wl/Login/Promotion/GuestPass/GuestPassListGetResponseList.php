@@ -45,7 +45,9 @@ class GuestPassListGetResponseList
      * Date on which the pass resets or expires, in MySQL date format. It is the nearest of the next reset, the end
      * and the termination of the host. The reset of a renewal is shown on the day after the end of the host, and
      * the
-     * reset of a payment on the day before the payment.
+     * reset of a payment on the day before the payment. There is one exception: the termination is the first day
+     * without the pass, so a reset whose real day (the day after its date) is not before the termination is
+     * dropped, and the termination date is returned even where the end of the host is nearer.
      * `null` if no expiry date is determined.
      *
      * @var string|null

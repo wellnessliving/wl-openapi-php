@@ -32,8 +32,8 @@ class PurchaseItemList
      * of the
      * subtotal: the appointment tips are counted as tips, and a payment of a payment plan shows its own share of
      * the
-     * subtotal, the tax and the tips. If the first payment of the plan was taken at checkout,
-     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} tells whether this payment or the whole purchase is shown.
+     * subtotal, the tax and the tips. If money was paid at checkout of a purchase with a payment plan,
+     * {@link \WlSdk\Wl\Purchase\Item\PurchaseItemList} tells whether this money or the whole purchase is shown.
      *
      * @return PurchaseItemListGetResponse
      * @throws \WlSdk\WlSdkException On non-2xx HTTP response.
